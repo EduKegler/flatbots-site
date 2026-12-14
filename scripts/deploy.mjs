@@ -11,8 +11,10 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const run = (command, args, cwd = root) => execFileSync(command, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim();
 
-if (run("git", ["status", "--porcelain"]) !== "") throw new Error("Commit or drop the changes first: the deploy names main's commit.");
+const clean = () => run("git", ["status", "--porcelain"]) === "";
+if (!clean()) throw new Error("Commit or drop the changes first: the deploy names main's commit.");
 run("npm", ["run", "sync"]);
+if (!clean()) throw new Error("npm run sync changed the site: commit what it brought from the game, then deploy.");
 execFileSync("npm", ["run", "check"], { cwd: root, stdio: "inherit" });
 
 const source = run("git", ["rev-parse", "--short", "HEAD"]);

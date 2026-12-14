@@ -179,6 +179,11 @@ const play = path.join(root, "public", "play");
 if (existsSync(path.join(demo, "index.html"))) {
   rmSync(play, { force: true, recursive: true });
   cpSync(demo, play, { filter: (source) => !source.endsWith(".map"), recursive: true });
+  // The demo's pages stay out of search, as Eduardo chose only the language pages to be indexed (2026-12-14).
+  for (const file of readdirSync(play).filter((each) => each.endsWith(".html"))) {
+    const page = readFileSync(path.join(play, file), "utf8");
+    writeFileSync(path.join(play, file), page.replace(/<head>/i, '<head>\n    <meta name="robots" content="noindex">'));
+  }
   console.log(`copied the web demo from ${path.relative(root, demo)} (built ${statSync(path.join(demo, "index.html")).mtime.toISOString().slice(0, 10)})`);
 } else {
   console.warn(`No web demo at ${demo}: run npm run web-demo in the game's repository. /play/ will be missing.`);

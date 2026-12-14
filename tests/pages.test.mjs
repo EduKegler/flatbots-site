@@ -100,7 +100,13 @@ test("the sitemap lists the published pages and robots.txt lets crawlers read ev
   assert.match(robots, new RegExp(`Sitemap: ${config.origin}/sitemap.xml`));
 });
 
-test("the web demo and the custom domain are in the build", () => {
+test("the web demo is in the build and stays out of search", () => {
   assert.ok(existsSync(path.join(OUT, "play", "index.html")), "no /play/: run npm run web-demo in the game, then npm run sync");
+  assert.match(robotsMeta(html("/play/")), /noindex/, "/play/ may be indexed");
+});
+
+test("GitHub Pages keeps the custom domain and serves _next/ as it is", () => {
   assert.equal(readFileSync(path.join(OUT, "CNAME"), "utf8").trim(), new URL(config.origin).host);
+  // Without .nojekyll a branch deploy runs Jekyll, which drops every folder starting with _, the pages' CSS and JS.
+  assert.ok(existsSync(path.join(OUT, ".nojekyll")), "no .nojekyll in out/");
 });
