@@ -107,6 +107,7 @@ export function Landing({ slug }: { slug: string }) {
           ))}
         </section>
         <article className="about">
+          <h2 className="about__title">{words.about}</h2>
           {blocks.map((block, index) => (
             <section key={index}>
               {block.heading && <h2>{block.heading}</h2>}

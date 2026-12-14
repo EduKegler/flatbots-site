@@ -278,7 +278,7 @@ h1 {
   content: "";
 }
 
-.about section:first-child p {
+.about section:first-of-type p {
   color: var(--text);
   font: 800 clamp(22px, 6vw, 28px) / 1.25 var(--display);
 }
@@ -289,6 +289,10 @@ h1 {
   font: 800 22px/1.2 var(--display);
   letter-spacing: 0.02em;
   text-transform: uppercase;
+}
+
+.about .about__title {
+  margin-top: 0;
 }
 
 .about p {

@@ -71,6 +71,16 @@ test("the home page names the site, so Google can show Flatbots over its results
   }
 });
 
+test("each page says Flatbots and Android in words a reader sees, not only in its title and the logo's alt", () => {
+  for (const each of published) {
+    const body = html(each.path).split(/<body\b/)[1] ?? "";
+    const words = body.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ");
+    for (const word of ["Flatbots", "Android"]) {
+      assert.match(words, new RegExp(`\\b${word}\\b`), `${each.path} never says ${word} in its text`);
+    }
+  }
+});
+
 test("every Google Play link names the site and the page's language as its source", () => {
   for (const each of published) {
     const links = tags(html(each.path), "a")

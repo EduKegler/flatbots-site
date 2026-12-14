@@ -2,6 +2,11 @@
 export interface Ui {
   /** After the store name in the page title. */
   titleSuffix: string;
+  /**
+   * Over the store's description: the game's name and platform in words a reader sees. The logo is a picture and the
+   * title sits in the tab, so without this the page's text never says either (claude-seo, 2026-12-14).
+   */
+  about: string;
   playDemo: string;
   /** The official badge's text, as its alt. */
   badge: string;
@@ -18,6 +23,7 @@ export interface Ui {
 
 export const UI: Record<string, Ui> = {
   en: {
+    about: "Flatbots: a robot-crushing game for Android",
     badge: "Get it on Google Play",
     contact: "Contact",
     languages: "Language",
@@ -30,6 +36,7 @@ export const UI: Record<string, Ui> = {
     trailer: "Trailer",
   },
   pt: {
+    about: "Flatbots: um jogo de esmagar robôs para Android",
     badge: "Disponível no Google Play",
     contact: "Contato",
     languages: "Idioma",
