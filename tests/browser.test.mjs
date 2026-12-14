@@ -17,13 +17,13 @@ after(async () => {
 
 const PHONE = { deviceScaleFactor: 2, hasTouch: true, isMobile: true, viewport: { height: 640, width: 360 } };
 
-/** Opens a path on a small phone and records every request until the network is quiet. */
-async function open(urlPath) {
+/** Opens a path, on a small phone unless told otherwise, and records every request until the network is quiet. */
+async function open(urlPath, device = PHONE) {
   if (!browser) {
     Object.assign(site, await serveOut());
     browser = await chromium.launch({ args: ["--use-angle=metal"] });
   }
-  const page = await browser.newPage(PHONE);
+  const page = await browser.newPage(device);
   /** @type {string[]} */
   const requests = [];
   page.on("request", (request) => requests.push(request.url()));
@@ -72,5 +72,16 @@ test("/: the demo button opens the game, which boots from the site with every fi
   assert.deepEqual(missing, []);
   assert.ok((await page.locator("canvas").count()) > 0, "the game drew no canvas");
   await page.getByText(/^start$/i).waitFor({ state: "visible", timeout: 10_000 });
+  await page.close();
+});
+
+test("/: the keyboard reaches the gallery after the demo button, and the arrow keys scroll it", async () => {
+  const { page } = await open("/", { viewport: { height: 800, width: 1280 } });
+  await page.getByRole("link", { name: "Play the demo in your browser" }).first().focus();
+  await page.keyboard.press("Tab");
+  const gallery = page.getByRole("region", { name: "Screenshots" });
+  assert.ok(await gallery.evaluate((element) => element === document.activeElement), "Tab skipped the gallery");
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(() => (document.querySelector(".shots")?.scrollLeft ?? 0) > 0);
   await page.close();
 });

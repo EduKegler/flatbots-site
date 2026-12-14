@@ -63,7 +63,8 @@ export function Landing({ slug }: { slug: string }) {
         </div>
       </header>
       <main>
-        <section aria-label={words.screenshots} className="shots">
+        {/* A focus stop, so the arrow keys scroll the gallery: Safari makes none for a scrolling box. */}
+        <section aria-label={words.screenshots} className="shots" tabIndex={0}>
           <video
             aria-label={words.trailer}
             controls

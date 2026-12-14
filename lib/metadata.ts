@@ -33,12 +33,15 @@ export function landingMetadata(slug: string): Metadata {
   };
 }
 
-/** The game as structured data, with no rating: the game has none of its own to show (no rich result is promised). */
+/**
+ * The game as structured data, with no rating: the game has none of its own to show (no rich result is promised). The
+ * home page also names the site, so Google can show "Flatbots" over its results rather than the domain.
+ */
 export function structuredData(slug: string): string {
   const here = locale(slug);
   const { name, short } = listing(slug);
-  return JSON.stringify({
-    "@context": "https://schema.org",
+  const site = { "@type": "WebSite", name: "Flatbots", url: `${ORIGIN}/` };
+  const game = {
     "@type": "MobileApplication",
     alternateName: name,
     applicationCategory: "GameApplication",
@@ -51,5 +54,6 @@ export function structuredData(slug: string): string {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     operatingSystem: "Android",
     url: `${ORIGIN}${here.path}`,
-  });
+  };
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": here.path === "/" ? [site, game] : [game] });
 }

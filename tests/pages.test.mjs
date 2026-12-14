@@ -59,6 +59,18 @@ test("a language the game on Google Play does not speak has no page yet", () => 
   }
 });
 
+test("the home page names the site, so Google can show Flatbots over its results instead of the domain", () => {
+  const graph = (urlPath) => {
+    const script = /<script type="application\/ld\+json">([^<]*)<\/script>/.exec(html(urlPath))?.[1];
+    return JSON.parse(script ?? "{}")["@graph"] ?? [];
+  };
+  const site = graph("/").find((each) => each["@type"] === "WebSite");
+  assert.deepEqual(site && { name: site.name, url: site.url }, { name: "Flatbots", url: `${config.origin}/` });
+  for (const each of published) {
+    assert.ok(graph(each.path).some((thing) => thing["@type"] === "MobileApplication"), `${each.path} lost the game's data`);
+  }
+});
+
 test("every Google Play link names the site and the page's language as its source", () => {
   for (const each of published) {
     const links = tags(html(each.path), "a")

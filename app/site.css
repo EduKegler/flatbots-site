@@ -35,9 +35,15 @@ a {
 }
 
 a:focus-visible,
-video:focus-visible {
+video:focus-visible,
+.shots:focus-visible {
   outline: 3px solid var(--yellow);
   outline-offset: 3px;
+}
+
+/* The gallery runs edge to edge on a phone, so its ring goes inside. */
+.shots:focus-visible {
+  outline-offset: -3px;
 }
 
 img,
