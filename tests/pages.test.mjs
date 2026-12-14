@@ -1,6 +1,6 @@
 // What the built site (out/, from npm run build) must hold. Run after the build: npm test.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { OUT } from "./serve.mjs";
@@ -115,6 +115,28 @@ test("the sitemap lists the published pages and robots.txt lets crawlers read ev
 test("the web demo is in the build and stays out of search", () => {
   assert.ok(existsSync(path.join(OUT, "play", "index.html")), "no /play/: run npm run web-demo in the game, then npm run sync");
   assert.match(robotsMeta(html("/play/")), /noindex/, "/play/ may be indexed");
+});
+
+test("each published page answers its other addresses with a permanent redirect", () => {
+  const rules = readFileSync(path.join(OUT, "_redirects"), "utf8").trim().split("\n");
+  for (const each of published) {
+    const bare = each.path.replace(/\/$/, "");
+    const variants = each.path === "/" ? ["/index.html"] : [bare, `${bare}.html`, `${each.path}index.html`];
+    for (const variant of variants) assert.ok(rules.includes(`${variant} ${each.path} 301`), `${variant} is not sent to ${each.path}`);
+  }
+});
+
+test("the page asks for the art behind its title before the stylesheet does, at the address the stylesheet uses", () => {
+  const css = readdirSync(path.join(OUT, "_next", "static", "chunks"))
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(path.join(OUT, "_next", "static", "chunks", file), "utf8"))
+    .join("");
+  const art = /\.hero__art\{[^}]*url\(([^)]+)\)/.exec(css)?.[1]?.replaceAll(/["']/g, "");
+  assert.ok(art, "no art in .hero__art");
+  for (const each of published) {
+    const preloads = tags(html(each.path), "link").filter((tag) => attribute(tag, "rel") === "preload" && attribute(tag, "as") === "image");
+    assert.ok(preloads.some((tag) => attribute(tag, "href") === art), `${each.path} does not preload ${art}`);
+  }
 });
 
 test("Cloudflare keeps the files whose name carries a hash in the browser for good", () => {

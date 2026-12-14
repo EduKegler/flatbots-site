@@ -31,15 +31,19 @@ async function open(urlPath, device = PHONE) {
   return { page, requests };
 }
 
-for (const [urlPath, badge] of [
-  ["/", "Get it on Google Play"],
-  ["/pt/", "Disponível no Google Play"],
+// The phone, and a 1366 x 768 laptop's window under the browser's bars, where the art above shrinks to keep the badge up.
+const LAPTOP = { viewport: { height: 657, width: 1366 } };
+for (const [urlPath, badge, device, name] of [
+  ["/", "Get it on Google Play", PHONE, "a 360 x 640 phone"],
+  ["/pt/", "Disponível no Google Play", PHONE, "a 360 x 640 phone"],
+  ["/", "Get it on Google Play", LAPTOP, "a 1366 x 657 laptop window"],
 ]) {
-  test(`${urlPath}: the Google Play badge shows whole without scrolling on a 360 x 640 phone`, async () => {
-    const { page } = await open(urlPath);
+  test(`${urlPath}: the Google Play badge shows whole without scrolling on ${name}`, async () => {
+    const { page } = await open(urlPath, device);
     const box = await page.getByRole("link", { name: badge }).first().boundingBox();
     assert.ok(box, "no badge");
-    assert.ok(box.y >= 0 && box.y + box.height <= 640, `the badge spans ${box.y} to ${box.y + box.height}`);
+    const height = device.viewport.height;
+    assert.ok(box.y >= 0 && box.y + box.height <= height, `the badge spans ${box.y} to ${box.y + box.height} of ${height}`);
     await page.close();
   });
 }
@@ -75,8 +79,17 @@ test("/: the demo button opens the game, which boots from the site with every fi
   await page.close();
 });
 
-test("/: the keyboard reaches the gallery after the demo button, and the arrow keys scroll it", async () => {
-  const { page } = await open("/", { viewport: { height: 800, width: 1280 } });
+test("/: a wide screen shows the trailer and every screenshot, none past the edge", async () => {
+  const { page } = await open("/", { viewport: { height: 900, width: 1440 } });
+  const boxes = await page.locator(".shots > *").evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
+  assert.equal(boxes.length, 7);
+  for (const box of boxes) assert.ok(box.left >= 0 && box.right <= 1440, `a tile spans ${box.left} to ${box.right}`);
+  await page.close();
+});
+
+test("/: the keyboard reaches the gallery after the demo link, and the arrow keys scroll it", async () => {
+  // 900 wide, where the gallery still scrolls.
+  const { page } = await open("/", { viewport: { height: 800, width: 900 } });
   await page.getByRole("link", { name: "Play the demo in your browser" }).first().focus();
   await page.keyboard.press("Tab");
   const gallery = page.getByRole("region", { name: "Screenshots" });

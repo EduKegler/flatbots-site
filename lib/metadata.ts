@@ -21,7 +21,7 @@ export function landingMetadata(slug: string): Metadata {
     openGraph: {
       alternateLocale: PUBLISHED.filter((each) => each !== here).map((each) => each.ogLocale),
       description: short,
-      images: [{ alt: name, height: 500, url: "/media/og.jpg", width: 1024 }],
+      images: [{ alt: name, height: 630, url: "/media/og.jpg", width: 1200 }],
       locale: here.ogLocale,
       siteName: "Flatbots",
       title,

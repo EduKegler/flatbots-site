@@ -3,8 +3,9 @@
 //   - content/listings.json: each language's Play name, short and full description from docs/design/store-listing.md,
 //     whose numbers tests/store-listing.test.ts checks against src/data, and the screenshots' captions as alt text;
 //   - content/privacy-urls.json: every privacy policy address the game opens, which the site must keep serving;
-//   - public/media/: the captioned screenshots as 540 x 960 webp, the store video made small, its poster, the feature
-//     graphic as the hero and the link preview, and the official Google Play badges;
+//   - public/media/: the captioned screenshots as 540 x 960 webp and at half that, the store video made small, its
+//     poster, the feature graphic as the hero and the link preview, and the official Google Play badges;
+//   - public/_redirects: a 301 from each published page's other addresses (/pt, /pt.html, /pt/index.html) to it;
 //   - public/play/: the web demo, built in the game's repository with `npm run web-demo` (not committed).
 // Only the public text and pictures are copied, never the store document's notes.
 //   node scripts/sync.mjs            write everything
@@ -79,6 +80,7 @@ function content() {
       ...listing(markdown, locale.store),
       shots: shots.map((shot) => ({
         alt: captionText(caption[shot.caption], counts),
+        small: `/media/${locale.store}/${shot.file.replace(/\.\w+$/, "-270.webp")}`,
         src: `/media/${locale.store}/${shot.file.replace(/\.\w+$/, ".webp")}`,
       })),
       video: { poster: `/media/${locale.store}/poster.webp`, src: `/media/${locale.store}/trailer.mp4` },
@@ -100,10 +102,24 @@ function privacyUrls() {
   return [...new Set(urls)].sort();
 }
 
+/**
+ * Cloudflare answers /pt, /pt.html and /pt/index.html with a 307 to /pt/, which says the move is temporary; these rules
+ * make it a 301 for the pages search engines index. Only exact addresses, so nothing else is caught.
+ */
+function redirects() {
+  const lines = published.flatMap((each) => {
+    if (each.path === "/") return ["/index.html / 301"];
+    const bare = each.path.replace(/\/$/, "");
+    return [`${bare} ${each.path} 301`, `${bare}.html ${each.path} 301`, `${each.path}index.html ${each.path} 301`];
+  });
+  return `${lines.join("\n")}\n`;
+}
+
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const files = {
   "content/listings.json": json(content()),
   "content/privacy-urls.json": json(privacyUrls()),
+  "public/_redirects": redirects(),
 };
 
 if (check) {
@@ -115,7 +131,7 @@ if (check) {
     console.error(`Out of date with the game (${game}): ${stale.map(([file]) => file).join(", ")}. Run npm run sync.`);
     process.exit(1);
   }
-  console.log("content/ matches the game.");
+  console.log("content/ and public/_redirects match the game and site.config.json.");
   process.exit(0);
 }
 
@@ -141,6 +157,9 @@ for (const locale of published) {
     const source = path.join(store, "screenshots", locale.store, shot.file);
     const target = path.join(into, shot.file.replace(/\.\w+$/, ".webp"));
     make(source, target, "cwebp", ["-quiet", "-q", "80", "-resize", "540", "960", source, "-o", target]);
+    // Half size, for a screen of one pixel per point, where a screenshot is drawn at most 240 wide.
+    const small = target.replace(/\.webp$/, "-270.webp");
+    make(source, small, "cwebp", ["-quiet", "-q", "80", "-resize", "270", "480", source, "-o", small]);
   }
   const video = path.join(game, ".scratch", "store-video", `flatbots-preview-${locale.store}.mp4`);
   if (!existsSync(video)) throw new Error(`No store video for ${locale.store}: ${video}`);
@@ -152,7 +171,10 @@ for (const locale of published) {
   const poster = path.join(into, "poster.webp");
   const frame = path.join(tmpdir(), `flatbots-poster-${locale.store}.png`);
   if (!existsSync(poster) || statSync(poster).mtimeMs < statSync(trailer).mtimeMs) {
-    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-sseof", "-1.2", "-i", trailer, "-frames:v", "1", frame]);
+    // The crowd under the press at 0.8 s, from the full-size video, without the caption band at the top (down to the
+    // hazard stripe, 372 of 1920): the end card would repeat the logo above it, and the caption the screenshot beside it.
+    const play = "crop=870:1548:105:372,scale=540:960";
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "0.8", "-i", video, "-frames:v", "1", "-vf", play, frame]);
     make(frame, poster, "cwebp", ["-quiet", "-q", "78", frame, "-o", poster]);
     rmSync(frame);
   }
@@ -167,11 +189,19 @@ for (const locale of published) {
 
 const feature = path.join(store, "play-feature-1024x500.png");
 make(feature, path.join(media, "hero.webp"), "cwebp", ["-quiet", "-q", "78", feature, "-o", path.join(media, "hero.webp")]);
-make(feature, path.join(media, "og.jpg"), "magick", [feature, "-quality", "82", path.join(media, "og.jpg")]);
+const logo = path.join(game, "public", "art", "brand", "flatbots-logo.webp");
+// The link preview: the feature graphic at the 1200 x 630 the networks crop to, with the logo on the left, its side darkened.
+const og = path.join(media, "og.jpg");
+if (existsSync(og) && statSync(og).mtimeMs < Math.max(statSync(feature).mtimeMs, statSync(logo).mtimeMs)) rmSync(og);
+make(feature, og, "magick", [
+  ...[feature, "-resize", "1200x630^", "-gravity", "center", "-extent", "1200x630"],
+  ...["(", "-size", "630x1200", "gradient:#000000b0-#00000000", "-rotate", "-90", ")", "-gravity", "west", "-composite"],
+  ...["(", logo, "-resize", "520x", ")", "-gravity", "northwest", "-geometry", "+44+40", "-composite"],
+  ...["-quality", "84", og],
+]);
 const icon = path.join(store, "play-icon-512.png");
 make(icon, path.join(root, "app", "icon.png"), "magick", [icon, "-resize", "192x192", path.join(root, "app", "icon.png")]);
 make(icon, path.join(root, "app", "apple-icon.png"), "magick", [icon, "-resize", "180x180", path.join(root, "app", "apple-icon.png")]);
-const logo = path.join(game, "public", "art", "brand", "flatbots-logo.webp");
 make(logo, path.join(media, "logo.webp"), "cwebp", ["-quiet", "-q", "85", "-resize", "560", "0", logo, "-o", path.join(media, "logo.webp")]);
 
 const demo = path.join(game, ".scratch", "web-demo");

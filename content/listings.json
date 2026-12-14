@@ -52,26 +52,32 @@
       "shots": [
         {
           "alt": "Crush hundreds of robots",
+          "small": "/media/en-US/01-crush-270.webp",
           "src": "/media/en-US/01-crush.webp"
         },
         {
           "alt": "Set off chain reactions",
+          "small": "/media/en-US/02-chain-reactions-270.webp",
           "src": "/media/en-US/02-chain-reactions.webp"
         },
         {
           "alt": "116 modules to install",
+          "small": "/media/en-US/03-modules-270.webp",
           "src": "/media/en-US/03-modules.webp"
         },
         {
           "alt": "Collect their parts",
+          "small": "/media/en-US/04-parts-270.webp",
           "src": "/media/en-US/04-parts.webp"
         },
         {
           "alt": "8 factory maps",
+          "small": "/media/en-US/05-maps-270.webp",
           "src": "/media/en-US/05-maps.webp"
         },
         {
           "alt": "Stronger every run",
+          "small": "/media/en-US/06-stronger-270.webp",
           "src": "/media/en-US/06-stronger.webp"
         }
       ],
@@ -132,26 +138,32 @@
       "shots": [
         {
           "alt": "Esmague centenas de robôs",
+          "small": "/media/pt-BR/01-crush-270.webp",
           "src": "/media/pt-BR/01-crush.webp"
         },
         {
           "alt": "Solte reações em cadeia",
+          "small": "/media/pt-BR/02-chain-reactions-270.webp",
           "src": "/media/pt-BR/02-chain-reactions.webp"
         },
         {
           "alt": "116 módulos para instalar",
+          "small": "/media/pt-BR/03-modules-270.webp",
           "src": "/media/pt-BR/03-modules.webp"
         },
         {
           "alt": "Junte as peças",
+          "small": "/media/pt-BR/04-parts-270.webp",
           "src": "/media/pt-BR/04-parts.webp"
         },
         {
           "alt": "8 mapas da fábrica",
+          "small": "/media/pt-BR/05-maps-270.webp",
           "src": "/media/pt-BR/05-maps.webp"
         },
         {
           "alt": "Mais forte a cada ciclo",
+          "small": "/media/pt-BR/06-stronger-270.webp",
           "src": "/media/pt-BR/06-stronger.webp"
         }
       ],

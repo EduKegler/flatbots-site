@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import { listing, locale, playUrl, PUBLISHED } from "@/lib/site";
 import { structuredData } from "@/lib/metadata";
 import { AUTONYMS, COMPANY, EMAIL, ui } from "@/lib/ui";
@@ -23,6 +24,12 @@ function Calls({ slug }: { slug: string }) {
   );
 }
 
+/** The feature graphic behind the title, which site.css draws: named here too, so it loads before the stylesheet asks. */
+const HERO = "/media/hero.webp";
+
+/** A screenshot's drawn width: 62% of a phone, at most 240, and a seventh of the row on a wide screen (site.css). */
+const SHOT_SIZES = "(min-width: 1200px) min(240px, calc((100vw - 112px) / 7)), min(62vw, 240px)";
+
 /**
  * A language's page: the store's name and short description over the feature graphic, the Play badge and the demo
  * first, then the trailer and the captioned screenshots, the store's full description and the badge again. Nothing of
@@ -33,6 +40,7 @@ export function Landing({ slug }: { slug: string }) {
   const words = ui(slug);
   const { blocks, name, shots, short, video } = listing(slug);
   const subtitle = name.replace(/^Flatbots\s*[:：]\s*/u, "");
+  preload(HERO, { as: "image", fetchPriority: "high" });
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: structuredData(slug) }} type="application/ld+json" />
@@ -76,7 +84,17 @@ export function Landing({ slug }: { slug: string }) {
             width={540}
           />
           {shots.map((shot) => (
-            <img alt={shot.alt} decoding="async" height={960} key={shot.src} loading="lazy" src={shot.src} width={540} />
+            <img
+              alt={shot.alt}
+              decoding="async"
+              height={960}
+              key={shot.src}
+              loading="lazy"
+              sizes={SHOT_SIZES}
+              src={shot.src}
+              srcSet={`${shot.small} 270w, ${shot.src} 540w`}
+              width={540}
+            />
           ))}
         </section>
         <article className="about">
