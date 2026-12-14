@@ -31,22 +31,34 @@ async function open(urlPath, device = PHONE) {
   return { page, requests };
 }
 
-// The phone, and a 1366 x 768 laptop's window under the browser's bars, where the art above shrinks to keep the badge up.
+// The phone, and a 1366 x 768 laptop's window under the browser's bars, where the art above shrinks to keep both up.
 const LAPTOP = { viewport: { height: 657, width: 1366 } };
-for (const [urlPath, badge, device, name] of [
-  ["/", "Get it on Google Play", PHONE, "a 360 x 640 phone"],
-  ["/pt/", "Disponível no Google Play", PHONE, "a 360 x 640 phone"],
-  ["/", "Get it on Google Play", LAPTOP, "a 1366 x 657 laptop window"],
+for (const [urlPath, link, device, name] of [
+  ["/", "Get it on Google Play", PHONE, "the Google Play badge shows whole without scrolling on a 360 x 640 phone"],
+  ["/pt/", "Disponível no Google Play", PHONE, "the Google Play badge shows whole without scrolling on a 360 x 640 phone"],
+  ["/", "Play the demo in your browser", LAPTOP, "the badge and the demo link under it show whole on a 1366 x 657 laptop window"],
 ]) {
-  test(`${urlPath}: the Google Play badge shows whole without scrolling on ${name}`, async () => {
+  test(`${urlPath}: ${name}`, async () => {
     const { page } = await open(urlPath, device);
-    const box = await page.getByRole("link", { name: badge }).first().boundingBox();
-    assert.ok(box, "no badge");
+    const box = await page.getByRole("link", { name: link }).first().boundingBox();
+    assert.ok(box, `no link named ${link}`);
     const height = device.viewport.height;
-    assert.ok(box.y >= 0 && box.y + box.height <= height, `the badge spans ${box.y} to ${box.y + box.height} of ${height}`);
+    assert.ok(box.y >= 0 && box.y + box.height <= height, `${link} spans ${box.y} to ${box.y + box.height} of ${height}`);
     await page.close();
   });
 }
+
+test("/: a screen of one pixel per point fetches the half-size screenshots, never the full ones", async () => {
+  const { page, requests } = await open("/", { deviceScaleFactor: 1, viewport: { height: 800, width: 1280 } });
+  await page.locator(".shots img").evaluateAll(async (images) => {
+    for (const image of images) image.loading = "eager";
+    await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+  });
+  const shots = requests.map((url) => new URL(url).pathname).filter((each) => /\/0\d-[^/]+\.webp$/.test(each));
+  assert.equal(shots.length, 6, shots.join(", "));
+  assert.deepEqual(shots.filter((each) => !each.endsWith("-270.webp")), [], "full-size screenshots fetched");
+  await page.close();
+});
 
 test("/: opening the page fetches only the site's own files, never the game or the video", async () => {
   const { page, requests } = await open("/");
