@@ -1,7 +1,8 @@
 // Brings what the site shows from the game's repository (a sibling checkout, ../flatbots, or FLATBOTS_GAME), for the
 // languages in site.config.json's "published":
 //   - content/listings.json: each language's Play name, short and full description from docs/design/store-listing.md,
-//     whose numbers tests/store-listing.test.ts checks against src/data, and the screenshots' captions as alt text;
+//     whose numbers tests/store-listing.test.ts checks against src/data, and the screenshots' captions as alt text,
+//     from docs/design/art/store/scripts/screenshots.json, the text drawn in them;
 //   - content/privacy-urls.json: every privacy policy address the game opens, which the site must keep serving;
 //   - public/media/: the captioned screenshots as 540 x 960 webp and smaller, the store video made small, its poster,
 //     the feature graphic as the hero (also smaller) and the link preview, the logo, and the official Play badges;
@@ -49,49 +50,33 @@ function listing(markdown, store) {
   return { name, short, blocks };
 }
 
-/** The numbers the store captions name, counted from src/data as store-art.mjs counts them. */
-function numbers() {
-  return {
-    maps: gameJson("src", "data", "recycler.json").milestone_levels.length,
-    modules: gameJson("src", "data", "board.json").nodes.length,
-  };
-}
-
-/** A caption as one line of plain text, for the screenshot's alt: "Crush hundreds of robots". */
-function captionText(lines, counts) {
-  return lines
-    .join(" ")
-    .replaceAll("*", "")
-    .replace(/\{(\w+)\}/g, (_, key) => String(counts[key]))
-    .replace(/\s+/g, " ")
-    .trim();
-}
+/** The store's six screenshots in their order, and each language's captions, one pair of lines per screenshot. */
+const screenshots = () => gameJson("docs", "design", "art", "store", "scripts", "screenshots.json");
 
 /** The screenshots' widths below 540, for a 240-wide tile: on 1 pixel per point, and on 1.75 (PageSpeed's phone). */
 const SHOT_WIDTHS = [270, 432];
-const shotFile = (locale, shot, width) =>
-  `/media/${locale.store}/${shot.file.replace(/\.\w+$/, width ? `-${width}.webp` : ".webp")}`;
+const shotFile = (locale, file, width) =>
+  `/media/${locale.store}/${file.replace(/\.\w+$/, width ? `-${width}.webp` : ".webp")}`;
 
 function content() {
   const markdown = gameFile("docs", "design", "store-listing.md");
-  const captions = gameJson("docs", "design", "art", "store", "scripts", "captions.json");
-  const shots = gameJson("docs", "design", "art", "store", "scripts", "store-art.json").shots;
-  const counts = numbers();
+  const { captions, files } = screenshots();
   const listings = {};
   for (const locale of published) {
     const caption = captions[locale.store];
-    if (!caption) throw new Error(`captions.json has no ${locale.store}`);
+    if (caption?.length !== files.length) throw new Error(`screenshots.json has no caption for each ${locale.store} screenshot`);
     listings[locale.slug] = {
       ...listing(markdown, locale.store),
-      shots: shots.map((shot) => ({
-        alt: captionText(caption[shot.caption], counts),
-        src: `/media/${locale.store}/${shot.file.replace(/\.\w+$/, ".webp")}`,
-        srcSet: [...SHOT_WIDTHS.map((width) => `${shotFile(locale, shot, width)} ${width}w`), `${shotFile(locale, shot)} 540w`].join(", "),
+      shots: files.map((file, index) => ({
+        // "Crush hundreds of robots": the caption's two lines as one.
+        alt: caption[index].join(" "),
+        src: shotFile(locale, file),
+        srcSet: [...SHOT_WIDTHS.map((width) => `${shotFile(locale, file, width)} ${width}w`), `${shotFile(locale, file)} 540w`].join(", "),
       })),
       video: { poster: `/media/${locale.store}/poster.webp`, src: `/media/${locale.store}/trailer.mp4` },
     };
   }
-  return { listings, numbers: counts };
+  return { listings };
 }
 
 /** Every privacy policy address the game opens, as paths on the site. */
@@ -155,17 +140,25 @@ function make(source, target, tool, args) {
 
 const media = path.join(root, "public", "media");
 const store = path.join(game, "docs", "design", "art", "store");
-const shots = gameJson("docs", "design", "art", "store", "scripts", "store-art.json").shots;
+const shotFiles = screenshots().files;
 for (const locale of published) {
   const into = path.join(media, locale.store);
-  for (const shot of shots) {
-    const source = path.join(store, "screenshots", locale.store, shot.file);
-    const target = path.join(into, shot.file.replace(/\.\w+$/, ".webp"));
+  // A screenshot the game renamed or dropped would stay here, committed and deployed: make() never removes a file.
+  const wanted = new Set(shotFiles.flatMap((file) => [undefined, ...SHOT_WIDTHS].map((width) => path.basename(shotFile(locale, file, width)))));
+  for (const old of existsSync(into) ? readdirSync(into).filter((each) => /^\d\d-.+\.webp$/.test(each) && !wanted.has(each)) : []) {
+    rmSync(path.join(into, old));
+    console.log(`removed ${path.relative(root, path.join(into, old))}`);
+  }
+  for (const file of shotFiles) {
+    const source = path.join(store, "screenshots", locale.store, file);
+    const target = path.join(root, "public", shotFile(locale, file));
     make(source, target, "cwebp", ["-quiet", "-q", "80", "-resize", "540", "960", source, "-o", target]);
-    // Smaller ones, which the browser picks on screens of fewer pixels per point (the page's srcset).
+    // Smaller ones, which the browser picks on screens of fewer pixels per point (the page's srcset). Quality 76: the
+    // set of 2026-12-14 weighs 231 KiB at 432 against 262 at 80, the same to the eye at 200%, and the page's opening
+    // pictures stay under their 380 KiB (tests/browser.test.mjs).
     for (const width of SHOT_WIDTHS) {
-      const smaller = path.join(root, "public", shotFile(locale, shot, width));
-      make(source, smaller, "cwebp", ["-quiet", "-q", "80", "-resize", `${width}`, `${(width * 16) / 9}`, source, "-o", smaller]);
+      const smaller = path.join(root, "public", shotFile(locale, file, width));
+      make(source, smaller, "cwebp", ["-quiet", "-q", "76", "-resize", `${width}`, `${(width * 16) / 9}`, source, "-o", smaller]);
     }
   }
   const video = path.join(game, ".scratch", "store-video", `flatbots-preview-${locale.store}.mp4`);

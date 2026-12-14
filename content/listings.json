@@ -56,29 +56,29 @@
           "srcSet": "/media/en-US/01-crush-270.webp 270w, /media/en-US/01-crush-432.webp 432w, /media/en-US/01-crush.webp 540w"
         },
         {
+          "alt": "Stronger every run",
+          "src": "/media/en-US/02-progress.webp",
+          "srcSet": "/media/en-US/02-progress-270.webp 270w, /media/en-US/02-progress-432.webp 432w, /media/en-US/02-progress.webp 540w"
+        },
+        {
           "alt": "Set off chain reactions",
-          "src": "/media/en-US/02-chain-reactions.webp",
-          "srcSet": "/media/en-US/02-chain-reactions-270.webp 270w, /media/en-US/02-chain-reactions-432.webp 432w, /media/en-US/02-chain-reactions.webp 540w"
+          "src": "/media/en-US/03-chain.webp",
+          "srcSet": "/media/en-US/03-chain-270.webp 270w, /media/en-US/03-chain-432.webp 432w, /media/en-US/03-chain.webp 540w"
         },
         {
           "alt": "116 modules to install",
-          "src": "/media/en-US/03-modules.webp",
-          "srcSet": "/media/en-US/03-modules-270.webp 270w, /media/en-US/03-modules-432.webp 432w, /media/en-US/03-modules.webp 540w"
+          "src": "/media/en-US/04-modules.webp",
+          "srcSet": "/media/en-US/04-modules-270.webp 270w, /media/en-US/04-modules-432.webp 432w, /media/en-US/04-modules.webp 540w"
         },
         {
-          "alt": "Collect their parts",
-          "src": "/media/en-US/04-parts.webp",
-          "srcSet": "/media/en-US/04-parts-270.webp 270w, /media/en-US/04-parts-432.webp 432w, /media/en-US/04-parts.webp 540w"
+          "alt": "Combine your powers",
+          "src": "/media/en-US/05-combos.webp",
+          "srcSet": "/media/en-US/05-combos-270.webp 270w, /media/en-US/05-combos-432.webp 432w, /media/en-US/05-combos.webp 540w"
         },
         {
-          "alt": "8 factory maps",
-          "src": "/media/en-US/05-maps.webp",
-          "srcSet": "/media/en-US/05-maps-270.webp 270w, /media/en-US/05-maps-432.webp 432w, /media/en-US/05-maps.webp 540w"
-        },
-        {
-          "alt": "Stronger every run",
-          "src": "/media/en-US/06-stronger.webp",
-          "srcSet": "/media/en-US/06-stronger-270.webp 270w, /media/en-US/06-stronger-432.webp 432w, /media/en-US/06-stronger.webp 540w"
+          "alt": "Explore 8 maps",
+          "src": "/media/en-US/06-maps.webp",
+          "srcSet": "/media/en-US/06-maps-270.webp 270w, /media/en-US/06-maps-432.webp 432w, /media/en-US/06-maps.webp 540w"
         }
       ],
       "video": {
@@ -142,29 +142,29 @@
           "srcSet": "/media/pt-BR/01-crush-270.webp 270w, /media/pt-BR/01-crush-432.webp 432w, /media/pt-BR/01-crush.webp 540w"
         },
         {
-          "alt": "Solte reações em cadeia",
-          "src": "/media/pt-BR/02-chain-reactions.webp",
-          "srcSet": "/media/pt-BR/02-chain-reactions-270.webp 270w, /media/pt-BR/02-chain-reactions-432.webp 432w, /media/pt-BR/02-chain-reactions.webp 540w"
+          "alt": "Mais forte a cada ciclo",
+          "src": "/media/pt-BR/02-progress.webp",
+          "srcSet": "/media/pt-BR/02-progress-270.webp 270w, /media/pt-BR/02-progress-432.webp 432w, /media/pt-BR/02-progress.webp 540w"
+        },
+        {
+          "alt": "Dispare reações em cadeia",
+          "src": "/media/pt-BR/03-chain.webp",
+          "srcSet": "/media/pt-BR/03-chain-270.webp 270w, /media/pt-BR/03-chain-432.webp 432w, /media/pt-BR/03-chain.webp 540w"
         },
         {
           "alt": "116 módulos para instalar",
-          "src": "/media/pt-BR/03-modules.webp",
-          "srcSet": "/media/pt-BR/03-modules-270.webp 270w, /media/pt-BR/03-modules-432.webp 432w, /media/pt-BR/03-modules.webp 540w"
+          "src": "/media/pt-BR/04-modules.webp",
+          "srcSet": "/media/pt-BR/04-modules-270.webp 270w, /media/pt-BR/04-modules-432.webp 432w, /media/pt-BR/04-modules.webp 540w"
         },
         {
-          "alt": "Junte as peças",
-          "src": "/media/pt-BR/04-parts.webp",
-          "srcSet": "/media/pt-BR/04-parts-270.webp 270w, /media/pt-BR/04-parts-432.webp 432w, /media/pt-BR/04-parts.webp 540w"
+          "alt": "Combine seus poderes",
+          "src": "/media/pt-BR/05-combos.webp",
+          "srcSet": "/media/pt-BR/05-combos-270.webp 270w, /media/pt-BR/05-combos-432.webp 432w, /media/pt-BR/05-combos.webp 540w"
         },
         {
-          "alt": "8 mapas da fábrica",
-          "src": "/media/pt-BR/05-maps.webp",
-          "srcSet": "/media/pt-BR/05-maps-270.webp 270w, /media/pt-BR/05-maps-432.webp 432w, /media/pt-BR/05-maps.webp 540w"
-        },
-        {
-          "alt": "Mais forte a cada ciclo",
-          "src": "/media/pt-BR/06-stronger.webp",
-          "srcSet": "/media/pt-BR/06-stronger-270.webp 270w, /media/pt-BR/06-stronger-432.webp 432w, /media/pt-BR/06-stronger.webp 540w"
+          "alt": "Explore 8 mapas",
+          "src": "/media/pt-BR/06-maps.webp",
+          "srcSet": "/media/pt-BR/06-maps-270.webp 270w, /media/pt-BR/06-maps-432.webp 432w, /media/pt-BR/06-maps.webp 540w"
         }
       ],
       "video": {
@@ -172,9 +172,5 @@
         "src": "/media/pt-BR/trailer.mp4"
       }
     }
-  },
-  "numbers": {
-    "maps": 8,
-    "modules": 116
   }
 }
