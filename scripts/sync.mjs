@@ -4,7 +4,7 @@
 //     whose numbers tests/store-listing.test.ts checks against src/data, and the screenshots' captions as alt text,
 //     from docs/design/art/store/scripts/screenshots.json, the text drawn in them;
 //   - content/privacy-urls.json: every privacy policy address the game opens, which the site must keep serving;
-//   - public/media/: the captioned screenshots as 540 x 960 webp and smaller, the store video made small, its poster,
+//   - public/media/: the captioned screenshots as 540 x 960 webp and smaller, the Play's trailer made small, its poster,
 //     the feature graphic as the hero (also smaller) and the link preview, the logo, and the official Play badges;
 //   - public/_redirects: a 301 from each published page's other addresses (/pt, /pt.html, /pt/index.html) to it;
 //   - public/play/: the web demo, built in the game's repository with `npm run web-demo` (not committed).
@@ -48,6 +48,18 @@ function listing(markdown, store) {
     return { heading, paragraphs, items };
   });
   return { name, short, blocks };
+}
+
+/**
+ * The 18-second trailer the Play shows in a language: store-listing.md's table of trailers names it by its YouTube
+ * title ("Flatbots \| Just one more run (English)"), and its file in the game's .scratch/trailer-18/exports/ is that
+ * title with a dash for the bar.
+ */
+function trailerFile(store) {
+  const rows = [...gameFile("docs", "design", "store-listing.md").matchAll(/^\| ([a-z]{2}-[A-Z0-9]+(?:, [a-z]{2}-[A-Z0-9]+)*) \| (Flatbots \\\| [^|]+?) \|/gm)];
+  const row = rows.find((each) => each[1].split(", ").includes(store));
+  if (!row) throw new Error(`store-listing.md names no trailer for ${store}`);
+  return path.join(game, ".scratch", "trailer-18", "exports", `${row[2].replace(" \\| ", " - ")}.mp4`);
 }
 
 /** The store's six screenshots in their order, and each language's captions, one pair of lines per screenshot. */
@@ -161,8 +173,8 @@ for (const locale of published) {
       make(source, smaller, "cwebp", ["-quiet", "-q", "76", "-resize", `${width}`, `${(width * 16) / 9}`, source, "-o", smaller]);
     }
   }
-  const video = path.join(game, ".scratch", "store-video", `flatbots-preview-${locale.store}.mp4`);
-  if (!existsSync(video)) throw new Error(`No store video for ${locale.store}: ${video}`);
+  const video = trailerFile(locale.store);
+  if (!existsSync(video)) throw new Error(`No trailer for ${locale.store}: ${video}`);
   const trailer = path.join(into, "trailer.mp4");
   make(video, trailer, "ffmpeg", [
     ...["-loglevel", "error", "-y", "-i", video, "-vf", "scale=540:960", "-c:v", "libx264", "-crf", "28"],
@@ -171,12 +183,11 @@ for (const locale of published) {
   const poster = path.join(into, "poster.webp");
   const frame = path.join(tmpdir(), `flatbots-poster-${locale.store}.png`);
   if (!existsSync(poster) || statSync(poster).mtimeMs < statSync(trailer).mtimeMs) {
-    // The crowd under the press at 0.8 s, from the full-size video, without the caption band at the top (down to the
-    // hazard stripe, 372 of 1920): the end card would repeat the logo above it, and the caption the screenshot beside it.
-    // 432 wide at quality 70: 45 KB against 70 at 540 and 78, with no difference a phone shows (2026-12-14). A poster
-    // has one address for every screen, and it loads with the page.
-    const play = "crop=870:1548:105:372,scale=432:768";
-    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "0.8", "-i", video, "-frames:v", "1", "-vf", play, frame]);
+    // The crowd under the press at 0.3 s, the trailer's first scene, from the full-size video: at 0.8 s it shows the hit
+    // of 822 that the first screenshot beside it shows too, and the end card would repeat the logo above it. 432 wide at
+    // quality 70: 45 KB against 70 at 540 and 78, with no difference a phone shows (2026-12-14). A poster has one
+    // address for every screen, and it loads with the page.
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "0.3", "-i", video, "-frames:v", "1", "-vf", "scale=432:768", frame]);
     make(frame, poster, "cwebp", ["-quiet", "-q", "70", frame, "-o", poster]);
     rmSync(frame);
   }
