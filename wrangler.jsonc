@@ -1,0 +1,12 @@
+// The site on Cloudflare: a Worker with no script, serving out/ (the static export) as files. A folder answers with its
+// index.html, a path without its trailing slash is redirected to it, and anything missing gets 404.html with a 404.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "flatbots-site",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

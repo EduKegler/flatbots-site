@@ -105,6 +105,14 @@ test("the web demo is in the build and stays out of search", () => {
   assert.match(robotsMeta(html("/play/")), /noindex/, "/play/ may be indexed");
 });
 
+test("Cloudflare keeps the files whose name carries a hash in the browser for good", () => {
+  const headers = readFileSync(path.join(OUT, "_headers"), "utf8");
+  for (const folder of ["/_next/static/*", "/play/assets/*"]) {
+    assert.match(headers, new RegExp(`^${folder.replaceAll("*", "\\*")}\\n\\s+Cache-Control: public, max-age=31536000, immutable`, "m"), folder);
+  }
+});
+
+// GitHub Pages served the site until 2026-12-14 and is the way back while Cloudflare settles in.
 test("GitHub Pages keeps the custom domain and serves _next/ as it is", () => {
   assert.equal(readFileSync(path.join(OUT, "CNAME"), "utf8").trim(), new URL(config.origin).host);
   // Without .nojekyll a branch deploy runs Jekyll, which drops every folder starting with _, the pages' CSS and JS.

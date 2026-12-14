@@ -1,4 +1,4 @@
-// Serves out/ as GitHub Pages does: a folder answers with its index.html, anything missing with 404.html.
+// Serves out/ as Cloudflare (wrangler.jsonc) and GitHub Pages do: a folder answers with its index.html, anything missing with 404.html.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";

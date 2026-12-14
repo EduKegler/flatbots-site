@@ -1,0 +1,5 @@
+# Cloudflare reads this file and does not serve it. Files whose name carries a hash never change, so browsers keep them.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/play/assets/*
+  Cache-Control: public, max-age=31536000, immutable

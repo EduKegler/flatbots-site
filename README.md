@@ -1,8 +1,10 @@
 # Flatbots site
 
 The game's site at https://flatbots.kegler.dev/: a page per language that sells the game and sends players to Google
-Play, the web demo at `/play/`, and the privacy policy. Next.js, exported as static files (`out/`) and served by GitHub
-Pages from the `gh-pages` branch.
+Play, the web demo at `/play/`, and the privacy policy. Next.js, exported as static files (`out/`) and served by a
+Cloudflare Worker with no script (`wrangler.jsonc`, the `flatbots-site` Worker of the Cloudflare account of
+eduardo@kegler.dev). No page needs a server: every one is rendered when the site is built. `public/_headers` keeps the
+files whose name carries a hash cached for a year.
 
 - **Pages per language** (`/`, `/pt/`) come from `components/Landing.tsx`. Their text, screenshots and video are the
   Play listing's, copied from the game's repository by `npm run sync` into `content/` and `public/media/`; the
@@ -23,5 +25,5 @@ Pages from the `gh-pages` branch.
 - `npm run dev`: the site at http://localhost:3000 (the privacy pages and `/play/` open only by their `index.html`).
 - `npm run sync`: brings the store text, pictures and video, and the web demo, from `../flatbots` (or `FLATBOTS_GAME`).
 - `npm run check`: types, content up to date with the game, the build and the tests (in Chromium, as the game's).
-- `npm run deploy`: `sync` and `check`, then pushes `out/` to `gh-pages` as its only commit. A change to the privacy
-  policy goes live this way too, not by pushing main.
+- `npm run deploy`: `sync` and `check`, then uploads `out/` to Cloudflare (`npx wrangler login` once, with
+  eduardo@kegler.dev). A change to the privacy policy goes live this way too, not by pushing main.
