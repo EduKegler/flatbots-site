@@ -6,6 +6,8 @@ export interface Ui {
   /** The official badge's text, as its alt. */
   badge: string;
   trailer: string;
+  /** The big button over the trailer's cover. */
+  playTrailer: string;
   screenshots: string;
   languages: string;
   privacy: string;
@@ -20,6 +22,7 @@ export const UI: Record<string, Ui> = {
     contact: "Contact",
     languages: "Language",
     playDemo: "Play the demo in your browser",
+    playTrailer: "Play the trailer",
     privacy: "Privacy Policy",
     screenshots: "Screenshots",
     titleSuffix: "Android game",
@@ -31,6 +34,7 @@ export const UI: Record<string, Ui> = {
     contact: "Contato",
     languages: "Idioma",
     playDemo: "Jogue a demo no navegador",
+    playTrailer: "Assistir ao trailer",
     privacy: "Política de privacidade",
     screenshots: "Capturas de tela",
     titleSuffix: "jogo para Android",

@@ -67,9 +67,21 @@ test("/: opening the page fetches only the site's own files, never the game or t
   const paths = requests.map((url) => new URL(url).pathname);
   assert.deepEqual(paths.filter((each) => each.startsWith("/play/")), [], "the game loaded before a tap");
   assert.deepEqual(paths.filter((each) => each.endsWith(".mp4")), [], "the video loaded before a tap");
-  // 2026-12-14: the page, its stylesheet, the font, Next's 5 scripts, the logo, the badge, the hero, the video's poster
-  // and the 6 screenshots, which Chromium fetches early though they are lazy, being close to the fold.
-  assert.ok(requests.length <= 18, `${requests.length} requests: ${paths.join(", ")}`);
+  // 2026-12-14: the page, its stylesheet, the font, Next's 5 scripts and the trailer button's (590 bytes), the logo,
+  // the badge, the hero, the video's poster and the 6 screenshots, which Chromium fetches early though they are lazy,
+  // being close to the fold.
+  assert.ok(requests.length <= 19, `${requests.length} requests: ${paths.join(", ")}`);
+  await page.close();
+});
+
+test("/: the big button over the trailer's cover plays it, then leaves", async () => {
+  const { page, requests } = await open("/");
+  const button = page.getByRole("button", { name: "Play the trailer" });
+  await button.click();
+  // Playwright's Chromium cannot decode H.264, so the video is followed to its fetch, not to a moving frame.
+  await button.waitFor({ state: "detached" });
+  await page.waitForFunction(() => document.querySelector("video")?.paused === false || document.querySelector("video")?.error);
+  assert.ok(requests.some((url) => url.endsWith("/trailer.mp4")), "the trailer was not fetched");
   await page.close();
 });
 

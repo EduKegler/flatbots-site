@@ -208,6 +208,53 @@ h1 {
   }
 }
 
+.trailer {
+  position: relative;
+  overflow: hidden;
+}
+
+.trailer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Over the cover until the trailer first plays (Trailer.tsx), and over any play button the phone draws there itself. */
+.trailer__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 3px solid var(--yellow);
+  border-radius: 50%;
+  background: rgb(8 8 40 / 72%);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 55%);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.trailer__play::before {
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-width: 15px 0 15px 25px;
+  border-style: solid;
+  border-color: transparent transparent transparent var(--yellow);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.trailer__play:hover {
+  background: rgb(8 8 40 / 88%);
+}
+
+.trailer__play:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
 .about {
   max-width: 680px;
   margin: 0 auto;

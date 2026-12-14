@@ -1,6 +1,7 @@
 import { preload } from "react-dom";
 import { listing, locale, playUrl, PUBLISHED } from "@/lib/site";
 import { structuredData } from "@/lib/metadata";
+import { Trailer } from "@/components/Trailer";
 import { AUTONYMS, COMPANY, EMAIL, ui } from "@/lib/ui";
 
 /** The official Google Play badge, in the page's language. Its picture carries transparent margins of its own. */
@@ -73,16 +74,7 @@ export function Landing({ slug }: { slug: string }) {
       <main>
         {/* A focus stop, so the arrow keys scroll the gallery: Safari makes none for a scrolling box. */}
         <section aria-label={words.screenshots} className="shots" tabIndex={0}>
-          <video
-            aria-label={words.trailer}
-            controls
-            height={960}
-            playsInline
-            poster={video.poster}
-            preload="none"
-            src={video.src}
-            width={540}
-          />
+          <Trailer label={words.trailer} play={words.playTrailer} poster={video.poster} src={video.src} />
           {shots.map((shot) => (
             <img
               alt={shot.alt}
