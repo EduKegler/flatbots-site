@@ -1,0 +1,224 @@
+:root {
+  --bg: #0e121a;
+  --line: #232a38;
+  --text: #e8e4d8;
+  --muted: #9aa3b2;
+  --yellow: #ffd534;
+  --orange: #f0a01c;
+  --ink: #080828;
+  --display: var(--font-rubik), system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+:lang(ko) {
+  word-break: keep-all;
+}
+
+:lang(ja) {
+  word-break: auto-phrase;
+}
+
+a {
+  color: var(--orange);
+}
+
+a:focus-visible,
+video:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero__art {
+  height: clamp(176px, 48.8vw, 400px);
+  background:
+    linear-gradient(to bottom, transparent 45%, var(--bg)),
+    url("/media/hero.webp") center 30% / cover no-repeat;
+}
+
+.languages {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(14 18 26 / 75%);
+  font-size: 14px;
+}
+
+.languages a {
+  color: var(--text);
+}
+
+.languages [aria-current] {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.hero__body {
+  position: relative;
+  max-width: 720px;
+  margin: clamp(-120px, -18vw, -64px) auto 0;
+  padding: 0 20px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+}
+
+.logo {
+  width: min(320px, 80vw);
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 55%));
+}
+
+.subtitle {
+  display: block;
+  margin-top: 2px;
+  color: var(--yellow);
+  font: 800 clamp(24px, 6.6vw, 38px) / 1.1 var(--display);
+  letter-spacing: 0.02em;
+  text-shadow: 0 3px 0 var(--ink);
+  text-transform: uppercase;
+}
+
+.short {
+  max-width: 34ch;
+  margin: 10px auto 14px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+}
+
+/* The badge picture has its own transparent margin, so it is drawn larger than the button beside it. */
+.badge img {
+  width: auto;
+  height: 76px;
+}
+
+.demo {
+  padding: 12px 18px;
+  border: 2px solid var(--yellow);
+  border-radius: 12px;
+  color: var(--yellow);
+  font: 800 15px/1.2 var(--display);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.demo:hover {
+  background: rgb(255 213 52 / 12%);
+}
+
+.shots {
+  display: flex;
+  gap: 12px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--line) transparent;
+}
+
+.shots > * {
+  flex: 0 0 auto;
+  width: min(62vw, 240px);
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  background: #05070b;
+  object-fit: cover;
+  scroll-snap-align: center;
+}
+
+.about {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 12px;
+}
+
+.about::before {
+  display: block;
+  height: 10px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #12151c 14px 28px);
+  content: "";
+}
+
+.about section:first-child p {
+  color: var(--text);
+  font: 800 clamp(22px, 6vw, 28px) / 1.25 var(--display);
+}
+
+.about h2 {
+  margin: 28px 0 6px;
+  color: var(--yellow);
+  font: 800 22px/1.2 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.about p {
+  margin: 0 0 12px;
+}
+
+.about ul {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+
+.about li::marker {
+  color: var(--yellow);
+}
+
+main > .calls {
+  margin: 8px auto 40px;
+  padding: 0 20px;
+}
+
+footer {
+  padding: 22px 20px 36px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+footer p {
+  margin: 4px 0;
+}

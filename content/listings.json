@@ -1,0 +1,168 @@
+{
+  "listings": {
+    "en": {
+      "name": "Flatbots: Robot Crusher",
+      "short": "Crush robots with a giant press, set off chain reactions. Incremental game.",
+      "blocks": [
+        {
+          "paragraphs": [
+            "One finger. One giant press. A factory floor packed with robots."
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "Drag the press across the floor and it slams down on its own. Robots go flat, their parts roll into the recycler, and every part becomes an upgrade."
+          ],
+          "items": []
+        },
+        {
+          "heading": "CHAIN REACTIONS",
+          "paragraphs": [
+            "Break an electric robot and watch the shock jump from robot to robot. Fire robots set their neighbors burning. Ice robots freeze everything around them. Purple robots split in two. Unlock combos like Steam, where fire hitting a frozen robot bursts into a blast."
+          ],
+          "items": []
+        },
+        {
+          "heading": "BUILD A BIGGER MACHINE",
+          "paragraphs": [],
+          "items": [
+            "116 modules to install: more reach, more speed, more damage, more battery, more robots.",
+            "Start with 30 robots per run and grow to 300.",
+            "8 milestones, each with its own factory map.",
+            "Short runs, perfect for a quick break."
+          ]
+        },
+        {
+          "heading": "NOTHING TO LOSE",
+          "paragraphs": [],
+          "items": [
+            "No defeat, no lives, no energy timers.",
+            "No ads.",
+            "Up to three saved games."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Play the first two milestones free. One purchase unlocks the whole factory, with nothing else to buy."
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "Crush hundreds of robots",
+          "src": "/media/en-US/01-crush.webp"
+        },
+        {
+          "alt": "Set off chain reactions",
+          "src": "/media/en-US/02-chain-reactions.webp"
+        },
+        {
+          "alt": "116 modules to install",
+          "src": "/media/en-US/03-modules.webp"
+        },
+        {
+          "alt": "Collect their parts",
+          "src": "/media/en-US/04-parts.webp"
+        },
+        {
+          "alt": "8 factory maps",
+          "src": "/media/en-US/05-maps.webp"
+        },
+        {
+          "alt": "Stronger every run",
+          "src": "/media/en-US/06-stronger.webp"
+        }
+      ],
+      "video": {
+        "poster": "/media/en-US/poster.webp",
+        "src": "/media/en-US/trailer.mp4"
+      }
+    },
+    "pt": {
+      "name": "Flatbots: Esmaga-Robôs",
+      "short": "Esmague robôs com a prensa gigante e solte reações em cadeia. Jogo incremental.",
+      "blocks": [
+        {
+          "paragraphs": [
+            "Um dedo. Uma prensa gigante. Um chão de fábrica lotado de robôs."
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "Arraste a prensa pelo chão e ela desce sozinha. Os robôs ficam achatados, as peças rolam até o reciclador e cada peça vira melhoria."
+          ],
+          "items": []
+        },
+        {
+          "heading": "REAÇÕES EM CADEIA",
+          "paragraphs": [
+            "Quebre um robô elétrico e veja o choque pular de robô em robô. Os de fogo põem fogo nos vizinhos. Os de gelo congelam tudo em volta. Os roxos se dividem em dois. Libere combos como o Vapor: fogo num robô congelado vira explosão."
+          ],
+          "items": []
+        },
+        {
+          "heading": "MONTE UMA MÁQUINA MAIOR",
+          "paragraphs": [],
+          "items": [
+            "116 módulos para instalar: mais alcance, mais velocidade, mais dano, mais bateria, mais robôs.",
+            "Comece com 30 robôs por ciclo e chegue a 300.",
+            "8 marcos, cada um com seu mapa da fábrica.",
+            "Ciclos curtos, perfeitos para uma pausa rápida."
+          ]
+        },
+        {
+          "heading": "NADA A PERDER",
+          "paragraphs": [],
+          "items": [
+            "Sem derrota, sem vidas, sem esperar energia.",
+            "Sem anúncios.",
+            "Até três jogos salvos."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Jogue os dois primeiros marcos de graça. Uma compra libera a fábrica inteira, sem mais nada para comprar."
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "Esmague centenas de robôs",
+          "src": "/media/pt-BR/01-crush.webp"
+        },
+        {
+          "alt": "Solte reações em cadeia",
+          "src": "/media/pt-BR/02-chain-reactions.webp"
+        },
+        {
+          "alt": "116 módulos para instalar",
+          "src": "/media/pt-BR/03-modules.webp"
+        },
+        {
+          "alt": "Junte as peças",
+          "src": "/media/pt-BR/04-parts.webp"
+        },
+        {
+          "alt": "8 mapas da fábrica",
+          "src": "/media/pt-BR/05-maps.webp"
+        },
+        {
+          "alt": "Mais forte a cada ciclo",
+          "src": "/media/pt-BR/06-stronger.webp"
+        }
+      ],
+      "video": {
+        "poster": "/media/pt-BR/poster.webp",
+        "src": "/media/pt-BR/trailer.mp4"
+      }
+    }
+  },
+  "numbers": {
+    "maps": 8,
+    "modules": 116
+  }
+}

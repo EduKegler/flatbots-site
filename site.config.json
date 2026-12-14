@@ -1,0 +1,18 @@
+{
+  "origin": "https://flatbots.kegler.dev",
+  "playId": "com.ekegler.flatbots",
+  "published": ["en", "pt"],
+  "locales": [
+    { "slug": "en", "path": "/", "store": "en-US", "htmlLang": "en", "hreflang": "en", "ogLocale": "en_US", "playHl": "en", "badge": "en", "privacy": "/privacy/" },
+    { "slug": "pt", "path": "/pt/", "store": "pt-BR", "htmlLang": "pt-BR", "hreflang": "pt", "ogLocale": "pt_BR", "playHl": "pt_BR", "badge": "pt-br", "privacy": "/pt/privacy/" },
+    { "slug": "es", "path": "/es/", "store": "es-419", "htmlLang": "es", "hreflang": "es", "ogLocale": "es_LA", "playHl": "es_419", "badge": "es-419", "privacy": "/es/privacy/" },
+    { "slug": "de", "path": "/de/", "store": "de-DE", "htmlLang": "de", "hreflang": "de", "ogLocale": "de_DE", "playHl": "de", "badge": "de", "privacy": "/de/privacy/" },
+    { "slug": "fr", "path": "/fr/", "store": "fr-FR", "htmlLang": "fr", "hreflang": "fr", "ogLocale": "fr_FR", "playHl": "fr", "badge": "fr", "privacy": "/fr/privacy/" },
+    { "slug": "it", "path": "/it/", "store": "it-IT", "htmlLang": "it", "hreflang": "it", "ogLocale": "it_IT", "playHl": "it", "badge": "it", "privacy": "/it/privacy/" },
+    { "slug": "pl", "path": "/pl/", "store": "pl-PL", "htmlLang": "pl", "hreflang": "pl", "ogLocale": "pl_PL", "playHl": "pl", "badge": "pl", "privacy": "/pl/privacy/" },
+    { "slug": "ru", "path": "/ru/", "store": "ru-RU", "htmlLang": "ru", "hreflang": "ru", "ogLocale": "ru_RU", "playHl": "ru", "badge": "ru", "privacy": "/ru/privacy/" },
+    { "slug": "ko", "path": "/ko/", "store": "ko-KR", "htmlLang": "ko", "hreflang": "ko", "ogLocale": "ko_KR", "playHl": "ko", "badge": "ko", "privacy": "/ko/privacy/" },
+    { "slug": "ja", "path": "/ja/", "store": "ja-JP", "htmlLang": "ja", "hreflang": "ja", "ogLocale": "ja_JP", "playHl": "ja", "badge": "ja", "privacy": "/ja/privacy/" },
+    { "slug": "zh-hans", "path": "/zh-hans/", "store": "zh-CN", "htmlLang": "zh-Hans", "hreflang": "zh-Hans", "ogLocale": "zh_CN", "playHl": "zh_CN", "badge": "zh-cn", "privacy": "/zh-hans/privacy/" }
+  ]
+}

@@ -1,0 +1,51 @@
+import config from "@/site.config.json";
+import content from "@/content/listings.json";
+
+export type Locale = (typeof config.locales)[number];
+
+export interface Block {
+  heading?: string;
+  paragraphs: string[];
+  items: string[];
+}
+
+export interface Listing {
+  name: string;
+  short: string;
+  blocks: Block[];
+  shots: { alt: string; src: string }[];
+  video: { poster: string; src: string };
+}
+
+export const ORIGIN = config.origin;
+
+/** The languages with a page on the site: those the game on Google Play speaks, in site.config.json's order. */
+export const PUBLISHED: Locale[] = config.locales.filter((each) => config.published.includes(each.slug));
+
+export function locale(slug: string): Locale {
+  const found = PUBLISHED.find((each) => each.slug === slug);
+  if (!found) throw new Error(`No published language ${slug}`);
+  return found;
+}
+
+export function listing(slug: string): Listing {
+  const found = (content.listings as Record<string, Listing>)[slug];
+  if (!found) throw new Error(`content/listings.json has no ${slug}: run npm run sync`);
+  return found;
+}
+
+/**
+ * The game's Google Play page, in the page's language, with the site and the page's language as the source and
+ * campaign the Play Console's acquisition reports show.
+ */
+export function playUrl(each: Locale): string {
+  const url = new URL("https://play.google.com/store/apps/details");
+  url.searchParams.set("id", config.playId);
+  url.searchParams.set("hl", each.playHl);
+  url.searchParams.set("utm_source", "site");
+  url.searchParams.set("utm_campaign", each.slug);
+  return url.toString();
+}
+
+/** The Play page with no tracking, for the structured data. */
+export const PLAY_PAGE = `https://play.google.com/store/apps/details?id=${config.playId}`;

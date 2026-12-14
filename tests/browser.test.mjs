@@ -1,0 +1,76 @@
+// The pages as a phone opens them, in Chromium (playwright-core's, the one the game's browser tests use). Run after the
+// build: npm test.
+import assert from "node:assert/strict";
+import { after, test } from "node:test";
+import { chromium } from "playwright-core";
+import { serveOut } from "./serve.mjs";
+
+// Started by the first test that runs, so a run that filters every test out starts nothing and ends at once.
+const site = { origin: "", close: async () => undefined };
+/** @type {import("playwright-core").Browser | undefined} */
+let browser;
+
+after(async () => {
+  await browser?.close();
+  await site.close();
+});
+
+const PHONE = { deviceScaleFactor: 2, hasTouch: true, isMobile: true, viewport: { height: 640, width: 360 } };
+
+/** Opens a path on a small phone and records every request until the network is quiet. */
+async function open(urlPath) {
+  if (!browser) {
+    Object.assign(site, await serveOut());
+    browser = await chromium.launch({ args: ["--use-angle=metal"] });
+  }
+  const page = await browser.newPage(PHONE);
+  /** @type {string[]} */
+  const requests = [];
+  page.on("request", (request) => requests.push(request.url()));
+  await page.goto(`${site.origin}${urlPath}`, { waitUntil: "networkidle" });
+  return { page, requests };
+}
+
+for (const [urlPath, badge] of [
+  ["/", "Get it on Google Play"],
+  ["/pt/", "Disponível no Google Play"],
+]) {
+  test(`${urlPath}: the Google Play badge shows whole without scrolling on a 360 x 640 phone`, async () => {
+    const { page } = await open(urlPath);
+    const box = await page.getByRole("link", { name: badge }).first().boundingBox();
+    assert.ok(box, "no badge");
+    assert.ok(box.y >= 0 && box.y + box.height <= 640, `the badge spans ${box.y} to ${box.y + box.height}`);
+    await page.close();
+  });
+}
+
+test("/: opening the page fetches only the site's own files, never the game or the video", async () => {
+  const { page, requests } = await open("/");
+  const elsewhere = requests.filter((url) => !url.startsWith(site.origin));
+  assert.deepEqual(elsewhere, [], "requests to another site");
+  const paths = requests.map((url) => new URL(url).pathname);
+  assert.deepEqual(paths.filter((each) => each.startsWith("/play/")), [], "the game loaded before a tap");
+  assert.deepEqual(paths.filter((each) => each.endsWith(".mp4")), [], "the video loaded before a tap");
+  // 2026-12-14: the page, its stylesheet, the font, Next's 5 scripts, the logo, the badge, the hero, the video's poster
+  // and the 6 screenshots, which Chromium fetches early though they are lazy, being close to the fold.
+  assert.ok(requests.length <= 18, `${requests.length} requests: ${paths.join(", ")}`);
+  await page.close();
+});
+
+test("/: the demo button opens the game, which boots from the site with every file found", async () => {
+  const { page } = await open("/");
+  /** @type {string[]} */
+  const missing = [];
+  page.on("response", (response) => {
+    if (response.status() >= 400) missing.push(`${response.status()} ${response.url()}`);
+  });
+  await page.getByRole("link", { name: "Play the demo in your browser" }).first().click();
+  await page.waitForURL(`${site.origin}/play/`);
+  // The splash leaves the page once the game is up, and the home's power button shows.
+  await page.locator("#boot").waitFor({ state: "detached", timeout: 30_000 });
+  await page.waitForLoadState("networkidle");
+  assert.deepEqual(missing, []);
+  assert.ok((await page.locator("canvas").count()) > 0, "the game drew no canvas");
+  await page.getByText(/^start$/i).waitFor({ state: "visible", timeout: 10_000 });
+  await page.close();
+});

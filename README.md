@@ -1,5 +1,27 @@
 # Flatbots site
 
-Privacy policy of Flatbots, served by GitHub Pages at https://flatbots.kegler.dev/.
-The text comes from `docs/design/privacy-policy.md` in the game's repository; change both together.
-Keep these pages out of search results: every page carries `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">`. There is deliberately no `robots.txt` blocking crawlers, since a crawler that cannot fetch a page never sees its noindex.
+The game's site at https://flatbots.kegler.dev/: a page per language that sells the game and sends players to Google
+Play, the web demo at `/play/`, and the privacy policy. Next.js, exported as static files (`out/`) and served by GitHub
+Pages from the `gh-pages` branch.
+
+- **Pages per language** (`/`, `/pt/`) come from `components/Landing.tsx`. Their text, screenshots and video are the
+  Play listing's, copied from the game's repository by `npm run sync` into `content/` and `public/media/`; the
+  numbers in them are checked against the game's data by the game's `tests/store-listing.test.ts`. Search engines may
+  index these pages (Eduardo, 2026-12-14).
+- **A language gets a page** only once the game on Google Play speaks it: add its slug to `published` in
+  `site.config.json`, its words to `lib/ui.ts`, then `npm run sync`. Until then its page would send players to a game
+  in English.
+- **The privacy policy** is static HTML in `public/privacy/` and `public/<language>/privacy/`, kept out of search by
+  `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">` on every one of them. Its text comes from
+  `docs/design/privacy-policy.md` in the game's repository; change both together. The game opens these addresses, so
+  they must never move: `npm test` fails when one the game links is missing. `robots.txt` blocks nothing, since a
+  crawler that cannot fetch a page never sees its noindex.
+- **The web demo** at `/play/` is the game's `npm run web-demo` build, copied by `npm run sync` and not committed.
+
+## Commands
+
+- `npm run dev`: the site at http://localhost:3000 (the privacy pages and `/play/` open only by their `index.html`).
+- `npm run sync`: brings the store text, pictures and video, and the web demo, from `../flatbots` (or `FLATBOTS_GAME`).
+- `npm run check`: types, content up to date with the game, the build and the tests (in Chromium, as the game's).
+- `npm run deploy`: `sync` and `check`, then pushes `out/` to `gh-pages` as its only commit. A change to the privacy
+  policy goes live this way too, not by pushing main.
