@@ -27,3 +27,5 @@ files whose name carries a hash cached for a year.
 - `npm run check`: types, content up to date with the game, the build and the tests (in Chromium, as the game's).
 - `npm run deploy`: `sync` and `check`, then uploads `out/` to Cloudflare (`npx wrangler login` once, with
   eduardo@kegler.dev). A change to the privacy policy goes live this way too, not by pushing main.
+- `npm run pagespeed`: PageSpeed Insights on the live site, phone and computer (`-- /pt/` for another page). Its API
+  key is read from the Keychain item `flatbots-pagespeed` or `PAGESPEED_KEY`.
