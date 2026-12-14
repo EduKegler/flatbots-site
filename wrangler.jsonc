@@ -4,6 +4,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "flatbots-site",
   "compatibility_date": "2026-12-14",
+  "routes": [{ "pattern": "flatbots.kegler.dev", "custom_domain": true }],
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",
