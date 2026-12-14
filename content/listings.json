@@ -52,33 +52,33 @@
       "shots": [
         {
           "alt": "Crush hundreds of robots",
-          "small": "/media/en-US/01-crush-270.webp",
-          "src": "/media/en-US/01-crush.webp"
+          "src": "/media/en-US/01-crush.webp",
+          "srcSet": "/media/en-US/01-crush-270.webp 270w, /media/en-US/01-crush-432.webp 432w, /media/en-US/01-crush.webp 540w"
         },
         {
           "alt": "Set off chain reactions",
-          "small": "/media/en-US/02-chain-reactions-270.webp",
-          "src": "/media/en-US/02-chain-reactions.webp"
+          "src": "/media/en-US/02-chain-reactions.webp",
+          "srcSet": "/media/en-US/02-chain-reactions-270.webp 270w, /media/en-US/02-chain-reactions-432.webp 432w, /media/en-US/02-chain-reactions.webp 540w"
         },
         {
           "alt": "116 modules to install",
-          "small": "/media/en-US/03-modules-270.webp",
-          "src": "/media/en-US/03-modules.webp"
+          "src": "/media/en-US/03-modules.webp",
+          "srcSet": "/media/en-US/03-modules-270.webp 270w, /media/en-US/03-modules-432.webp 432w, /media/en-US/03-modules.webp 540w"
         },
         {
           "alt": "Collect their parts",
-          "small": "/media/en-US/04-parts-270.webp",
-          "src": "/media/en-US/04-parts.webp"
+          "src": "/media/en-US/04-parts.webp",
+          "srcSet": "/media/en-US/04-parts-270.webp 270w, /media/en-US/04-parts-432.webp 432w, /media/en-US/04-parts.webp 540w"
         },
         {
           "alt": "8 factory maps",
-          "small": "/media/en-US/05-maps-270.webp",
-          "src": "/media/en-US/05-maps.webp"
+          "src": "/media/en-US/05-maps.webp",
+          "srcSet": "/media/en-US/05-maps-270.webp 270w, /media/en-US/05-maps-432.webp 432w, /media/en-US/05-maps.webp 540w"
         },
         {
           "alt": "Stronger every run",
-          "small": "/media/en-US/06-stronger-270.webp",
-          "src": "/media/en-US/06-stronger.webp"
+          "src": "/media/en-US/06-stronger.webp",
+          "srcSet": "/media/en-US/06-stronger-270.webp 270w, /media/en-US/06-stronger-432.webp 432w, /media/en-US/06-stronger.webp 540w"
         }
       ],
       "video": {
@@ -138,33 +138,33 @@
       "shots": [
         {
           "alt": "Esmague centenas de robôs",
-          "small": "/media/pt-BR/01-crush-270.webp",
-          "src": "/media/pt-BR/01-crush.webp"
+          "src": "/media/pt-BR/01-crush.webp",
+          "srcSet": "/media/pt-BR/01-crush-270.webp 270w, /media/pt-BR/01-crush-432.webp 432w, /media/pt-BR/01-crush.webp 540w"
         },
         {
           "alt": "Solte reações em cadeia",
-          "small": "/media/pt-BR/02-chain-reactions-270.webp",
-          "src": "/media/pt-BR/02-chain-reactions.webp"
+          "src": "/media/pt-BR/02-chain-reactions.webp",
+          "srcSet": "/media/pt-BR/02-chain-reactions-270.webp 270w, /media/pt-BR/02-chain-reactions-432.webp 432w, /media/pt-BR/02-chain-reactions.webp 540w"
         },
         {
           "alt": "116 módulos para instalar",
-          "small": "/media/pt-BR/03-modules-270.webp",
-          "src": "/media/pt-BR/03-modules.webp"
+          "src": "/media/pt-BR/03-modules.webp",
+          "srcSet": "/media/pt-BR/03-modules-270.webp 270w, /media/pt-BR/03-modules-432.webp 432w, /media/pt-BR/03-modules.webp 540w"
         },
         {
           "alt": "Junte as peças",
-          "small": "/media/pt-BR/04-parts-270.webp",
-          "src": "/media/pt-BR/04-parts.webp"
+          "src": "/media/pt-BR/04-parts.webp",
+          "srcSet": "/media/pt-BR/04-parts-270.webp 270w, /media/pt-BR/04-parts-432.webp 432w, /media/pt-BR/04-parts.webp 540w"
         },
         {
           "alt": "8 mapas da fábrica",
-          "small": "/media/pt-BR/05-maps-270.webp",
-          "src": "/media/pt-BR/05-maps.webp"
+          "src": "/media/pt-BR/05-maps.webp",
+          "srcSet": "/media/pt-BR/05-maps-270.webp 270w, /media/pt-BR/05-maps-432.webp 432w, /media/pt-BR/05-maps.webp 540w"
         },
         {
           "alt": "Mais forte a cada ciclo",
-          "small": "/media/pt-BR/06-stronger-270.webp",
-          "src": "/media/pt-BR/06-stronger.webp"
+          "src": "/media/pt-BR/06-stronger.webp",
+          "srcSet": "/media/pt-BR/06-stronger-270.webp 270w, /media/pt-BR/06-stronger-432.webp 432w, /media/pt-BR/06-stronger.webp 540w"
         }
       ],
       "video": {

@@ -1,4 +1,3 @@
-import { preload } from "react-dom";
 import { listing, locale, playUrl, PUBLISHED } from "@/lib/site";
 import { structuredData } from "@/lib/metadata";
 import { Trailer } from "@/components/Trailer";
@@ -25,8 +24,8 @@ function Calls({ slug }: { slug: string }) {
   );
 }
 
-/** The feature graphic behind the title, which site.css draws: named here too, so it loads before the stylesheet asks. */
-const HERO = "/media/hero.webp";
+/** The art's drawn width: the phone's, and at most its own 1024 on a wider screen, where it shrinks (site.css). */
+const HERO_SIZES = "(min-width: 600px) min(1024px, 100vw), 100vw";
 
 /** A screenshot's drawn width: 62% of a phone, at most 240, and a seventh of the row on a wide screen (site.css). */
 const SHOT_SIZES = "(min-width: 1200px) min(240px, calc((100vw - 112px) / 7)), min(62vw, 240px)";
@@ -41,7 +40,6 @@ export function Landing({ slug }: { slug: string }) {
   const words = ui(slug);
   const { blocks, name, shots, short, video } = listing(slug);
   const subtitle = name.replace(/^Flatbots\s*[:：]\s*/u, "");
-  preload(HERO, { as: "image", fetchPriority: "high" });
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: structuredData(slug) }} type="application/ld+json" />
@@ -61,10 +59,29 @@ export function Landing({ slug }: { slug: string }) {
             )}
           </nav>
         )}
-        <div className="hero__art" />
+        {/* The page's largest paint on a phone, so it is an image the browser finds in the page and fetches first. */}
+        <div className="hero__art">
+          <img
+            alt=""
+            fetchPriority="high"
+            height={500}
+            sizes={HERO_SIZES}
+            src="/media/hero.webp"
+            srcSet="/media/hero-512.webp 512w, /media/hero-768.webp 768w, /media/hero.webp 1024w"
+            width={1024}
+          />
+        </div>
         <div className="hero__body">
           <h1>
-            <img alt="Flatbots" className="logo" height={246} src="/media/logo.webp" width={560} />
+            <img
+              alt="Flatbots"
+              className="logo"
+              height={246}
+              sizes="min(320px, 80vw)"
+              src="/media/logo.webp"
+              srcSet="/media/logo-320.webp 320w, /media/logo.webp 560w"
+              width={560}
+            />
             <span className="subtitle">{subtitle}</span>
           </h1>
           <p className="short">{short}</p>
@@ -84,7 +101,7 @@ export function Landing({ slug }: { slug: string }) {
               loading="lazy"
               sizes={SHOT_SIZES}
               src={shot.src}
-              srcSet={`${shot.small} 270w, ${shot.src} 540w`}
+              srcSet={shot.srcSet}
               width={540}
             />
           ))}

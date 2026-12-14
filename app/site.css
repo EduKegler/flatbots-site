@@ -57,17 +57,25 @@ video {
   position: relative;
 }
 
-/*
- * The feature graphic whole, never past its own 1024 px: blown up, it was cropped to the press and the robot's forehead.
- * Landing.tsx preloads the same file.
- */
+/* The feature graphic whole, never past its own 1024 px: blown up, it was cropped to the press and the robot's forehead. */
 .hero__art {
+  position: relative;
   max-width: 1024px;
   aspect-ratio: 1024 / 500;
   margin: 0 auto;
-  background:
-    linear-gradient(to bottom, transparent 45%, var(--bg)),
-    url("/media/hero.webp") center / cover no-repeat;
+}
+
+.hero__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__art::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 45%, var(--bg));
+  content: "";
 }
 
 /*

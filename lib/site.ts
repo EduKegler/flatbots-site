@@ -13,7 +13,7 @@ export interface Listing {
   name: string;
   short: string;
   blocks: Block[];
-  shots: { alt: string; small: string; src: string }[];
+  shots: { alt: string; src: string; srcSet: string }[];
   video: { poster: string; src: string };
 }
 

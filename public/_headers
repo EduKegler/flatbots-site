@@ -3,3 +3,10 @@
   Cache-Control: public, max-age=31536000, immutable
 /play/assets/*
   Cache-Control: public, max-age=31536000, immutable
+# Every page: HTTPS only (browsers already know it for all of .dev, the header says it for the rest), no other site may
+# frame the pages, a link opened from them cannot reach back, and a file is read as the type it is sent as.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  X-Content-Type-Options: nosniff

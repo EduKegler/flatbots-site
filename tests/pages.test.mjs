@@ -126,16 +126,24 @@ test("each published page answers its other addresses with a permanent redirect"
   }
 });
 
-test("the page asks for the art behind its title before the stylesheet does, at the address the stylesheet uses", () => {
-  const css = readdirSync(path.join(OUT, "_next", "static", "chunks"))
-    .filter((file) => file.endsWith(".css"))
-    .map((file) => readFileSync(path.join(OUT, "_next", "static", "chunks", file), "utf8"))
-    .join("");
-  const art = /\.hero__art\{[^}]*url\(([^)]+)\)/.exec(css)?.[1]?.replaceAll(/["']/g, "");
-  assert.ok(art, "no art in .hero__art");
+test("the art behind the title is an image the page names, fetched first", () => {
   for (const each of published) {
-    const preloads = tags(html(each.path), "link").filter((tag) => attribute(tag, "rel") === "preload" && attribute(tag, "as") === "image");
-    assert.ok(preloads.some((tag) => attribute(tag, "href") === art), `${each.path} does not preload ${art}`);
+    const page = html(each.path);
+    const art = /<div class="hero__art">\s*(<img\b[^>]*>)/.exec(page)?.[1];
+    assert.ok(art, `${each.path} has no image in .hero__art`);
+    assert.equal(attribute(art, "fetchPriority")?.toLowerCase(), "high", `${each.path}'s art is not fetched first`);
+    assert.notEqual(attribute(art, "loading"), "lazy", `${each.path}'s art waits for the layout`);
+  }
+});
+
+test("every picture size a page offers is in the build, so no screen gets a broken image", () => {
+  for (const each of published) {
+    for (const tag of tags(html(each.path), "img")) {
+      const candidates = (attribute(tag, "srcSet") ?? "").split(",").map((one) => one.trim().split(/\s+/)[0]).filter(Boolean);
+      for (const url of [attribute(tag, "src"), ...candidates]) {
+        assert.ok(url && existsSync(path.join(OUT, decodeURI(url))), `${each.path} offers ${url}, which is not in the build`);
+      }
+    }
   }
 });
 
@@ -143,6 +151,13 @@ test("Cloudflare keeps the files whose name carries a hash in the browser for go
   const headers = readFileSync(path.join(OUT, "_headers"), "utf8");
   for (const folder of ["/_next/static/*", "/play/assets/*"]) {
     assert.match(headers, new RegExp(`^${folder.replaceAll("*", "\\*")}\\n\\s+Cache-Control: public, max-age=31536000, immutable`, "m"), folder);
+  }
+});
+
+test("every page is sent HTTPS only, unframeable, and with its own type", () => {
+  const rules = /^\/\*\n((?:\s+.+\n?)+)/m.exec(readFileSync(path.join(OUT, "_headers"), "utf8"))?.[1] ?? "";
+  for (const header of ["Strict-Transport-Security: max-age=", "X-Frame-Options: DENY", "Cross-Origin-Opener-Policy: same-origin", "X-Content-Type-Options: nosniff"]) {
+    assert.ok(rules.includes(header), `/* lacks ${header}`);
   }
 });
 

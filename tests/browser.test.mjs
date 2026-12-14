@@ -48,6 +48,22 @@ for (const [urlPath, link, device, name] of [
   });
 }
 
+// PageSpeed's phone, a Moto G Power: the pictures it fetches on opening the page share a slow line with the art behind
+// the title, its largest paint. 2026-12-14: 351 KiB (the art at 768, the logo, the badge, the poster and the 6
+// screenshots at 432), from 486 with every picture at its largest.
+test("/: on a phone of 1.75 pixels per point the pictures fetched on opening weigh at most 380 KiB", async () => {
+  const { page } = await open("/", { deviceScaleFactor: 1.75, hasTouch: true, isMobile: true, viewport: { height: 823, width: 412 } });
+  const pictures = await page.evaluate(() =>
+    performance
+      .getEntriesByType("resource")
+      .filter((entry) => /\.(webp|png|jpg)$/.test(new URL(entry.name).pathname))
+      .map((entry) => [new URL(entry.name).pathname, entry.encodedBodySize]),
+  );
+  const kib = Math.round(pictures.reduce((sum, [, bytes]) => sum + bytes, 0) / 1024);
+  assert.ok(kib <= 380, `${kib} KiB: ${pictures.map(([name, bytes]) => `${name} ${Math.round(bytes / 1024)}`).join(", ")}`);
+  await page.close();
+});
+
 test("/: a screen of one pixel per point fetches the half-size screenshots, never the full ones", async () => {
   const { page, requests } = await open("/", { deviceScaleFactor: 1, viewport: { height: 800, width: 1280 } });
   await page.locator(".shots img").evaluateAll(async (images) => {
@@ -56,7 +72,7 @@ test("/: a screen of one pixel per point fetches the half-size screenshots, neve
   });
   const shots = requests.map((url) => new URL(url).pathname).filter((each) => /\/0\d-[^/]+\.webp$/.test(each));
   assert.equal(shots.length, 6, shots.join(", "));
-  assert.deepEqual(shots.filter((each) => !each.endsWith("-270.webp")), [], "full-size screenshots fetched");
+  assert.deepEqual(shots.filter((each) => !each.endsWith("-270.webp")), [], "larger screenshots fetched");
   await page.close();
 });
 
@@ -67,10 +83,10 @@ test("/: opening the page fetches only the site's own files, never the game or t
   const paths = requests.map((url) => new URL(url).pathname);
   assert.deepEqual(paths.filter((each) => each.startsWith("/play/")), [], "the game loaded before a tap");
   assert.deepEqual(paths.filter((each) => each.endsWith(".mp4")), [], "the video loaded before a tap");
-  // 2026-12-14: the page, its stylesheet, the font, Next's 5 scripts and the trailer button's (590 bytes), the logo,
-  // the badge, the hero, the video's poster and the 6 screenshots, which Chromium fetches early though they are lazy,
-  // being close to the fold.
-  assert.ok(requests.length <= 19, `${requests.length} requests: ${paths.join(", ")}`);
+  // 2026-12-14: the page (its stylesheet inside it), the font, Next's 5 scripts and the trailer button's (590 bytes),
+  // the logo, the badge, the hero, the video's poster and the 6 screenshots, which Chromium fetches early though they
+  // are lazy, being close to the fold.
+  assert.ok(requests.length <= 18, `${requests.length} requests: ${paths.join(", ")}`);
   await page.close();
 });
 

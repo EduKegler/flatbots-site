@@ -3,8 +3,8 @@
 //   - content/listings.json: each language's Play name, short and full description from docs/design/store-listing.md,
 //     whose numbers tests/store-listing.test.ts checks against src/data, and the screenshots' captions as alt text;
 //   - content/privacy-urls.json: every privacy policy address the game opens, which the site must keep serving;
-//   - public/media/: the captioned screenshots as 540 x 960 webp and at half that, the store video made small, its
-//     poster, the feature graphic as the hero and the link preview, and the official Google Play badges;
+//   - public/media/: the captioned screenshots as 540 x 960 webp and smaller, the store video made small, its poster,
+//     the feature graphic as the hero (also smaller) and the link preview, the logo, and the official Play badges;
 //   - public/_redirects: a 301 from each published page's other addresses (/pt, /pt.html, /pt/index.html) to it;
 //   - public/play/: the web demo, built in the game's repository with `npm run web-demo` (not committed).
 // Only the public text and pictures are copied, never the store document's notes.
@@ -67,6 +67,11 @@ function captionText(lines, counts) {
     .trim();
 }
 
+/** The screenshots' widths below 540, for a 240-wide tile: on 1 pixel per point, and on 1.75 (PageSpeed's phone). */
+const SHOT_WIDTHS = [270, 432];
+const shotFile = (locale, shot, width) =>
+  `/media/${locale.store}/${shot.file.replace(/\.\w+$/, width ? `-${width}.webp` : ".webp")}`;
+
 function content() {
   const markdown = gameFile("docs", "design", "store-listing.md");
   const captions = gameJson("docs", "design", "art", "store", "scripts", "captions.json");
@@ -80,8 +85,8 @@ function content() {
       ...listing(markdown, locale.store),
       shots: shots.map((shot) => ({
         alt: captionText(caption[shot.caption], counts),
-        small: `/media/${locale.store}/${shot.file.replace(/\.\w+$/, "-270.webp")}`,
         src: `/media/${locale.store}/${shot.file.replace(/\.\w+$/, ".webp")}`,
+        srcSet: [...SHOT_WIDTHS.map((width) => `${shotFile(locale, shot, width)} ${width}w`), `${shotFile(locale, shot)} 540w`].join(", "),
       })),
       video: { poster: `/media/${locale.store}/poster.webp`, src: `/media/${locale.store}/trailer.mp4` },
     };
@@ -157,9 +162,11 @@ for (const locale of published) {
     const source = path.join(store, "screenshots", locale.store, shot.file);
     const target = path.join(into, shot.file.replace(/\.\w+$/, ".webp"));
     make(source, target, "cwebp", ["-quiet", "-q", "80", "-resize", "540", "960", source, "-o", target]);
-    // Half size, for a screen of one pixel per point, where a screenshot is drawn at most 240 wide.
-    const small = target.replace(/\.webp$/, "-270.webp");
-    make(source, small, "cwebp", ["-quiet", "-q", "80", "-resize", "270", "480", source, "-o", small]);
+    // Smaller ones, which the browser picks on screens of fewer pixels per point (the page's srcset).
+    for (const width of SHOT_WIDTHS) {
+      const smaller = path.join(root, "public", shotFile(locale, shot, width));
+      make(source, smaller, "cwebp", ["-quiet", "-q", "80", "-resize", `${width}`, `${(width * 16) / 9}`, source, "-o", smaller]);
+    }
   }
   const video = path.join(game, ".scratch", "store-video", `flatbots-preview-${locale.store}.mp4`);
   if (!existsSync(video)) throw new Error(`No store video for ${locale.store}: ${video}`);
@@ -173,9 +180,11 @@ for (const locale of published) {
   if (!existsSync(poster) || statSync(poster).mtimeMs < statSync(trailer).mtimeMs) {
     // The crowd under the press at 0.8 s, from the full-size video, without the caption band at the top (down to the
     // hazard stripe, 372 of 1920): the end card would repeat the logo above it, and the caption the screenshot beside it.
-    const play = "crop=870:1548:105:372,scale=540:960";
+    // 432 wide at quality 70: 45 KB against 70 at 540 and 78, with no difference a phone shows (2026-12-14). A poster
+    // has one address for every screen, and it loads with the page.
+    const play = "crop=870:1548:105:372,scale=432:768";
     execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "0.8", "-i", video, "-frames:v", "1", "-vf", play, frame]);
-    make(frame, poster, "cwebp", ["-quiet", "-q", "78", frame, "-o", poster]);
+    make(frame, poster, "cwebp", ["-quiet", "-q", "70", frame, "-o", poster]);
     rmSync(frame);
   }
   const badge = path.join(media, "badges", `${locale.badge}.png`);
@@ -188,7 +197,12 @@ for (const locale of published) {
 }
 
 const feature = path.join(store, "play-feature-1024x500.png");
+// The art behind the title, the page's largest paint on a phone: whole, and at the widths a phone needs (the page's srcset).
 make(feature, path.join(media, "hero.webp"), "cwebp", ["-quiet", "-q", "78", feature, "-o", path.join(media, "hero.webp")]);
+for (const width of [512, 768]) {
+  const hero = path.join(media, `hero-${width}.webp`);
+  make(feature, hero, "cwebp", ["-quiet", "-q", "78", "-resize", `${width}`, "0", feature, "-o", hero]);
+}
 const logo = path.join(game, "public", "art", "brand", "flatbots-logo.webp");
 // The link preview: the feature graphic at the 1200 x 630 the networks crop to, with the logo on the left, its side darkened.
 const og = path.join(media, "og.jpg");
@@ -202,7 +216,9 @@ make(feature, og, "magick", [
 const icon = path.join(store, "play-icon-512.png");
 make(icon, path.join(root, "app", "icon.png"), "magick", [icon, "-resize", "192x192", path.join(root, "app", "icon.png")]);
 make(icon, path.join(root, "app", "apple-icon.png"), "magick", [icon, "-resize", "180x180", path.join(root, "app", "apple-icon.png")]);
-make(logo, path.join(media, "logo.webp"), "cwebp", ["-quiet", "-q", "85", "-resize", "560", "0", logo, "-o", path.join(media, "logo.webp")]);
+// Quality 75: 30 KB against 37 at 85, the same to the eye at 250% (2026-12-14). 320 wide for 1 pixel per point.
+make(logo, path.join(media, "logo.webp"), "cwebp", ["-quiet", "-q", "75", "-resize", "560", "0", logo, "-o", path.join(media, "logo.webp")]);
+make(logo, path.join(media, "logo-320.webp"), "cwebp", ["-quiet", "-q", "75", "-resize", "320", "0", logo, "-o", path.join(media, "logo-320.webp")]);
 
 const demo = path.join(game, ".scratch", "web-demo");
 const play = path.join(root, "public", "play");
