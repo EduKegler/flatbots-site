@@ -6,7 +6,7 @@ Cloudflare Worker with no script (`wrangler.jsonc`, the `flatbots-site` Worker o
 eduardo@kegler.dev). No page needs a server: every one is rendered when the site is built. `public/_headers` keeps the
 files whose name carries a hash cached for a year.
 
-- **Pages per language** (`/`, `/pt/`) come from `components/Landing.tsx`. Their text, screenshots and video are the
+- **Pages per language** (`/`, `/pt/`, `/ja/` and eight more) come from `components/Landing.tsx`. Their text, screenshots and video are the
   Play listing's, copied from the game's repository by `npm run sync` into `content/` and `public/media/`; the
   numbers in them are checked against the game's data by the game's `tests/store-listing.test.ts`. Search engines may
   index these pages (Eduardo, 2026-12-14).

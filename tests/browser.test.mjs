@@ -1,9 +1,14 @@
 // The pages as a phone opens them, in Chromium (playwright-core's, the one the game's browser tests use). Run after the
 // build: npm test.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { after, test } from "node:test";
 import { chromium } from "playwright-core";
 import { serveOut } from "./serve.mjs";
+
+const config = JSON.parse(readFileSync(path.join(import.meta.dirname, "..", "site.config.json"), "utf8"));
+const published = config.locales.filter((each) => config.published.includes(each.slug));
 
 // Started by the first test that runs, so a run that filters every test out starts nothing and ends at once.
 const site = { origin: "", close: async () => undefined };
@@ -33,20 +38,39 @@ async function open(urlPath, device = PHONE) {
 
 // The phone, and a 1366 x 768 laptop's window under the browser's bars, where the art above shrinks to keep both up.
 const LAPTOP = { viewport: { height: 657, width: 1366 } };
-for (const [urlPath, link, device, name] of [
-  ["/", "Get it on Google Play", PHONE, "the Google Play badge shows whole without scrolling on a 360 x 640 phone"],
-  ["/pt/", "Disponível no Google Play", PHONE, "the Google Play badge shows whole without scrolling on a 360 x 640 phone"],
-  ["/", "Play the demo in your browser", LAPTOP, "the badge and the demo link under it show whole on a 1366 x 657 laptop window"],
-]) {
-  test(`${urlPath}: ${name}`, async () => {
-    const { page } = await open(urlPath, device);
-    const box = await page.getByRole("link", { name: link }).first().boundingBox();
-    assert.ok(box, `no link named ${link}`);
-    const height = device.viewport.height;
-    assert.ok(box.y >= 0 && box.y + box.height <= height, `${link} spans ${box.y} to ${box.y + box.height} of ${height}`);
-    await page.close();
-  });
+for (const { path: urlPath } of published) {
+  for (const [selector, device, name] of [
+    [".badge", PHONE, "the Google Play badge shows whole without scrolling on a 360 x 640 phone"],
+    [".demo", LAPTOP, "the badge and the demo link under it show whole on a 1366 x 657 laptop window"],
+  ]) {
+    test(`${urlPath}: ${name}`, async () => {
+      const { page } = await open(urlPath, device);
+      const box = await page.locator(selector).first().boundingBox();
+      assert.ok(box, `no ${selector}`);
+      const height = device.viewport.height;
+      assert.ok(box.y >= 0 && box.y + box.height <= height, `${selector} spans ${box.y} to ${box.y + box.height} of ${height}`);
+      await page.close();
+    });
+  }
 }
+
+test("/: the language menu shows every language on a 360 x 640 phone, closes on a tap elsewhere, and leads to a page", async () => {
+  const { page } = await open("/");
+  const menu = page.locator(".languages");
+  const others = published.filter((each) => each.path !== "/");
+  await menu.locator("summary").tap();
+  for (const each of others) {
+    const box = await menu.locator(`a[href="${each.path}"]`).boundingBox();
+    assert.ok(box && box.x >= 0 && box.x + box.width <= 360 && box.y + box.height <= 640, `${each.slug} is off the screen: ${JSON.stringify(box)}`);
+  }
+  await page.locator(".short").tap({ position: { x: 5, y: 5 } });
+  await menu.locator("nav").waitFor({ state: "hidden" });
+  await menu.locator("summary").tap();
+  const last = others.at(-1);
+  await menu.locator(`a[href="${last?.path}"]`).tap();
+  await page.waitForURL(`${site.origin}${last?.path}`);
+  await page.close();
+});
 
 // PageSpeed's phone, a Moto G Power: the pictures it fetches on opening the page share a slow line with the art behind
 // the title, its largest paint. 2026-12-14: 351 KiB (the art at 768, the logo, the badge, the poster and the 6

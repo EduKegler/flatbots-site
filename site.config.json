@@ -1,7 +1,7 @@
 {
   "origin": "https://flatbots.kegler.dev",
   "playId": "com.ekegler.flatbots",
-  "published": ["en", "pt"],
+  "published": ["en", "pt", "es", "de", "fr", "it", "pl", "ru", "ko", "ja", "zh-hans"],
   "locales": [
     { "slug": "en", "path": "/", "store": "en-US", "htmlLang": "en", "hreflang": "en", "ogLocale": "en_US", "playHl": "en", "badge": "en", "privacy": "/privacy/" },
     { "slug": "pt", "path": "/pt/", "store": "pt-BR", "htmlLang": "pt-BR", "hreflang": "pt", "ogLocale": "pt_BR", "playHl": "pt_BR", "badge": "pt-br", "privacy": "/pt/privacy/" },

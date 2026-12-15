@@ -171,6 +171,780 @@
         "poster": "/media/pt-BR/poster.webp",
         "src": "/media/pt-BR/trailer.mp4"
       }
+    },
+    "es": {
+      "name": "Flatbots: Aplasta robots",
+      "short": "Aplasta robots con una prensa gigante y desata reacciones en cadena.",
+      "blocks": [
+        {
+          "paragraphs": [
+            "Un dedo. Una prensa gigante. Un suelo de fábrica repleto de robots."
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "Arrastra la prensa por el suelo y deja que baje sola. Los robots quedan aplastados, sus piezas ruedan hasta la recicladora y cada pieza se convierte en una mejora."
+          ],
+          "items": []
+        },
+        {
+          "heading": "REACCIONES EN CADENA",
+          "paragraphs": [
+            "Rompe un robot eléctrico y mira cómo el choque salta de robot en robot. Los de fuego incendian a sus vecinos. Los de hielo congelan todo a su alrededor. Los morados se dividen en dos. Desbloquea combos como Vapor: si el fuego alcanza a un robot congelado, provoca una explosión."
+          ],
+          "items": []
+        },
+        {
+          "heading": "CONSTRUYE UNA MÁQUINA MÁS GRANDE",
+          "paragraphs": [],
+          "items": [
+            "116 módulos para instalar: más alcance, más velocidad, más daño, más batería, más robots.",
+            "Empieza con 40 robots por ciclo y llega a 400.",
+            "8 hitos, cada uno con su propio mapa de la fábrica.",
+            "Ciclos cortos, perfectos para una pausa rápida."
+          ]
+        },
+        {
+          "heading": "NADA QUE PERDER",
+          "paragraphs": [],
+          "items": [
+            "Sin derrotas, sin vidas, sin esperar energía.",
+            "Sin anuncios.",
+            "Hasta tres partidas guardadas."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Juega gratis los dos primeros hitos. Una compra desbloquea la fábrica entera, sin nada más que comprar."
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "Aplasta cientos de robots",
+          "src": "/media/es-419/01-crush.webp",
+          "srcSet": "/media/es-419/01-crush-270.webp 270w, /media/es-419/01-crush-432.webp 432w, /media/es-419/01-crush.webp 540w"
+        },
+        {
+          "alt": "Más fuerte en cada ciclo",
+          "src": "/media/es-419/02-progress.webp",
+          "srcSet": "/media/es-419/02-progress-270.webp 270w, /media/es-419/02-progress-432.webp 432w, /media/es-419/02-progress.webp 540w"
+        },
+        {
+          "alt": "Desata reacciones en cadena",
+          "src": "/media/es-419/03-chain.webp",
+          "srcSet": "/media/es-419/03-chain-270.webp 270w, /media/es-419/03-chain-432.webp 432w, /media/es-419/03-chain.webp 540w"
+        },
+        {
+          "alt": "116 módulos para instalar",
+          "src": "/media/es-419/04-modules.webp",
+          "srcSet": "/media/es-419/04-modules-270.webp 270w, /media/es-419/04-modules-432.webp 432w, /media/es-419/04-modules.webp 540w"
+        },
+        {
+          "alt": "Combina tus poderes",
+          "src": "/media/es-419/05-combos.webp",
+          "srcSet": "/media/es-419/05-combos-270.webp 270w, /media/es-419/05-combos-432.webp 432w, /media/es-419/05-combos.webp 540w"
+        },
+        {
+          "alt": "Explora 8 mapas",
+          "src": "/media/es-419/06-maps.webp",
+          "srcSet": "/media/es-419/06-maps-270.webp 270w, /media/es-419/06-maps-432.webp 432w, /media/es-419/06-maps.webp 540w"
+        }
+      ],
+      "video": {
+        "poster": "/media/es-419/poster.webp",
+        "src": "/media/es-419/trailer.mp4"
+      }
+    },
+    "de": {
+      "name": "Flatbots: Roboterpresse",
+      "short": "Zerquetsch Roboter mit der Riesenpresse und löse Kettenreaktionen aus.",
+      "blocks": [
+        {
+          "paragraphs": [
+            "Ein Finger. Eine Riesenpresse. Ein Fabrikboden voller Roboter."
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "Zieh die Presse über den Boden, und sie schlägt von selbst zu. Die Roboter werden platt, ihre Teile rollen in den Recycler, und jedes Teil wird zu einem Upgrade."
+          ],
+          "items": []
+        },
+        {
+          "heading": "KETTENREAKTIONEN",
+          "paragraphs": [
+            "Zerstöre einen Elektroroboter und sieh zu, wie der Schock von Roboter zu Roboter springt. Feuerroboter setzen ihre Nachbarn in Brand. Eisroboter frieren alles um sich herum ein. Zerstörst du einen lila Roboter, werden daraus zwei kleinere. Schalte Kombos wie Dampf frei: Trifft Feuer auf einen gefrorenen Roboter, gibt es eine Explosion."
+          ],
+          "items": []
+        },
+        {
+          "heading": "BAU EINE GRÖSSERE MASCHINE",
+          "paragraphs": [],
+          "items": [
+            "116 Module zum Einbauen: mehr Reichweite, mehr Tempo, mehr Schaden, mehr Akku, mehr Roboter.",
+            "Starte mit 40 Robotern pro Runde und steigere sie auf 400.",
+            "8 Etappen, jede in einem anderen Teil der Fabrik.",
+            "Kurze Runden, perfekt für zwischendurch."
+          ]
+        },
+        {
+          "heading": "NICHTS ZU VERLIEREN",
+          "paragraphs": [],
+          "items": [
+            "Keine Niederlagen, keine Leben, kein Warten auf Energie.",
+            "Keine Werbung.",
+            "Bis zu drei Spielstände."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Spiel die ersten zwei Etappen gratis. Mit einem Kauf schaltest du die ganze Fabrik frei. Weitere Käufe gibt es nicht."
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "Zerquetsche Hunderte Roboter",
+          "src": "/media/de-DE/01-crush.webp",
+          "srcSet": "/media/de-DE/01-crush-270.webp 270w, /media/de-DE/01-crush-432.webp 432w, /media/de-DE/01-crush.webp 540w"
+        },
+        {
+          "alt": "Stärker mit jeder Runde",
+          "src": "/media/de-DE/02-progress.webp",
+          "srcSet": "/media/de-DE/02-progress-270.webp 270w, /media/de-DE/02-progress-432.webp 432w, /media/de-DE/02-progress.webp 540w"
+        },
+        {
+          "alt": "Kettenreaktionen auslösen",
+          "src": "/media/de-DE/03-chain.webp",
+          "srcSet": "/media/de-DE/03-chain-270.webp 270w, /media/de-DE/03-chain-432.webp 432w, /media/de-DE/03-chain.webp 540w"
+        },
+        {
+          "alt": "116 Module zum Einbauen",
+          "src": "/media/de-DE/04-modules.webp",
+          "srcSet": "/media/de-DE/04-modules-270.webp 270w, /media/de-DE/04-modules-432.webp 432w, /media/de-DE/04-modules.webp 540w"
+        },
+        {
+          "alt": "Kombiniere deine Kräfte",
+          "src": "/media/de-DE/05-combos.webp",
+          "srcSet": "/media/de-DE/05-combos-270.webp 270w, /media/de-DE/05-combos-432.webp 432w, /media/de-DE/05-combos.webp 540w"
+        },
+        {
+          "alt": "Entdecke 8 Karten",
+          "src": "/media/de-DE/06-maps.webp",
+          "srcSet": "/media/de-DE/06-maps-270.webp 270w, /media/de-DE/06-maps-432.webp 432w, /media/de-DE/06-maps.webp 540w"
+        }
+      ],
+      "video": {
+        "poster": "/media/de-DE/poster.webp",
+        "src": "/media/de-DE/trailer.mp4"
+      }
+    },
+    "fr": {
+      "name": "Flatbots : Écrase-robots",
+      "short": "Écrase des robots avec une presse géante et déclenche des réactions en chaîne.",
+      "blocks": [
+        {
+          "paragraphs": [
+            "Un doigt. Une presse géante. Une usine pleine de robots."
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "Fais glisser la presse sur le sol et elle frappe toute seule. Les robots sont écrasés, leurs pièces roulent jusqu’au recycleur, et chaque pièce devient une amélioration."
+          ],
+          "items": []
+        },
+        {
+          "heading": "RÉACTIONS EN CHAÎNE",
+          "paragraphs": [
+            "Détruis un robot électrique et regarde le choc sauter de robot en robot. Les robots de feu enflamment leurs voisins. Les robots de glace gèlent tout ce qui les entoure. Un robot violet détruit se divise en deux robots plus petits. Débloque des combos comme la Vapeur : quand le feu touche un robot gelé, une explosion frappe les robots proches."
+          ],
+          "items": []
+        },
+        {
+          "heading": "CONSTRUIS UNE MACHINE PLUS GROSSE",
+          "paragraphs": [],
+          "items": [
+            "116 modules à installer : plus de portée, plus de vitesse, plus de dégâts, plus de batterie, plus de robots.",
+            "Commence avec 40 robots par cycle et monte jusqu’à 400.",
+            "8 paliers, chacun avec sa propre carte de l’usine.",
+            "Des cycles courts, parfaits pour une petite pause."
+          ]
+        },
+        {
+          "heading": "RIEN À PERDRE",
+          "paragraphs": [],
+          "items": [
+            "Pas de défaite, pas de système de vies, pas d’attente pour rejouer.",
+            "Pas de publicité.",
+            "Jusqu’à trois parties sauvegardées."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Franchis les deux premiers paliers gratuitement. Un seul achat débloque toute l’usine. Il n’y a rien d’autre à acheter."
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "Écrase des robots par centaines",
+          "src": "/media/fr-FR/01-crush.webp",
+          "srcSet": "/media/fr-FR/01-crush-270.webp 270w, /media/fr-FR/01-crush-432.webp 432w, /media/fr-FR/01-crush.webp 540w"
+        },
+        {
+          "alt": "Plus fort à chaque cycle",
+          "src": "/media/fr-FR/02-progress.webp",
+          "srcSet": "/media/fr-FR/02-progress-270.webp 270w, /media/fr-FR/02-progress-432.webp 432w, /media/fr-FR/02-progress.webp 540w"
+        },
+        {
+          "alt": "Déclenche des réactions en chaîne",
+          "src": "/media/fr-FR/03-chain.webp",
+          "srcSet": "/media/fr-FR/03-chain-270.webp 270w, /media/fr-FR/03-chain-432.webp 432w, /media/fr-FR/03-chain.webp 540w"
+        },
+        {
+          "alt": "116 modules à installer",
+          "src": "/media/fr-FR/04-modules.webp",
+          "srcSet": "/media/fr-FR/04-modules-270.webp 270w, /media/fr-FR/04-modules-432.webp 432w, /media/fr-FR/04-modules.webp 540w"
+        },
+        {
+          "alt": "Combine tes pouvoirs",
+          "src": "/media/fr-FR/05-combos.webp",
+          "srcSet": "/media/fr-FR/05-combos-270.webp 270w, /media/fr-FR/05-combos-432.webp 432w, /media/fr-FR/05-combos.webp 540w"
+        },
+        {
+          "alt": "Explore 8 cartes",
+          "src": "/media/fr-FR/06-maps.webp",
+          "srcSet": "/media/fr-FR/06-maps-270.webp 270w, /media/fr-FR/06-maps-432.webp 432w, /media/fr-FR/06-maps.webp 540w"
+        }
+      ],
+      "video": {
+        "poster": "/media/fr-FR/poster.webp",
+        "src": "/media/fr-FR/trailer.mp4"
+      }
+    },
+    "it": {
+      "name": "Flatbots: Schiaccia robot",
+      "short": "Schiaccia robot con una pressa gigante e scatena reazioni a catena.",
+      "blocks": [
+        {
+          "paragraphs": [
+            "Un dito. Una pressa gigante. Una fabbrica piena di robot."
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "Trascina la pressa sul pavimento: scende da sola. I robot si appiattiscono e i loro pezzi finiscono nel riciclatore. Usali per installare e potenziare i moduli."
+          ],
+          "items": []
+        },
+        {
+          "heading": "REAZIONI A CATENA",
+          "paragraphs": [
+            "Distruggi un robot elettrico e guarda la scossa saltare da robot a robot. I robot di fuoco incendiano quelli vicini. I robot di ghiaccio congelano tutto quello che hanno intorno. Un robot viola distrutto si divide in due robot più piccoli. Sblocca combo come il Vapore: quando il fuoco colpisce un robot congelato, un’esplosione investe i robot vicini."
+          ],
+          "items": []
+        },
+        {
+          "heading": "COSTRUISCI UNA MACCHINA PIÙ GRANDE",
+          "paragraphs": [],
+          "items": [
+            "116 moduli da installare: più portata, più velocità, più danni, più batteria, più robot.",
+            "Inizia con 40 robot per ciclo e arriva fino a 400.",
+            "8 tappe, ognuna con la sua mappa della fabbrica.",
+            "Cicli brevi, perfetti per una pausa veloce."
+          ]
+        },
+        {
+          "heading": "NIENTE DA PERDERE",
+          "paragraphs": [],
+          "items": [
+            "Nessuna sconfitta, niente vite, niente attese per tornare a giocare.",
+            "Nessuna pubblicità.",
+            "Fino a tre partite salvate."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Le prime due tappe sono gratis. Un solo acquisto sblocca tutta la fabbrica. Non c’è altro da comprare."
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "Schiaccia centinaia di robot",
+          "src": "/media/it-IT/01-crush.webp",
+          "srcSet": "/media/it-IT/01-crush-270.webp 270w, /media/it-IT/01-crush-432.webp 432w, /media/it-IT/01-crush.webp 540w"
+        },
+        {
+          "alt": "Più forte a ogni ciclo",
+          "src": "/media/it-IT/02-progress.webp",
+          "srcSet": "/media/it-IT/02-progress-270.webp 270w, /media/it-IT/02-progress-432.webp 432w, /media/it-IT/02-progress.webp 540w"
+        },
+        {
+          "alt": "Scatena reazioni a catena",
+          "src": "/media/it-IT/03-chain.webp",
+          "srcSet": "/media/it-IT/03-chain-270.webp 270w, /media/it-IT/03-chain-432.webp 432w, /media/it-IT/03-chain.webp 540w"
+        },
+        {
+          "alt": "116 moduli da installare",
+          "src": "/media/it-IT/04-modules.webp",
+          "srcSet": "/media/it-IT/04-modules-270.webp 270w, /media/it-IT/04-modules-432.webp 432w, /media/it-IT/04-modules.webp 540w"
+        },
+        {
+          "alt": "Combina i tuoi poteri",
+          "src": "/media/it-IT/05-combos.webp",
+          "srcSet": "/media/it-IT/05-combos-270.webp 270w, /media/it-IT/05-combos-432.webp 432w, /media/it-IT/05-combos.webp 540w"
+        },
+        {
+          "alt": "Esplora 8 mappe",
+          "src": "/media/it-IT/06-maps.webp",
+          "srcSet": "/media/it-IT/06-maps-270.webp 270w, /media/it-IT/06-maps-432.webp 432w, /media/it-IT/06-maps.webp 540w"
+        }
+      ],
+      "video": {
+        "poster": "/media/it-IT/poster.webp",
+        "src": "/media/it-IT/trailer.mp4"
+      }
+    },
+    "pl": {
+      "name": "Flatbots: Miażdż roboty",
+      "short": "Miażdż roboty gigantyczną prasą i wywołuj reakcje łańcuchowe.",
+      "blocks": [
+        {
+          "paragraphs": [
+            "Jeden palec. Gigantyczna prasa. Hala fabryczna pełna robotów."
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "Przesuwaj prasę po podłodze, a ona sama uderza. Roboty robią się płaskie, a ich części trafiają do recyklingu. Wydajesz je na nowe moduły i ulepszenia."
+          ],
+          "items": []
+        },
+        {
+          "heading": "REAKCJE ŁAŃCUCHOWE",
+          "paragraphs": [
+            "Zniszcz robota elektrycznego i patrz, jak prąd skacze z robota na robota. Roboty ogniste podpalają pobliskie roboty. Roboty lodowe zamrażają wszystko wokół. Zniszczony fiołkowy robot dzieli się na dwa mniejsze. Odblokuj kombinacje takie jak „Para”: gdy ogień trafi w zamrożonego robota, wybuch rani roboty w pobliżu."
+          ],
+          "items": []
+        },
+        {
+          "heading": "ZBUDUJ WIĘKSZĄ MASZYNĘ",
+          "paragraphs": [],
+          "items": [
+            "116 modułów do zainstalowania: większy zasięg, większa szybkość, więcej obrażeń, więcej baterii, więcej robotów.",
+            "Zaczynasz od 40 robotów na rundę i dochodzisz do 400.",
+            "8 etapów, każdy z własną mapą fabryki.",
+            "Krótkie rundy, idealne na szybką przerwę."
+          ]
+        },
+        {
+          "heading": "NIC DO STRACENIA",
+          "paragraphs": [],
+          "items": [
+            "Bez porażek, bez żyć i bez czekania na energię.",
+            "Bez reklam.",
+            "Do trzech zapisanych gier."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Pierwsze dwa etapy są za darmo. Jeden zakup odblokowuje całą fabrykę. Nie ma nic więcej do kupienia."
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "Zmiażdż setki robotów",
+          "src": "/media/pl-PL/01-crush.webp",
+          "srcSet": "/media/pl-PL/01-crush-270.webp 270w, /media/pl-PL/01-crush-432.webp 432w, /media/pl-PL/01-crush.webp 540w"
+        },
+        {
+          "alt": "Więcej mocy z każdą rundą",
+          "src": "/media/pl-PL/02-progress.webp",
+          "srcSet": "/media/pl-PL/02-progress-270.webp 270w, /media/pl-PL/02-progress-432.webp 432w, /media/pl-PL/02-progress.webp 540w"
+        },
+        {
+          "alt": "Wywołuj reakcje łańcuchowe",
+          "src": "/media/pl-PL/03-chain.webp",
+          "srcSet": "/media/pl-PL/03-chain-270.webp 270w, /media/pl-PL/03-chain-432.webp 432w, /media/pl-PL/03-chain.webp 540w"
+        },
+        {
+          "alt": "116 modułów do instalacji",
+          "src": "/media/pl-PL/04-modules.webp",
+          "srcSet": "/media/pl-PL/04-modules-270.webp 270w, /media/pl-PL/04-modules-432.webp 432w, /media/pl-PL/04-modules.webp 540w"
+        },
+        {
+          "alt": "Łącz swoje moce",
+          "src": "/media/pl-PL/05-combos.webp",
+          "srcSet": "/media/pl-PL/05-combos-270.webp 270w, /media/pl-PL/05-combos-432.webp 432w, /media/pl-PL/05-combos.webp 540w"
+        },
+        {
+          "alt": "Odkryj 8 map",
+          "src": "/media/pl-PL/06-maps.webp",
+          "srcSet": "/media/pl-PL/06-maps-270.webp 270w, /media/pl-PL/06-maps-432.webp 432w, /media/pl-PL/06-maps.webp 540w"
+        }
+      ],
+      "video": {
+        "poster": "/media/pl-PL/poster.webp",
+        "src": "/media/pl-PL/trailer.mp4"
+      }
+    },
+    "ru": {
+      "name": "Flatbots: Дави роботов",
+      "short": "Дави роботов гигантским прессом, запускай цепные реакции и ставь модули.",
+      "blocks": [
+        {
+          "paragraphs": [
+            "Один палец. Гигантский пресс. Цех, полный роботов."
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "Води прессом по полу, и он сам бьёт. Роботы сплющиваются, их детали катятся на переработку, а ты тратишь их на улучшения."
+          ],
+          "items": []
+        },
+        {
+          "heading": "ЦЕПНЫЕ РЕАКЦИИ",
+          "paragraphs": [
+            "Сломай электрического робота и смотри, как разряд скачет с робота на робота. Огненные роботы поджигают соседей. Ледяные роботы замораживают всё вокруг. Лиловые роботы делятся надвое. Открывай комбо. Например, «Пар»: когда огонь попадает на замороженного робота, пар взрывается и задевает роботов рядом."
+          ],
+          "items": []
+        },
+        {
+          "heading": "СОБЕРИ МАШИНУ МОЩНЕЕ",
+          "paragraphs": [],
+          "items": [
+            "116 модулей для установки: шире радиус, выше скорость, больше урона, дольше работает батарея, больше роботов.",
+            "Начни с 40 роботов за раунд и доведи их число до 400.",
+            "8 этапов, у каждого своя карта завода.",
+            "Короткие раунды для быстрой передышки."
+          ]
+        },
+        {
+          "heading": "НЕЧЕГО ТЕРЯТЬ",
+          "paragraphs": [],
+          "items": [
+            "Без поражений, жизней и ожидания подзарядки.",
+            "Без рекламы.",
+            "До трёх сохранённых игр."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Пройди первые два этапа бесплатно. Одна покупка открывает весь завод без подписки и доплат."
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "Дави сотни роботов",
+          "src": "/media/ru-RU/01-crush.webp",
+          "srcSet": "/media/ru-RU/01-crush-270.webp 270w, /media/ru-RU/01-crush-432.webp 432w, /media/ru-RU/01-crush.webp 540w"
+        },
+        {
+          "alt": "С каждым раундом всё сильнее",
+          "src": "/media/ru-RU/02-progress.webp",
+          "srcSet": "/media/ru-RU/02-progress-270.webp 270w, /media/ru-RU/02-progress-432.webp 432w, /media/ru-RU/02-progress.webp 540w"
+        },
+        {
+          "alt": "Запускай цепные реакции",
+          "src": "/media/ru-RU/03-chain.webp",
+          "srcSet": "/media/ru-RU/03-chain-270.webp 270w, /media/ru-RU/03-chain-432.webp 432w, /media/ru-RU/03-chain.webp 540w"
+        },
+        {
+          "alt": "116 модулей для установки",
+          "src": "/media/ru-RU/04-modules.webp",
+          "srcSet": "/media/ru-RU/04-modules-270.webp 270w, /media/ru-RU/04-modules-432.webp 432w, /media/ru-RU/04-modules.webp 540w"
+        },
+        {
+          "alt": "Сочетай способности",
+          "src": "/media/ru-RU/05-combos.webp",
+          "srcSet": "/media/ru-RU/05-combos-270.webp 270w, /media/ru-RU/05-combos-432.webp 432w, /media/ru-RU/05-combos.webp 540w"
+        },
+        {
+          "alt": "Исследуй 8 карт",
+          "src": "/media/ru-RU/06-maps.webp",
+          "srcSet": "/media/ru-RU/06-maps-270.webp 270w, /media/ru-RU/06-maps-432.webp 432w, /media/ru-RU/06-maps.webp 540w"
+        }
+      ],
+      "video": {
+        "poster": "/media/ru-RU/poster.webp",
+        "src": "/media/ru-RU/trailer.mp4"
+      }
+    },
+    "ko": {
+      "name": "Flatbots: 로봇 부수기",
+      "short": "거대한 프레스로 로봇을 부수고 연쇄 반응을 일으키세요. 부품을 모아 프레스를 강화하세요.",
+      "blocks": [
+        {
+          "paragraphs": [
+            "손가락 하나. 거대한 프레스 하나. 로봇으로 가득 찬 공장 바닥."
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "프레스를 끌어 움직이면 알아서 내리찍어요. 로봇은 납작해지고 부품은 재활용기로 굴러가요. 모은 부품으로 모듈을 설치하고 업그레이드하세요."
+          ],
+          "items": []
+        },
+        {
+          "heading": "연쇄 반응",
+          "paragraphs": [
+            "전기 로봇을 부수면 전격이 주변 로봇으로 연달아 퍼져요. 화염 로봇은 주변 로봇에 불을 붙여요. 얼음 로봇은 주위를 전부 얼려요. 보라 로봇은 둘로 나뉘어요. 얼어붙은 로봇에 불을 붙여 증기 폭발을 일으키는 콤보도 해금하세요."
+          ],
+          "items": []
+        },
+        {
+          "heading": "프레스를 강화하세요",
+          "paragraphs": [],
+          "items": [
+            "설치할 모듈 116개: 더 넓은 범위, 더 빠른 속도, 더 큰 피해, 더 오래가는 배터리, 더 많은 로봇.",
+            "라운드당 로봇 40대로 시작해서 400대까지 늘어나요.",
+            "8단계, 단계마다 다른 공장 맵.",
+            "짧은 라운드라 잠깐 쉴 때 딱 좋아요."
+          ]
+        },
+        {
+          "heading": "부담 없이 플레이",
+          "paragraphs": [],
+          "items": [
+            "패배도, 목숨도, 에너지 충전 대기도 없어요.",
+            "광고 없음.",
+            "게임 저장 슬롯 최대 3개."
+          ]
+        },
+        {
+          "paragraphs": [
+            "처음 두 단계는 무료로 플레이할 수 있어요. 한 번만 구매하면 공장 전체가 열리고, 더 살 것은 없어요."
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "로봇 수백 대를 부수세요",
+          "src": "/media/ko-KR/01-crush.webp",
+          "srcSet": "/media/ko-KR/01-crush-270.webp 270w, /media/ko-KR/01-crush-432.webp 432w, /media/ko-KR/01-crush.webp 540w"
+        },
+        {
+          "alt": "라운드마다 더 강하게",
+          "src": "/media/ko-KR/02-progress.webp",
+          "srcSet": "/media/ko-KR/02-progress-270.webp 270w, /media/ko-KR/02-progress-432.webp 432w, /media/ko-KR/02-progress.webp 540w"
+        },
+        {
+          "alt": "연쇄 반응을 일으키세요",
+          "src": "/media/ko-KR/03-chain.webp",
+          "srcSet": "/media/ko-KR/03-chain-270.webp 270w, /media/ko-KR/03-chain-432.webp 432w, /media/ko-KR/03-chain.webp 540w"
+        },
+        {
+          "alt": "모듈 116개를 설치하세요",
+          "src": "/media/ko-KR/04-modules.webp",
+          "srcSet": "/media/ko-KR/04-modules-270.webp 270w, /media/ko-KR/04-modules-432.webp 432w, /media/ko-KR/04-modules.webp 540w"
+        },
+        {
+          "alt": "능력을 조합하세요",
+          "src": "/media/ko-KR/05-combos.webp",
+          "srcSet": "/media/ko-KR/05-combos-270.webp 270w, /media/ko-KR/05-combos-432.webp 432w, /media/ko-KR/05-combos.webp 540w"
+        },
+        {
+          "alt": "8개의 맵을 탐험하세요",
+          "src": "/media/ko-KR/06-maps.webp",
+          "srcSet": "/media/ko-KR/06-maps-270.webp 270w, /media/ko-KR/06-maps-432.webp 432w, /media/ko-KR/06-maps.webp 540w"
+        }
+      ],
+      "video": {
+        "poster": "/media/ko-KR/poster.webp",
+        "src": "/media/ko-KR/trailer.mp4"
+      }
+    },
+    "ja": {
+      "name": "Flatbots：ロボットつぶし",
+      "short": "巨大プレスでロボットをつぶして、連鎖反応を起こそう。パーツを集めてプレスを強化しよう。",
+      "blocks": [
+        {
+          "paragraphs": [
+            "指1本。巨大プレス。工場の床にはロボットがぎっしり。"
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "指で床をなぞると、プレスが動いて自動でドスンと落ちます。ロボットはぺしゃんこになり、パーツはリサイクラーへ転がっていきます。集めたパーツでモジュールを設置・強化しよう。"
+          ],
+          "items": []
+        },
+        {
+          "heading": "連鎖反応",
+          "paragraphs": [
+            "電気ロボットを壊すと、電撃がロボットからロボットへ飛び移ります。炎ロボットを壊すと周りのロボットに火がつき、氷ロボットを壊すと周りのロボットが凍ります。紫ロボットは壊すと、通常は小さなロボット2体に分裂します。「蒸気」などのコンボも解放しよう。凍ったロボットに火がつくと、蒸気爆発が起きます。"
+          ],
+          "items": []
+        },
+        {
+          "heading": "プレスを強化しよう",
+          "paragraphs": [],
+          "items": [
+            "116個のモジュールで、プレスの範囲・速度・ダメージやバッテリー持続時間、ロボットの数をアップ。",
+            "1ラウンド40体のロボットから始まり、400体まで増えていきます。",
+            "全8ステージ、ステージごとに違う工場マップ。",
+            "1ラウンドは短いので、ちょっとした休憩にぴったり。"
+          ]
+        },
+        {
+          "heading": "気軽にプレイ",
+          "paragraphs": [],
+          "items": [
+            "敗北なし、ライフなし、スタミナの回復待ちなし。",
+            "広告なし。",
+            "セーブ枠は最大3つ。"
+          ]
+        },
+        {
+          "paragraphs": [
+            "最初の2ステージは無料でプレイできます。完全版は買い切りで、工場のすべてを楽しめます。追加購入は不要です。"
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "数百体のロボットを つぶそう",
+          "src": "/media/ja-JP/01-crush.webp",
+          "srcSet": "/media/ja-JP/01-crush-270.webp 270w, /media/ja-JP/01-crush-432.webp 432w, /media/ja-JP/01-crush.webp 540w"
+        },
+        {
+          "alt": "プレイするたびに 強くなる",
+          "src": "/media/ja-JP/02-progress.webp",
+          "srcSet": "/media/ja-JP/02-progress-270.webp 270w, /media/ja-JP/02-progress-432.webp 432w, /media/ja-JP/02-progress.webp 540w"
+        },
+        {
+          "alt": "連鎖反応を 起こそう",
+          "src": "/media/ja-JP/03-chain.webp",
+          "srcSet": "/media/ja-JP/03-chain-270.webp 270w, /media/ja-JP/03-chain-432.webp 432w, /media/ja-JP/03-chain.webp 540w"
+        },
+        {
+          "alt": "116個のモジュールを 取り付けよう",
+          "src": "/media/ja-JP/04-modules.webp",
+          "srcSet": "/media/ja-JP/04-modules-270.webp 270w, /media/ja-JP/04-modules-432.webp 432w, /media/ja-JP/04-modules.webp 540w"
+        },
+        {
+          "alt": "能力を 組み合わせよう",
+          "src": "/media/ja-JP/05-combos.webp",
+          "srcSet": "/media/ja-JP/05-combos-270.webp 270w, /media/ja-JP/05-combos-432.webp 432w, /media/ja-JP/05-combos.webp 540w"
+        },
+        {
+          "alt": "8つのマップを 探索しよう",
+          "src": "/media/ja-JP/06-maps.webp",
+          "srcSet": "/media/ja-JP/06-maps-270.webp 270w, /media/ja-JP/06-maps-432.webp 432w, /media/ja-JP/06-maps.webp 540w"
+        }
+      ],
+      "video": {
+        "poster": "/media/ja-JP/poster.webp",
+        "src": "/media/ja-JP/trailer.mp4"
+      }
+    },
+    "zh-hans": {
+      "name": "Flatbots：压扁机器人",
+      "short": "用巨大的冲压机压扁机器人，引发连锁反应。收集零件升级冲压机，轻松解压。",
+      "blocks": [
+        {
+          "paragraphs": [
+            "一根手指。一台巨大的冲压机。挤满机器人的工厂车间。"
+          ],
+          "items": []
+        },
+        {
+          "paragraphs": [
+            "在地面上拖动冲压机，它会自动砸下。机器人被压扁，零件滚进回收机。用收集到的零件安装和升级模块。"
+          ],
+          "items": []
+        },
+        {
+          "heading": "连锁反应",
+          "paragraphs": [
+            "击碎电系机器人，看电击从一个机器人跳到下一个。火系机器人会点燃周围的机器人。冰系机器人会冻住周围的一切。紫色机器人被击碎后会一分为二。解锁“蒸汽爆炸”等组合技：点燃冰冻的机器人，就能引发蒸汽爆炸。"
+          ],
+          "items": []
+        },
+        {
+          "heading": "升级冲压机",
+          "paragraphs": [],
+          "items": [
+            "116个模块等你安装：更大范围、更快速度、更高伤害、更多电量、更多机器人。",
+            "起初每回合有40个机器人，升级后最多可达400个。",
+            "共8关，每关都有不同的工厂地图。",
+            "每回合都很短，休息时随手玩一局。"
+          ]
+        },
+        {
+          "heading": "轻松玩",
+          "paragraphs": [],
+          "items": [
+            "不会输，没有命数限制，也不用等体力恢复。",
+            "无广告。",
+            "最多3个存档。"
+          ]
+        },
+        {
+          "paragraphs": [
+            "前2关可免费试玩。一次性购买即可解锁整座工厂，之后无需再付费。"
+          ],
+          "items": []
+        }
+      ],
+      "shots": [
+        {
+          "alt": "压扁 数百个机器人",
+          "src": "/media/zh-CN/01-crush.webp",
+          "srcSet": "/media/zh-CN/01-crush-270.webp 270w, /media/zh-CN/01-crush-432.webp 432w, /media/zh-CN/01-crush.webp 540w"
+        },
+        {
+          "alt": "每轮都能 变得更强",
+          "src": "/media/zh-CN/02-progress.webp",
+          "srcSet": "/media/zh-CN/02-progress-270.webp 270w, /media/zh-CN/02-progress-432.webp 432w, /media/zh-CN/02-progress.webp 540w"
+        },
+        {
+          "alt": "引发 连锁反应",
+          "src": "/media/zh-CN/03-chain.webp",
+          "srcSet": "/media/zh-CN/03-chain-270.webp 270w, /media/zh-CN/03-chain-432.webp 432w, /media/zh-CN/03-chain.webp 540w"
+        },
+        {
+          "alt": "116个模块 等你安装",
+          "src": "/media/zh-CN/04-modules.webp",
+          "srcSet": "/media/zh-CN/04-modules-270.webp 270w, /media/zh-CN/04-modules-432.webp 432w, /media/zh-CN/04-modules.webp 540w"
+        },
+        {
+          "alt": "组合 多种能力",
+          "src": "/media/zh-CN/05-combos.webp",
+          "srcSet": "/media/zh-CN/05-combos-270.webp 270w, /media/zh-CN/05-combos-432.webp 432w, /media/zh-CN/05-combos.webp 540w"
+        },
+        {
+          "alt": "探索 8张地图",
+          "src": "/media/zh-CN/06-maps.webp",
+          "srcSet": "/media/zh-CN/06-maps-270.webp 270w, /media/zh-CN/06-maps-432.webp 432w, /media/zh-CN/06-maps.webp 540w"
+        }
+      ],
+      "video": {
+        "poster": "/media/zh-CN/poster.webp",
+        "src": "/media/zh-CN/trailer.mp4"
+      }
     }
   }
 }

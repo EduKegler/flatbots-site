@@ -95,19 +95,70 @@ video {
   z-index: 1;
   top: 12px;
   right: 12px;
+  font-size: 15px;
+}
+
+.languages summary {
   display: flex;
-  gap: 10px;
-  padding: 4px 12px;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  gap: 8px;
+  padding: 0 14px;
   border-radius: 999px;
-  background: rgb(14 18 26 / 75%);
-  font-size: 14px;
+  background: rgb(14 18 26 / 80%);
+  color: var(--yellow);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
 }
 
-.languages a {
+.languages summary::-webkit-details-marker {
+  display: none;
+}
+
+.languages summary::after {
+  border-width: 6px 5px 0;
+  border-style: solid;
+  border-color: currentcolor transparent transparent;
+  content: "";
+}
+
+.languages[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.languages summary:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.languages nav {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  min-width: 170px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 60%);
+}
+
+.languages nav > * {
+  padding: 9px 12px;
+  border-radius: 9px;
   color: var(--text);
+  line-height: 1.5;
+  text-decoration: none;
 }
 
-.languages [aria-current] {
+.languages nav a:hover {
+  background: var(--line);
+}
+
+.languages nav [aria-current] {
   color: var(--yellow);
   font-weight: 700;
 }
@@ -151,6 +202,7 @@ h1 {
   margin: 10px auto 14px;
   font-size: 18px;
   line-height: 1.45;
+  text-wrap: balance;
 }
 
 /* Installing comes first: the badge leads, and the demo is a quiet link under it. */
