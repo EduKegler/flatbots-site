@@ -52,14 +52,14 @@ function listing(markdown, store) {
 
 /**
  * The 18-second trailer the Play shows in a language: store-listing.md's table of trailers names it by its YouTube
- * title ("Flatbots \| Just one more run (English)"), and its file in the game's .scratch/trailer-18/exports/ is that
+ * title ("Flatbots \| Just one more run (English)"), and its file in the game's .scratch/trailer-19/exports/ is that
  * title with a dash for the bar.
  */
 function trailerFile(store) {
   const rows = [...gameFile("docs", "design", "store-listing.md").matchAll(/^\| ([a-z]{2}-[A-Z0-9]+(?:, [a-z]{2}-[A-Z0-9]+)*) \| (Flatbots \\\| [^|]+?) \|/gm)];
   const row = rows.find((each) => each[1].split(", ").includes(store));
   if (!row) throw new Error(`store-listing.md names no trailer for ${store}`);
-  return path.join(game, ".scratch", "trailer-18", "exports", `${row[2].replace(" \\| ", " - ")}.mp4`);
+  return path.join(game, ".scratch", "trailer-19", "exports", `${row[2].replace(" \\| ", " - ")}.mp4`);
 }
 
 /** The store's six screenshots in their order, and each language's captions, one pair of lines per screenshot. */
@@ -165,12 +165,12 @@ for (const locale of published) {
     const source = path.join(store, "screenshots", locale.store, file);
     const target = path.join(root, "public", shotFile(locale, file));
     make(source, target, "cwebp", ["-quiet", "-q", "80", "-resize", "540", "960", source, "-o", target]);
-    // Smaller ones, which the browser picks on screens of fewer pixels per point (the page's srcset). Quality 76: the
-    // set of 2026-12-14 weighs 231 KiB at 432 against 262 at 80, the same to the eye at 200%, and the page's opening
-    // pictures stay under their 380 KiB (tests/browser.test.mjs).
+    // Smaller ones, which the browser picks on screens of fewer pixels per point (the page's srcset). Quality 70: the
+    // set of 2026-12-17, with its painted floors, weighs 252 KiB at 432 against 275 at 76, the same to the eye at 200%,
+    // and the page's opening pictures stay under their 380 KiB (tests/browser.test.mjs).
     for (const width of SHOT_WIDTHS) {
       const smaller = path.join(root, "public", shotFile(locale, file, width));
-      make(source, smaller, "cwebp", ["-quiet", "-q", "76", "-resize", `${width}`, `${(width * 16) / 9}`, source, "-o", smaller]);
+      make(source, smaller, "cwebp", ["-quiet", "-q", "70", "-resize", `${width}`, `${(width * 16) / 9}`, source, "-o", smaller]);
     }
   }
   const video = trailerFile(locale.store);
