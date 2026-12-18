@@ -18,7 +18,9 @@ files whose name carries a hash cached for a year.
   `docs/design/privacy-policy.md` in the game's repository; change both together. The game opens these addresses, so
   they must never move: `npm test` fails when one the game links is missing. `robots.txt` blocks nothing, since a
   crawler that cannot fetch a page never sees its noindex.
-- **The web demo** at `/play/` is the game's `npm run web-demo` build, copied by `npm run sync` and not committed.
+- **The web demo** at `/play/` is the game's `npm run web-demo` build, copied by `npm run sync` and not committed. The
+  earlier builds' files in `public/play/assets/` stay and are published with it, for the pages still open on them:
+  deleting `public/play/` loses them.
 
 ## Commands
 
