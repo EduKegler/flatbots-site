@@ -76,8 +76,8 @@ test("/: the language menu shows every language on a 360 x 640 phone, closes on 
 });
 
 // PageSpeed's phone, a Moto G Power: the pictures it fetches on opening the page share a slow line with the art behind
-// the title, its largest paint. 2026-12-19: 327 KiB (the art at 768, the logo, the badge, the poster, the 6 screenshots at
-// 270, the belt's 2 robots and the 3 frames beside the texts), from 444 with the screenshots at 432.
+// the title, its largest paint. 2026-12-19: 298 KiB (the art at 768, the logo, the badge, the poster, the 6 screenshots at
+// 270, the belt's 2 robots and the 3 frames beside the texts), from 444 with larger screenshots, logo and poster.
 test("/: on a phone of 1.75 pixels per point the pictures fetched on opening weigh at most 380 KiB", async () => {
   const { page } = await open("/", { deviceScaleFactor: 1.75, hasTouch: true, isMobile: true, viewport: { height: 823, width: 412 } });
   const pictures = await page.evaluate(() =>

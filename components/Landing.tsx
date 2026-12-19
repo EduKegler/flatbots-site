@@ -2,6 +2,7 @@ import { listing, locale, playUrl } from "@/lib/site";
 import { structuredData } from "@/lib/metadata";
 import { Footer } from "@/components/Footer";
 import { LanguageMenu } from "@/components/LanguageMenu";
+import { Logo } from "@/components/Logo";
 import { Trailer } from "@/components/Trailer";
 import { ui } from "@/lib/ui";
 
@@ -79,15 +80,7 @@ export function Landing({ slug }: { slug: string }) {
         </picture>
         <div className="hero__body">
           <h1>
-            <img
-              alt="Flatbots"
-              className="logo"
-              height={246}
-              sizes="(max-width: 860px) min(65vw, 362px), min(32vw, 560px)"
-              src="/media/logo.webp"
-              srcSet="/media/logo-320.webp 320w, /media/logo.webp 560w"
-              width={560}
-            />
+            <Logo className="logo" sizes="(max-width: 860px) min(65vw, 362px), min(32vw, 580px)" />
             <span className="subtitle">{subtitle}</span>
           </h1>
           <p className="short">{short}</p>

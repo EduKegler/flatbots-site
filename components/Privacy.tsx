@@ -1,5 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { LanguageMenu } from "@/components/LanguageMenu";
+import { Logo } from "@/components/Logo";
 import { locale, policy } from "@/lib/site";
 import { EMAIL } from "@/lib/ui";
 
@@ -28,7 +29,7 @@ export function Privacy({ slug }: { slug: string }) {
     <>
       <header className="bar">
         <a href={locale(slug).path}>
-          <img alt="Flatbots" height={246} sizes="150px" src="/media/logo.webp" srcSet="/media/logo-320.webp 320w, /media/logo.webp 560w" width={560} />
+          <Logo sizes="150px" />
         </a>
         <LanguageMenu page="privacy" slug={slug} />
       </header>

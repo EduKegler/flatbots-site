@@ -171,6 +171,15 @@ function make(source, target, tool, args) {
   console.log(`made ${path.relative(root, target)}`);
 }
 
+/** A picture as AVIF at a width, cropped first when told how; its transparency is kept. */
+function avif(source, target, width, crop) {
+  if (existsSync(target) && statSync(target).mtimeMs >= statSync(source).mtimeMs) return;
+  const sized = path.join(tmpdir(), `flatbots-${path.basename(target, ".avif")}.png`);
+  execFileSync("magick", [source, ...(crop ? ["-crop", crop, "+repage"] : []), "-resize", `${width}x`, sized]);
+  make(sized, target, "avifenc", ["-q", "52", "--qalpha", "80", "-s", "3", "-y", "420", sized, target]);
+  rmSync(sized);
+}
+
 const media = path.join(root, "public", "media");
 const store = path.join(game, "docs", "design", "art", "store");
 const shotFiles = screenshots().files;
@@ -205,11 +214,11 @@ for (const locale of published) {
   const frame = path.join(tmpdir(), `flatbots-poster-${locale.store}.png`);
   if (!existsSync(poster) || statSync(poster).mtimeMs < statSync(trailer).mtimeMs) {
     // The crowd under the press at 0.3 s, the trailer's first scene, from the full-size video: at 0.8 s it shows the hit
-    // of 822 that the first screenshot beside it shows too, and the end card would repeat the logo above it. 432 wide at
-    // quality 70: 45 KB against 70 at 540 and 78, with no difference a phone shows (2026-12-14). A poster has one
-    // address for every screen, and it loads with the page.
-    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "0.3", "-i", video, "-frames:v", "1", "-vf", "scale=432:768", frame]);
-    make(frame, poster, "cwebp", ["-quiet", "-q", "70", frame, "-o", poster]);
+    // of 822 that the first screenshot beside it shows too, and the end card would repeat the logo above it. 360 wide at
+    // quality 60: 33 KB against 47 at 432 and 70, with no difference in a tile at most 204 wide (2026-12-19). A poster
+    // has one address for every screen, and it loads with the page.
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "0.3", "-i", video, "-frames:v", "1", "-vf", "scale=360:640", frame]);
+    make(frame, poster, "cwebp", ["-quiet", "-q", "60", frame, "-o", poster]);
     rmSync(frame);
   }
   const badge = path.join(media, "badges", `${locale.badge}.png`);
@@ -225,18 +234,8 @@ for (const locale of published) {
 // press and the robot's face alone over it on a phone. AVIF weighs half of WebP at these sizes, which on the phone
 // brings that paint from 2.5 s to 1.6 s (2026-12-19); the WebP is for the browsers without it.
 const scene = path.join(store, "store-scene-source.png");
-const sizes = [
-  ...[768, 1000, 1254].map((width) => ({ crop: "1254x1254+0+0", name: "press", width })),
-  ...[512, 768, 1000].map((width) => ({ crop: "1254x878+0+228", name: "press-phone", width })),
-];
-for (const { crop, name, width } of sizes) {
-  const target = path.join(media, "hero", `${name}-${width}.avif`);
-  if (existsSync(target) && statSync(target).mtimeMs >= statSync(scene).mtimeMs) continue;
-  const cut = path.join(tmpdir(), `flatbots-${name}-${width}.png`);
-  execFileSync("magick", [scene, "-crop", crop, "+repage", "-resize", `${width}x`, cut]);
-  make(cut, target, "avifenc", ["-q", "52", "-s", "3", "-y", "420", cut, target]);
-  rmSync(cut);
-}
+for (const width of [768, 1000, 1254]) avif(scene, path.join(media, "hero", `press-${width}.avif`), width, "1254x1254+0+0");
+for (const width of [512, 768, 1000]) avif(scene, path.join(media, "hero", `press-phone-${width}.avif`), width, "1254x878+0+228");
 const fallback = path.join(media, "hero", "press.webp");
 make(scene, fallback, "cwebp", ["-quiet", "-q", "78", "-resize", "1000", "0", scene, "-o", fallback]);
 const feature = path.join(store, "play-feature-1024x500.png");
@@ -253,9 +252,10 @@ make(feature, og, "magick", [
 const icon = path.join(store, "play-icon-512.png");
 make(icon, path.join(root, "app", "icon.png"), "magick", [icon, "-resize", "192x192", path.join(root, "app", "icon.png")]);
 make(icon, path.join(root, "app", "apple-icon.png"), "magick", [icon, "-resize", "180x180", path.join(root, "app", "apple-icon.png")]);
-// Quality 75: 30 KB against 37 at 85, the same to the eye at 250% (2026-12-14). 320 wide for 1 pixel per point.
-make(logo, path.join(media, "logo.webp"), "cwebp", ["-quiet", "-q", "75", "-resize", "560", "0", logo, "-o", path.join(media, "logo.webp")]);
-make(logo, path.join(media, "logo-320.webp"), "cwebp", ["-quiet", "-q", "75", "-resize", "320", "0", logo, "-o", path.join(media, "logo-320.webp")]);
+// 560 wide weighs 14 KB as AVIF against 30 as WebP, the same to the eye, on the line the art arrives by (2026-12-19).
+for (const width of [320, 560, 1000]) avif(logo, path.join(media, "logo", `logo-${width}.avif`), width);
+const plainLogo = path.join(media, "logo", "logo.webp");
+make(logo, plainLogo, "cwebp", ["-quiet", "-q", "75", "-resize", "560", "0", logo, "-o", plainLogo]);
 
 const demo = path.join(game, ".scratch", "web-demo");
 const play = path.join(root, "public", "play");
