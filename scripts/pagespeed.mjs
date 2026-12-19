@@ -1,6 +1,6 @@
 // Runs PageSpeed Insights on the live site, phone and computer, and prints what pagespeed.web.dev would show: the four
 // scores, the five metrics and every audit that did not pass. The whole reports go to .scratch/pagespeed/. The API
-// key is the "PageSpeed (terminal)" key of the flatbots-play Google Cloud project (eduardo@kegler.dev), allowed to call
+// key is the "PageSpeed (terminal)" key of the flatbots-play Google Cloud project (studio@kegler.dev), allowed to call
 // the PageSpeed Insights API only, read from PAGESPEED_KEY or the macOS Keychain item flatbots-pagespeed:
 //   npm run pagespeed            # https://flatbots.kegler.dev/
 //   npm run pagespeed -- /pt/    # another page of the site, or any address

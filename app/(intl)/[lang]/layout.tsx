@@ -3,7 +3,7 @@ import { rubik } from "@/lib/font";
 import { locale, PUBLISHED } from "@/lib/site";
 import "../../site.css";
 
-export const viewport = { themeColor: "#0e121a" };
+export const viewport = { themeColor: "#131924" };
 
 /** Only the published languages get a page; any other path under the site is a 404 or a static file. */
 export const dynamicParams = false;

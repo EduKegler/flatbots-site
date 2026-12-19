@@ -36,12 +36,15 @@ async function open(urlPath, device = PHONE) {
   return { page, requests };
 }
 
-// The phone, and a 1366 x 768 laptop's window under the browser's bars, where the art above shrinks to keep both up.
+// The phone, held sideways too, where the art alone would fill the window, and a 1366 x 768 laptop's window under the
+// browser's bars.
+const SIDEWAYS = { ...PHONE, viewport: { height: 360, width: 740 } };
 const LAPTOP = { viewport: { height: 657, width: 1366 } };
 for (const { path: urlPath } of published) {
   for (const [selector, device, name] of [
     [".badge", PHONE, "the Google Play badge shows whole without scrolling on a 360 x 640 phone"],
-    [".demo", LAPTOP, "the badge and the demo link under it show whole on a 1366 x 657 laptop window"],
+    [".badge", SIDEWAYS, "the Google Play badge shows whole without scrolling on a phone held sideways"],
+    [".demo", LAPTOP, "the badge and the demo button beside it show whole on a 1366 x 657 laptop window"],
   ]) {
     test(`${urlPath}: ${name}`, async () => {
       const { page } = await open(urlPath, device);
@@ -73,14 +76,14 @@ test("/: the language menu shows every language on a 360 x 640 phone, closes on 
 });
 
 // PageSpeed's phone, a Moto G Power: the pictures it fetches on opening the page share a slow line with the art behind
-// the title, its largest paint. 2026-12-14: 351 KiB (the art at 768, the logo, the badge, the poster and the 6
-// screenshots at 432), from 486 with every picture at its largest.
+// the title, its largest paint. 2026-12-19: 327 KiB (the art at 768, the logo, the badge, the poster, the 6 screenshots at
+// 270, the belt's 2 robots and the 3 frames beside the texts), from 444 with the screenshots at 432.
 test("/: on a phone of 1.75 pixels per point the pictures fetched on opening weigh at most 380 KiB", async () => {
   const { page } = await open("/", { deviceScaleFactor: 1.75, hasTouch: true, isMobile: true, viewport: { height: 823, width: 412 } });
   const pictures = await page.evaluate(() =>
     performance
       .getEntriesByType("resource")
-      .filter((entry) => /\.(webp|png|jpg)$/.test(new URL(entry.name).pathname))
+      .filter((entry) => /\.(avif|webp|png|jpg)$/.test(new URL(entry.name).pathname))
       .map((entry) => [new URL(entry.name).pathname, entry.encodedBodySize]),
   );
   const kib = Math.round(pictures.reduce((sum, [, bytes]) => sum + bytes, 0) / 1024);
@@ -107,10 +110,10 @@ test("/: opening the page fetches only the site's own files, never the game or t
   const paths = requests.map((url) => new URL(url).pathname);
   assert.deepEqual(paths.filter((each) => each.startsWith("/play/")), [], "the game loaded before a tap");
   assert.deepEqual(paths.filter((each) => each.endsWith(".mp4")), [], "the video loaded before a tap");
-  // 2026-12-14: the page (its stylesheet inside it), the font, Next's 5 scripts and the trailer button's (590 bytes),
-  // the logo, the badge, the hero, the video's poster and the 6 screenshots, which Chromium fetches early though they
-  // are lazy, being close to the fold.
-  assert.ok(requests.length <= 18, `${requests.length} requests: ${paths.join(", ")}`);
+  // 2026-12-19: the page (its stylesheet inside it), the font, Next's 5 scripts and the trailer button's (590 bytes),
+  // the logo, the badge, the hero, the video's poster, and the 6 screenshots, the belt's 2 robots and the 3 frames
+  // beside the texts, which Chromium fetches early though they are lazy, being close to the fold.
+  assert.ok(requests.length <= 23, `${requests.length} requests: ${paths.join(", ")}`);
   await page.close();
 });
 
@@ -122,6 +125,21 @@ test("/: the big button over the trailer's cover plays it, then leaves", async (
   await button.waitFor({ state: "detached" });
   await page.waitForFunction(() => document.querySelector("video")?.paused === false || document.querySelector("video")?.error);
   assert.ok(requests.some((url) => url.endsWith("/trailer.mp4")), "the trailer was not fetched");
+  await page.close();
+});
+
+test("/: a tap on a screenshot shows it large, and the button on it closes it", async () => {
+  const { page } = await open("/");
+  const [first] = await page.locator(".shots img").all();
+  const name = await first.getAttribute("alt");
+  await first.tap();
+  const large = page.locator(".closeup").getByAltText(name ?? "");
+  await large.waitFor({ state: "visible" });
+  const [small, box] = [await first.boundingBox(), await large.boundingBox()];
+  assert.ok(small && box && box.width > small.width * 1.8, `${box?.width} wide from ${small?.width}`);
+  assert.ok(box.x >= 0 && box.x + box.width <= 360 && box.y >= 0 && box.y + box.height <= 640, JSON.stringify(box));
+  await page.getByRole("button", { name: "Close" }).tap();
+  await large.waitFor({ state: "hidden" });
   await page.close();
 });
 

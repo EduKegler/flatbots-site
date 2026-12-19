@@ -3,7 +3,7 @@
 The game's site at https://flatbots.kegler.dev/: a page per language that sells the game and sends players to Google
 Play, the web demo at `/play/`, and the privacy policy. Next.js, exported as static files (`out/`) and served by a
 Cloudflare Worker with no script (`wrangler.jsonc`, the `flatbots-site` Worker of the Cloudflare account of
-eduardo@kegler.dev). No page needs a server: every one is rendered when the site is built. `public/_headers` keeps the
+studio@kegler.dev). No page needs a server: every one is rendered when the site is built. `public/_headers` keeps the
 files whose name carries a hash cached for a year.
 
 - **Pages per language** (`/`, `/pt/`, `/ja/` and eight more) come from `components/Landing.tsx`. Their text, screenshots and video are the
@@ -13,21 +13,24 @@ files whose name carries a hash cached for a year.
 - **A language gets a page** only once the game on Google Play speaks it: add its slug to `published` in
   `site.config.json`, its words to `lib/ui.ts`, then `npm run sync`. Until then its page would send players to a game
   in English.
-- **The privacy policy** is static HTML in `public/privacy/` and `public/<language>/privacy/`, kept out of search by
-  `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">` on every one of them. Its text comes from
-  `docs/design/privacy-policy.md` in the game's repository; change both together. The game opens these addresses, so
-  they must never move: `npm test` fails when one the game links is missing. `robots.txt` blocks nothing, since a
-  crawler that cannot fetch a page never sees its noindex.
+- **The look** is of 2026-12-19 (Eduardo, of the earlier one: "eu achei ruim"): a steel plate with the painted scene of
+  the store's art beside it, the gallery on one row, and real frames beside the texts (`app/site.css`). PageSpeed gave it
+  100 in the four categories, phone and computer, and it must stay there: `npm run pagespeed` after a change to a page.
+  The frames and the robot in `public/media/scenes/` were cut by hand from recordings of the game; nothing remakes them.
+- **The privacy policy** (`/privacy/`, `/pt/privacy/` and so on, `components/Privacy.tsx`) is built from
+  `docs/design/privacy-policy.md` in the game's repository: change it there, then `npm run sync`. The game opens these
+  addresses, so they must never move: `npm test` fails when one the game links is missing. Search engines may index them
+  since 2026-12-19 (Eduardo); before, they were kept out.
 - **The web demo** at `/play/` is the game's `npm run web-demo` build, copied by `npm run sync` and not committed. The
   earlier builds' files in `public/play/assets/` stay and are published with it, for the pages still open on them:
   deleting `public/play/` loses them.
 
 ## Commands
 
-- `npm run dev`: the site at http://localhost:3000 (the privacy pages and `/play/` open only by their `index.html`).
-- `npm run sync`: brings the store text, pictures and video, and the web demo, from `../flatbots` (or `FLATBOTS_GAME`).
+- `npm run dev`: the site at http://localhost:3000 (`/play/` opens only by its `index.html`).
+- `npm run sync`: brings the store text, pictures and video, the privacy policy and the web demo, from `../flatbots` (or `FLATBOTS_GAME`).
 - `npm run check`: types, content up to date with the game, the build and the tests (in Chromium, as the game's).
 - `npm run deploy`: `sync` and `check`, then uploads `out/` to Cloudflare (`npx wrangler login` once, with
-  eduardo@kegler.dev). A change to the privacy policy goes live this way too, not by pushing main.
+  studio@kegler.dev). A change to the privacy policy goes live this way too, not by pushing main.
 - `npm run pagespeed`: PageSpeed Insights on the live site, phone and computer (`-- /pt/` for another page). Its API
   key is read from the Keychain item `flatbots-pagespeed` or `PAGESPEED_KEY`.

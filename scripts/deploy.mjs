@@ -1,7 +1,7 @@
 // Publishes the site: brings the game's text, pictures and demo, runs every check, then uploads out/ to the Cloudflare
 // Worker that serves https://flatbots.kegler.dev/ (wrangler.jsonc). Run from the site's repository, on a committed
 // tree, with the game's repository beside it and its web demo built (npm run web-demo there), after `npx wrangler
-// login` with eduardo@kegler.dev:
+// login` with studio@kegler.dev:
 //   npm run deploy
 import { execFileSync } from "node:child_process";
 import path from "node:path";

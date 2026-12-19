@@ -1,5 +1,7 @@
 import config from "@/site.config.json";
 import content from "@/content/listings.json";
+import policies from "@/content/privacy.json";
+import { AUTONYMS } from "@/lib/ui";
 
 export type Locale = (typeof config.locales)[number];
 
@@ -31,6 +33,13 @@ export function locale(slug: string): Locale {
 export function listing(slug: string): Listing {
   const found = (content.listings as Record<string, Listing>)[slug];
   if (!found) throw new Error(`content/listings.json has no ${slug}: run npm run sync`);
+  return found;
+}
+
+/** The privacy policy in a language: its section of the game's docs/design/privacy-policy.md, which npm run sync copies. */
+export function policy(slug: string): { date: string; paragraphs: string[]; title: string } {
+  const found = Object.entries(policies).find(([language]) => language === AUTONYMS[slug])?.[1];
+  if (!found) throw new Error(`The privacy policy has no ${AUTONYMS[slug]}: run npm run sync`);
   return found;
 }
 

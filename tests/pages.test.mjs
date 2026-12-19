@@ -25,31 +25,55 @@ function alternates(page) {
   );
 }
 
-test("every privacy policy the game opens is served, and stays out of search", () => {
+test("every privacy policy the game opens is served", () => {
   assert.ok(privacyUrls.length >= 2, "content/privacy-urls.json lists the game's privacy addresses");
   for (const url of privacyUrls) {
     assert.ok(existsSync(path.join(OUT, url, "index.html")), `${url} is missing from the site`);
-    assert.match(robotsMeta(html(url)), /noindex/, `${url} lost its noindex`);
   }
 });
 
-test("each published language has a page search engines may index, in its language", () => {
+test("the language a reader chose stays from a page to its privacy policy and back, and both give the same address", () => {
+  const links = (page) => tags(page, "a").map((tag) => attribute(tag, "href"));
+  const addresses = new Set();
   for (const each of published) {
     const page = html(each.path);
-    assert.doesNotMatch(robotsMeta(page), /noindex/, `${each.path} is kept out of search`);
-    assert.equal(/<html[^>]*\slang="([^"]+)"/.exec(page)?.[1], each.htmlLang, `${each.path}'s html lang`);
-    const canonical = tags(page, "link").find((tag) => attribute(tag, "rel") === "canonical");
-    assert.equal(canonical && attribute(canonical, "href"), `${config.origin}${each.path}`, `${each.path}'s canonical`);
+    const policy = html(each.privacy);
+    assert.ok(links(page).includes(each.privacy), `${each.path} does not lead to its own policy`);
+    assert.equal(/<html[^>]*\slang="([^"]+)"/.exec(policy)?.[1], each.htmlLang, `${each.privacy}'s html lang`);
+    assert.ok(links(policy).includes(each.path), `${each.privacy} does not lead back to its own page`);
+    for (const other of published.filter((one) => one !== each)) {
+      assert.ok(links(policy).includes(other.privacy), `${each.privacy} does not offer ${other.slug}`);
+    }
+    const mail = (text) => new Set(text.match(/[\w.]+@kegler\.dev/g));
+    assert.deepEqual(mail(policy), mail(page), `${each.privacy} gives another address than ${each.path}`);
+    // The policy's own sentence, not only the footer under it.
+    assert.match(policy.split("<footer")[0], /<a href="mailto:/, `${each.privacy} never says where to write`);
+    for (const one of mail(page)) addresses.add(one);
+  }
+  assert.equal(addresses.size, 1, [...addresses].join(", "));
+});
+
+test("each published language has a page and a policy search engines may index, in its language", () => {
+  for (const each of published) {
+    for (const url of [each.path, each.privacy]) {
+      const page = html(url);
+      assert.doesNotMatch(robotsMeta(page), /noindex/, `${url} is kept out of search`);
+      assert.equal(/<html[^>]*\slang="([^"]+)"/.exec(page)?.[1], each.htmlLang, `${url}'s html lang`);
+      const canonical = tags(page, "link").find((tag) => attribute(tag, "rel") === "canonical");
+      assert.equal(canonical && attribute(canonical, "href"), `${config.origin}${url}`, `${url}'s canonical`);
+      const description = tags(page, "meta").find((tag) => attribute(tag, "name") === "description");
+      assert.ok(description && attribute(description, "content"), `${url} has no description`);
+    }
   }
 });
 
 test("the languages name each other both ways, with English as the default", () => {
-  const expected = {
-    ...Object.fromEntries(published.map((each) => [each.hreflang, `${config.origin}${each.path}`])),
-    "x-default": `${config.origin}/`,
-  };
-  for (const each of published) {
-    assert.deepEqual(alternates(html(each.path)), expected, `${each.path}'s hreflang links`);
+  for (const [kind, english] of [["path", "/"], ["privacy", "/privacy/"]]) {
+    const expected = {
+      ...Object.fromEntries(published.map((each) => [each.hreflang, `${config.origin}${each[kind]}`])),
+      "x-default": `${config.origin}${english}`,
+    };
+    for (const each of published) assert.deepEqual(alternates(html(each[kind])), expected, `${each[kind]}'s hreflang links`);
   }
 });
 
@@ -103,6 +127,7 @@ test("a page loads nothing from another site and nothing of the game or the vide
       ...tags(page, "script").map((tag) => attribute(tag, "src")),
       ...tags(page, "link").filter((tag) => attribute(tag, "rel") !== "alternate" && attribute(tag, "rel") !== "canonical").map((tag) => attribute(tag, "href")),
       ...tags(page, "img").map((tag) => attribute(tag, "src")),
+      ...tags(page, "source").flatMap((tag) => (attribute(tag, "srcSet") ?? "").split(",").map((one) => one.trim())),
       ...tags(page, "video").flatMap((tag) => [attribute(tag, "poster")]),
     ].filter(Boolean);
     for (const source of sources) {
@@ -116,7 +141,8 @@ test("a page loads nothing from another site and nothing of the game or the vide
 test("the sitemap lists the published pages and robots.txt lets crawlers read everything", () => {
   const sitemap = readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations, published.map((each) => `${config.origin}${each.path}`));
+  const pages = [...published.map((each) => each.path), ...published.map((each) => each.privacy)];
+  assert.deepEqual(locations, pages.map((each) => `${config.origin}${each}`));
   const robots = readFileSync(path.join(OUT, "robots.txt"), "utf8");
   assert.doesNotMatch(robots, /Disallow:\s*\S/);
   assert.match(robots, new RegExp(`Sitemap: ${config.origin}/sitemap.xml`));
@@ -129,17 +155,17 @@ test("the web demo is in the build and stays out of search", () => {
 
 test("each published page answers its other addresses with a permanent redirect", () => {
   const rules = readFileSync(path.join(OUT, "_redirects"), "utf8").trim().split("\n");
-  for (const each of published) {
-    const bare = each.path.replace(/\/$/, "");
-    const variants = each.path === "/" ? ["/index.html"] : [bare, `${bare}.html`, `${each.path}index.html`];
-    for (const variant of variants) assert.ok(rules.includes(`${variant} ${each.path} 301`), `${variant} is not sent to ${each.path}`);
+  for (const url of published.flatMap((each) => [each.path, each.privacy])) {
+    const bare = url.replace(/\/$/, "");
+    const variants = url === "/" ? ["/index.html"] : [bare, `${bare}.html`, `${url}index.html`];
+    for (const variant of variants) assert.ok(rules.includes(`${variant} ${url} 301`), `${variant} is not sent to ${url}`);
   }
 });
 
 test("the art behind the title is an image the page names, fetched first", () => {
   for (const each of published) {
     const page = html(each.path);
-    const art = /<div class="hero__art">\s*(<img\b[^>]*>)/.exec(page)?.[1];
+    const art = /<picture class="hero__art">(?:<source\b[^>]*>)*(<img\b[^>]*>)/.exec(page)?.[1];
     assert.ok(art, `${each.path} has no image in .hero__art`);
     assert.equal(attribute(art, "fetchPriority")?.toLowerCase(), "high", `${each.path}'s art is not fetched first`);
     assert.notEqual(attribute(art, "loading"), "lazy", `${each.path}'s art waits for the layout`);
@@ -148,9 +174,9 @@ test("the art behind the title is an image the page names, fetched first", () =>
 
 test("every picture size a page offers is in the build, so no screen gets a broken image", () => {
   for (const each of published) {
-    for (const tag of tags(html(each.path), "img")) {
+    for (const tag of ["img", "source"].flatMap((name) => tags(html(each.path), name))) {
       const candidates = (attribute(tag, "srcSet") ?? "").split(",").map((one) => one.trim().split(/\s+/)[0]).filter(Boolean);
-      for (const url of [attribute(tag, "src"), ...candidates]) {
+      for (const url of [...(tag.startsWith("<img") ? [attribute(tag, "src")] : []), ...candidates]) {
         assert.ok(url && existsSync(path.join(OUT, decodeURI(url))), `${each.path} offers ${url}, which is not in the build`);
       }
     }

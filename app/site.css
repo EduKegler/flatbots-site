@@ -1,11 +1,12 @@
 :root {
-  --bg: #0e121a;
-  --line: #232a38;
-  --text: #e8e4d8;
-  --muted: #9aa3b2;
-  --yellow: #ffd534;
-  --orange: #f0a01c;
-  --ink: #080828;
+  --page: #0e131e;
+  --ink: #090e18;
+  --text: #fff9e9;
+  --muted: #d4d8e0;
+  --gold: #ffd03b;
+  --hazard: repeating-linear-gradient(-56deg, #ffc637 0 14px, #121725 14px 28px);
+  --steel: repeating-linear-gradient(90deg, #fff1 0, #fff0 1px, #0001 2px, transparent 3px);
+  --rivet: radial-gradient(circle at 45% 39%, #7d889e 0 13%, #404959 25% 38%, #0a0e18 46% 59%, #536074 62% 66%, transparent 69%);
   --display: var(--font-rubik), system-ui, sans-serif;
   color-scheme: dark;
 }
@@ -16,9 +17,10 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--page);
   color: var(--text);
-  font: 17px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  font: 17px/1.55 system-ui, sans-serif;
+  overflow-wrap: break-word;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -30,20 +32,38 @@ body {
   word-break: auto-phrase;
 }
 
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+summary,
+.demo {
+  font: 800 1em/1.16 var(--display);
+}
+
 a {
-  color: var(--orange);
+  color: var(--gold);
+  text-underline-offset: 4px;
 }
 
-a:focus-visible,
-video:focus-visible,
-.shots:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
 }
 
-/* The gallery runs edge to edge on a phone, so its ring goes inside. */
-.shots:focus-visible {
-  outline-offset: -3px;
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
 }
 
 img,
@@ -53,63 +73,193 @@ video {
   height: auto;
 }
 
+/* The title on a steel plate and the painted scene beside it, cut on a slant; on a phone the scene goes on top. */
 .hero {
   position: relative;
+  display: grid;
+  min-height: clamp(536px, 42vw, 790px);
+  align-items: center;
+  background:
+    var(--rivet) 16px 16px / 14px 14px no-repeat,
+    var(--rivet) 16px calc(100% - 16px) / 14px 14px no-repeat,
+    var(--steel),
+    radial-gradient(ellipse 37% 84% at 24% 23%, #374253, #232c3b 52%, #131924);
 }
 
-/* The feature graphic whole, never past its own 1024 px: blown up, it was cropped to the press and the robot's forehead. */
 .hero__art {
-  position: relative;
-  max-width: 1024px;
-  aspect-ratio: 1024 / 500;
-  margin: 0 auto;
+  position: absolute;
+  inset: 0 0 0 46%;
 }
 
 .hero__art img {
   width: 100%;
   height: 100%;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
   object-fit: cover;
+  object-position: 50% 57%;
 }
 
+/* The slant's edge: a steel bar and the hazard tape on it. */
+.hero__art::before,
 .hero__art::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 45%, var(--bg));
   content: "";
 }
 
-/*
- * Wider than a phone, the art also shrinks with the window's height, so the title, the line, the Play badge and the
- * demo link under it (about 400 px with a margin) stay in sight; the title leaves the robot's crossed-out eyes clear,
- * and the sides fade into the page.
- */
-@media (min-width: 600px) {
-  .hero__art {
-    width: clamp(480px, (100svh - 400px) * 2.048, 100%);
-    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  }
+.hero__art::before {
+  background: linear-gradient(90deg, #465164, #222a37);
+  clip-path: polygon(calc(14% - 10px) 0, calc(14% + 20px) 0, 20px 100%, 0 100%, 0 calc(100% - 10px));
+}
+
+.hero__art::after {
+  background: repeating-linear-gradient(48deg, #ffd047 0 13px, #0c101b 13px 26px);
+  clip-path: polygon(14% 0, calc(14% + 12px) 0, 12px 100%, 0 100%);
+}
+
+.hero__body {
+  position: relative;
+  display: grid;
+  width: 49%;
+  max-width: 970px;
+  justify-items: center;
+  padding: clamp(36px, 3.7vw, 76px) 24px;
+  text-align: center;
+}
+
+.logo {
+  width: min(32vw, 580px);
+  margin: auto;
+  filter: drop-shadow(0 9px 7px #06080f80);
+}
+
+.subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.46em;
+  margin-top: 8px;
+  color: #ffe6a2;
+  font-size: clamp(27px, 2.6vw, 52px);
+  letter-spacing: 0.015em;
+  line-height: 1.08;
+  text-shadow:
+    0 3px 0 #100f1b,
+    0 5px 10px #080b1b;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Three slashes of tape on each side. */
+.subtitle::before,
+.subtitle::after {
+  flex: none;
+  width: 1.18em;
+  height: 0.42em;
+  background: repeating-linear-gradient(90deg, #ffc83d 0 22%, transparent 22% 37%);
+  content: "";
+  filter: drop-shadow(0 2px 0 #111625);
+  transform: skew(-27deg);
+}
+
+.short {
+  max-width: 24em;
+  margin: 1.05em auto 0.64em;
+  font-size: clamp(18px, 1.42vw, 24px);
+  font-weight: 500;
+  line-height: 1.43;
+  text-wrap: balance;
+}
+
+.trial {
+  margin-top: 0.35em;
+  color: var(--muted);
+  font-size: clamp(15px, 1.08vw, 20px);
+  text-wrap: balance;
+}
+
+/* Installing comes first: the badge leads, and the demo is the quieter of the two. */
+.calls {
+  --badge: clamp(212px, 17vw, 294px);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 clamp(10px, 1vw, 20px);
+}
+
+/* The badge's picture has its own transparent margin, so the button beside it is as tall as the badge it shows. */
+.badge {
+  flex: none;
+  width: var(--badge);
+}
+
+.demo {
+  display: flex;
+  min-height: calc(var(--badge) * 0.262);
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 10px 19px;
+  border: 2px solid #717c8c;
+  border-radius: 12px;
+  background: linear-gradient(#414d60, #242d3c);
+  box-shadow:
+    inset 0 1px #ffffff30,
+    0 3px #101623,
+    0 5px 7px #07091488;
+  color: var(--text);
+  font-size: clamp(16px, 1.13vw, 21px);
+  text-align: left;
+  text-decoration: none;
+}
+
+.demo svg {
+  flex: none;
+  width: 1.15em;
+  fill: var(--gold);
+}
+
+.demo span {
+  max-width: 8.9em;
+  text-wrap: balance;
+}
+
+/* "Joue à la démo dans ton navigateur", the longest, in two lines as the others. */
+.demo:lang(fr) span {
+  max-width: 11em;
+}
+
+.demo:hover {
+  border-color: var(--gold);
+  background: linear-gradient(#576276, #374050);
+}
+
+.demo:active {
+  transform: translateY(2px);
 }
 
 .languages {
   position: absolute;
   z-index: 1;
-  top: 12px;
-  right: 12px;
-  font-size: 15px;
+  top: 22px;
+  right: clamp(18px, 2.1vw, 52px);
 }
 
 .languages summary {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
   min-height: 44px;
-  gap: 8px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: rgb(14 18 26 / 80%);
-  color: var(--yellow);
-  font-weight: 700;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border-radius: 9px;
+  background: #101521eb;
+  box-shadow:
+    0 2px 0 #060812,
+    0 0 0 1px #ffffff40;
   cursor: pointer;
+  font-size: 15px;
   list-style: none;
 }
 
@@ -118,9 +268,9 @@ video {
 }
 
 .languages summary::after {
-  border-width: 6px 5px 0;
-  border-style: solid;
-  border-color: currentcolor transparent transparent;
+  border: 5px solid transparent;
+  border-top-color: var(--gold);
+  border-bottom: 0;
   content: "";
 }
 
@@ -128,170 +278,169 @@ video {
   transform: rotate(180deg);
 }
 
-.languages summary:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
-}
-
 .languages nav {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 9px);
   right: 0;
   display: grid;
-  min-width: 170px;
+  width: min(300px, 90vw);
+  grid-template-columns: 1fr 1fr;
   padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--bg);
-  box-shadow: 0 12px 30px rgb(0 0 0 / 60%);
+  border: 1px solid #56637a;
+  border-radius: 10px;
+  background: #161e2c;
+  box-shadow: 0 9px 22px #02040b99;
 }
 
 .languages nav > * {
-  padding: 9px 12px;
-  border-radius: 9px;
+  padding: 10px 13px;
+  border-radius: 6px;
   color: var(--text);
-  line-height: 1.5;
+  font-weight: 650;
   text-decoration: none;
 }
 
-.languages nav a:hover {
-  background: var(--line);
-}
-
+.languages nav a:hover,
 .languages nav [aria-current] {
-  color: var(--yellow);
-  font-weight: 700;
+  background: #303a4d;
+  color: var(--gold);
 }
 
-.hero__body {
+/* The steel rail under the title, with tape at both ends. */
+.rail {
   position: relative;
-  max-width: 720px;
-  margin: clamp(-120px, -18vw, -64px) auto 0;
-  padding: 0 20px;
-  text-align: center;
+  height: 18px;
+  background:
+    var(--rivet) 15% 50% / 12px 12px no-repeat,
+    var(--rivet) 85% 50% / 12px 12px no-repeat,
+    var(--steel),
+    linear-gradient(#354050, #242d3a);
+  box-shadow:
+    0 -3px #0b0d17,
+    0 2px #020712,
+    0 8px 17px #05091570,
+    inset 0 2px #536073,
+    inset 0 -2px #1e2634;
 }
 
-@media (min-width: 600px) {
-  .hero__body {
-    margin-top: -32px;
-  }
+.rail::before,
+.rail::after {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 13%;
+  background: var(--hazard);
+  content: "";
 }
 
-h1 {
-  margin: 0;
+.rail::before {
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
 }
 
-.logo {
-  width: min(320px, 80vw);
-  margin: 0 auto;
-  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 55%));
+.rail::after {
+  right: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%);
 }
 
-.subtitle {
-  display: block;
-  margin-top: 2px;
-  color: var(--yellow);
-  font: 800 clamp(24px, 6.6vw, 38px) / 1.1 var(--display);
-  letter-spacing: 0.02em;
-  text-shadow: 0 3px 0 var(--ink);
-  text-transform: uppercase;
+.gameplay {
+  width: min(91%, 1440px);
+  margin: auto;
+  padding: clamp(28px, 3vw, 52px) 0 clamp(42px, 4vw, 70px);
 }
 
-.short {
-  max-width: 34ch;
-  margin: 10px auto 14px;
-  font-size: 18px;
-  line-height: 1.45;
-  text-wrap: balance;
-}
-
-/* Installing comes first: the badge leads, and the demo is a quiet link under it. */
-.calls {
+.gameplay h2 {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  gap: 15px;
+  font-size: clamp(24px, 2.1vw, 36px);
+  letter-spacing: -0.015em;
 }
 
-/* The badge picture has its own transparent margin, so it is drawn taller than the badge it shows. */
-.badge img {
-  width: auto;
-  height: 100px;
+.gameplay h2::before {
+  width: 8px;
+  height: 1em;
+  margin: 0 13px 0 4px;
+  background: var(--gold);
+  box-shadow: 12px 0 var(--gold);
+  content: "";
+  transform: skew(-16deg);
 }
 
-.demo {
-  padding: 4px 8px 8px;
-  color: var(--text);
-  font-size: 16px;
-  text-decoration-color: rgb(232 228 216 / 45%);
-  text-underline-offset: 4px;
+.gameplay h2::after {
+  height: 2px;
+  flex: 1;
+  background: #080d14;
+  box-shadow: 0 1px #354052;
+  content: "";
 }
 
-.demo:hover {
-  color: var(--yellow);
-  text-decoration-color: currentcolor;
-}
-
+/* The trailer and the six screenshots: one row on a computer, and a strip to swipe on anything narrower. */
 .shots {
-  display: flex;
-  gap: 12px;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 28px 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: var(--muted) transparent;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(10px, 1vw, 17px);
+  margin-top: 23px;
 }
 
 .shots > * {
-  flex: 0 0 auto;
-  width: min(62vw, 240px);
-  aspect-ratio: 9 / 16;
-  border-radius: 14px;
-  background: #05070b;
-  object-fit: cover;
-  scroll-snap-align: center;
-}
-
-/* A wide screen shows the trailer and all six screenshots in one row, so none hides past the edge. */
-@media (min-width: 1200px) {
-  .shots {
-    justify-content: center;
-    max-width: 1792px;
-    overflow-x: visible;
-  }
-
-  .shots > * {
-    flex: 1 1 0;
-    width: auto;
-    min-width: 0;
-    max-width: 240px;
-  }
-}
-
-.trailer {
   position: relative;
   overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  background: var(--page);
+  box-shadow:
+    0 0 0 3px #060b14,
+    0 2px 0 3px #344053,
+    0 8px 14px #0004;
 }
 
-.trailer video {
+.shots img,
+.shots video {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* Over the cover until the trailer first plays (Trailer.tsx), and over any play button the phone draws there itself. */
+.shot {
+  cursor: zoom-in;
+}
+
+.shot::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #ffffff15;
+  border-radius: inherit;
+  content: "";
+}
+
+.shot:hover::after {
+  border-color: var(--gold);
+}
+
+/* Both leave once the trailer plays (Trailer.tsx). The button covers any play button the phone draws there itself. */
+.trailer__name {
+  position: absolute;
+  top: 10px;
+  left: 9px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #090e19ec;
+  color: var(--gold);
+  font: 800 14px/1.2 var(--display);
+  pointer-events: none;
+}
+
 .trailer__play {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 76px;
-  height: 76px;
-  padding: 0;
-  border: 3px solid var(--yellow);
+  width: 68px;
+  height: 68px;
+  border: 3px solid var(--gold);
   border-radius: 50%;
-  background: rgb(8 8 40 / 72%);
+  background: rgb(9 14 24 / 72%);
   box-shadow: 0 6px 18px rgb(0 0 0 / 55%);
-  cursor: pointer;
   transform: translate(-50%, -50%);
 }
 
@@ -299,80 +448,505 @@ h1 {
   position: absolute;
   top: 50%;
   left: 54%;
-  border-width: 15px 0 15px 25px;
+  border-width: 13px 0 13px 22px;
   border-style: solid;
-  border-color: transparent transparent transparent var(--yellow);
+  border-color: transparent transparent transparent var(--gold);
   content: "";
   transform: translate(-50%, -50%);
 }
 
 .trailer__play:hover {
-  background: rgb(8 8 40 / 88%);
+  background: rgb(9 14 24 / 90%);
 }
 
-.trailer__play:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
+/* Hidden by name too: a browser with no popovers would show all six in the page. */
+.closeup {
+  display: none;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--page);
+  box-shadow: 0 9px 55px #0007;
 }
 
-.about {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 0 20px 12px;
-}
-
-.about::before {
+.closeup:popover-open {
   display: block;
-  height: 10px;
-  margin-bottom: 20px;
-  border-radius: 2px;
-  background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #12151c 14px 28px);
-  content: "";
 }
 
-.about section:first-of-type p {
-  color: var(--text);
-  font: 800 clamp(22px, 6vw, 28px) / 1.25 var(--display);
+.closeup::backdrop {
+  background: #040815e6;
 }
 
-.about h2 {
-  margin: 28px 0 6px;
-  color: var(--yellow);
-  font: 800 22px/1.2 var(--display);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+.closeup img {
+  width: auto;
+  max-width: 92vw;
+  max-height: 90vh;
 }
 
-.about .about__title {
-  margin-top: 0;
+.closeup button {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #939eb0;
+  border-radius: 50%;
+  background:
+    linear-gradient(45deg, transparent 47%, #fff 47% 53%, transparent 53%) center / 18px 18px no-repeat,
+    linear-gradient(-45deg, transparent 47%, #fff 47% 53%, transparent 53%) center / 18px 18px no-repeat,
+    #0a0f1b;
 }
 
-.about p {
-  margin: 0 0 12px;
-}
-
-.about ul {
-  margin: 0 0 12px;
-  padding-left: 22px;
-}
-
-.about li::marker {
-  color: var(--yellow);
-}
-
-main > .calls {
-  margin: 8px auto 40px;
-  padding: 0 20px;
-}
-
-footer {
-  padding: 22px 20px 36px;
-  border-top: 1px solid var(--line);
+.about p,
+.about li {
   color: var(--muted);
-  font-size: 14px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: clamp(42px, 5vw, 80px) max(4.5%, (100% - 1210px) / 2);
+  border-block: 1px solid #303849;
+  background:
+    radial-gradient(ellipse at 20% 40%, #202b3c, transparent 53%),
+    #151c28;
+}
+
+.overview h2 {
+  margin-bottom: 14px;
+  color: var(--gold);
+  font-size: clamp(16px, 1.27vw, 21px);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.overview p {
+  margin-top: 16px;
+  font-size: clamp(16px, 1.27vw, 21px);
+  line-height: 1.6;
+}
+
+.overview .claim {
+  margin: 0;
+  color: var(--text);
+  font: 800 clamp(28px, 3.1vw, 54px) / 1.1 var(--display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* The robot before and after the press, on a conveyor belt. */
+.belt {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  padding-bottom: 20px;
+  background:
+    radial-gradient(circle, #202635 0 8%, #596477 10% 28%, #353f4e 30% 45%, #131924 46% 56%, transparent 59%) 50% 100% / 28px 22px repeat-x,
+    linear-gradient(#566277, #20283a 18% 80%, #354057) 0 100% / 100% 22px no-repeat;
+  border-radius: 0 0 11px 11px;
+}
+
+.belt img {
+  width: 20%;
+  filter: drop-shadow(0 8px 3px #05060d90);
+}
+
+.belt svg + img {
+  width: 29%;
+}
+
+.belt svg {
+  width: 14%;
+  align-self: center;
+  color: var(--gold);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.4vw, 60px);
+  padding: clamp(36px, 4vw, 68px) max(4.5%, (100% - 1310px) / 2);
+}
+
+.features img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 3px #060b14,
+    0 2px 0 3px #344053,
+    0 8px 14px #0004;
+}
+
+.features h3 {
+  margin-top: 24px;
+  color: var(--gold);
+  font-size: clamp(22px, 1.8vw, 30px);
+  letter-spacing: -0.015em;
+}
+
+.features p,
+.features ul {
+  margin-top: 13px;
+  font-size: clamp(16px, 1.14vw, 19px);
+  line-height: 1.6;
+}
+
+.features ul {
+  padding-left: 1.1em;
+}
+
+.features li::marker {
+  color: var(--gold);
+}
+
+.features li + li {
+  margin-top: 6px;
+}
+
+.offer {
+  padding: 42px 20px 28px;
+  background:
+    var(--steel),
+    radial-gradient(ellipse at top, #303b50, #151b27);
+  box-shadow:
+    inset 0 1px #3d4958,
+    inset 0 -2px #0a0f18;
   text-align: center;
 }
 
-footer p {
-  margin: 4px 0;
+.offer p {
+  max-width: 39em;
+  margin: 0 auto 14px;
+  color: var(--text);
+  font: 800 clamp(20px, 1.8vw, 28px) / 1.32 var(--display);
+  text-wrap: balance;
+}
+
+/* The privacy policy: the home's steel as a bar, with the logo back to it, and the text on the page's own ground. */
+.bar {
+  display: flex;
+  align-items: center;
+  padding: 12px max(4.5%, (100% - 720px) / 2);
+  background:
+    var(--steel),
+    linear-gradient(#374253, #1b2230);
+}
+
+.bar img {
+  width: 150px;
+}
+
+.bar .languages {
+  position: relative;
+  top: auto;
+  right: auto;
+  margin-left: auto;
+}
+
+.policy {
+  padding: clamp(28px, 5vw, 56px) max(4.5%, (100% - 720px) / 2) 20px;
+}
+
+.policy h1 {
+  color: var(--gold);
+  font-size: clamp(26px, 6vw, 38px);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.policy p {
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.policy strong {
+  color: var(--text);
+}
+
+.policy .policy__date {
+  margin: 10px 0 28px;
+  font-size: 15px;
+}
+
+footer {
+  padding: 30px 20px;
+  color: #b7c0d0;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+footer a {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+/* Past 2000 px the title stays by the scene instead of drifting to the window's edge. */
+@media (min-width: 2000px) {
+  .hero__body {
+    margin-left: calc(24vw - 480px);
+  }
+}
+
+@media (max-width: 1099px) {
+  .hero__body {
+    padding: 42px 10px;
+  }
+
+  .logo {
+    width: 37vw;
+  }
+
+  .calls {
+    --badge: 190px;
+
+    gap: 4px;
+  }
+
+  .demo {
+    padding: 9px 12px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 980px) {
+  .gameplay {
+    width: auto;
+  }
+
+  .gameplay h2 {
+    padding: 0 4.5%;
+  }
+
+  .shots {
+    gap: 14px;
+    grid-auto-columns: min(36vw, 204px);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    margin: 8px 0 -12px;
+    padding: 14px 4.5% 20px;
+    overflow-x: auto;
+    scroll-padding: 4.5%;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #737e90 transparent;
+    scrollbar-width: thin;
+  }
+
+  .shots > * {
+    scroll-snap-align: start;
+  }
+
+  /* The strip runs edge to edge, so its ring goes inside. */
+  .shots:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+/*
+ * Upright, the scene goes on top and the logo over its edge. A phone held sideways keeps the two columns: the scene alone
+ * would fill its window. The art's <source> in Landing.tsx follows the same query.
+ */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 530px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    background:
+      var(--rivet) 10px calc(100% - 12px) / 12px 12px no-repeat,
+      var(--rivet) calc(100% - 10px) calc(100% - 12px) / 12px 12px no-repeat,
+      var(--steel),
+      radial-gradient(ellipse at 50% 65%, #323e51, #191f2a 65%);
+  }
+
+  .hero__art {
+    position: relative;
+    inset: auto;
+    display: block;
+    height: clamp(220px, 68vw, 410px);
+  }
+
+  .hero__art img {
+    clip-path: none;
+    object-position: 50% 61%;
+  }
+
+  .hero__art::before {
+    display: none;
+  }
+
+  .hero__art::after {
+    inset: auto 0 0;
+    height: 12px;
+    border-block: 3px solid #0b101d;
+    background: var(--hazard);
+    clip-path: none;
+  }
+
+  .hero__body {
+    width: auto;
+    max-width: none;
+    margin-top: clamp(-85px, -15vw, -46px);
+    padding: 0 13px 23px;
+  }
+
+  .logo {
+    width: min(65vw, 362px);
+  }
+
+  .subtitle {
+    margin-top: 5px;
+    font-size: clamp(23px, 6.6vw, 34px);
+  }
+
+  .subtitle::before,
+  .subtitle::after {
+    width: 0.85em;
+  }
+
+  .short {
+    margin: 12px auto 2px;
+    font-size: clamp(16px, 4.25vw, 19px);
+    line-height: 1.36;
+  }
+
+  .calls {
+    --badge: 227px;
+
+    gap: 0 10px;
+  }
+
+  .demo {
+    font-size: 16px;
+  }
+
+  .languages {
+    top: 12px;
+    right: 12px;
+  }
+
+  .languages summary {
+    font-size: 14px;
+  }
+
+  .rail {
+    height: 14px;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 531px) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero__body {
+    padding-block: 12px;
+  }
+
+  .logo {
+    width: min(32vw, 70vh);
+  }
+
+  .short {
+    margin-block: 8px 2px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 860px) {
+  .overview,
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding-inline: max(6%, (100% - 620px) / 2);
+  }
+
+  .belt {
+    width: min(90%, 440px);
+    margin: auto;
+  }
+}
+
+/* A phone held upright: the demo goes under the badge, as a link. */
+@media (max-width: 530px) {
+  .hero__body {
+    padding-bottom: 17px;
+  }
+
+  .calls {
+    --badge: min(64vw, 245px);
+
+    flex-direction: column;
+  }
+
+  .demo {
+    min-height: 44px;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-color: #8691a0;
+  }
+
+  .demo:hover {
+    background: none;
+  }
+
+  .demo svg {
+    width: 0.92em;
+  }
+
+  .demo span,
+  .demo:lang(fr) span {
+    max-width: none;
+  }
+
+  .trial {
+    margin: 4px 0 6px;
+    font-size: 14px;
+  }
+
+  .shots {
+    grid-auto-columns: 40vw;
+  }
+
+  .offer {
+    padding: 30px 20px 22px;
+  }
+
+  .offer p {
+    margin-bottom: 4px;
+  }
+
+  footer {
+    font-size: 13px;
+  }
+}
+
+/* A short phone: the badge stays on the first screen. */
+@media (max-width: 530px) and (max-height: 700px) {
+  .hero__art {
+    height: min(61vw, 242px);
+  }
+
+  .hero__body {
+    padding-bottom: 12px;
+  }
+
+  .logo {
+    width: min(59vw, 240px);
+  }
+
+  .short {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .calls {
+    --badge: 209px;
+  }
 }

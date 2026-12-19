@@ -3,9 +3,11 @@
 //   - content/listings.json: each language's Play name, short and full description from docs/design/store-listing.md,
 //     whose numbers tests/store-listing.test.ts checks against src/data, and the screenshots' captions as alt text,
 //     from docs/design/art/store/scripts/screenshots.json, the text drawn in them;
+//   - content/privacy.json: the privacy policy, from docs/design/privacy-policy.md;
 //   - content/privacy-urls.json: every privacy policy address the game opens, which the site must keep serving;
 //   - public/media/: the captioned screenshots as 540 x 960 webp and smaller, the Play's trailer made small, its poster,
-//     the feature graphic as the hero (also smaller) and the link preview, the logo, and the official Play badges;
+//     the painted scene as the hero, the feature graphic as the link preview, the logo, and the official Play badges
+//     (public/media/scenes/ is the site's own: frames of real runs and the robot of the belt, made by hand);
 //   - public/_redirects: a 301 from each published page's other addresses (/pt, /pt.html, /pt/index.html) to it;
 //   - public/play/: the web demo, built in the game's repository with `npm run web-demo` (not committed).
 // Only the public text and pictures are copied, never the store document's notes.
@@ -92,6 +94,23 @@ function content() {
   return { listings };
 }
 
+/**
+ * The privacy policy in every language, from privacy-policy.md's sections, which are named by the language's own name:
+ * a title, the date and the paragraphs, a bold opening kept as **bold**.
+ */
+function policies() {
+  const sections = gameFile("docs", "design", "privacy-policy.md").split(/^## /m).slice(1);
+  return Object.fromEntries(
+    sections.map((section) => {
+      const [language, ...rest] = section.replace(/\n---\s*$/, "").split("\n");
+      const blocks = rest.join("\n").trim().split(/\n\s*\n/).map((block) => block.split("\n").join(" "));
+      const [title, date, ...paragraphs] = blocks;
+      if (!title?.startsWith("# ") || paragraphs.length === 0) throw new Error(`privacy-policy.md's ${language} section lacks its title or its text`);
+      return [language.trim(), { date, paragraphs, title: title.slice(2) }];
+    }),
+  );
+}
+
 /** Every privacy policy address the game opens, as paths on the site. */
 function privacyUrls() {
   const folder = path.join(game, "src", "data", "lang");
@@ -110,10 +129,10 @@ function privacyUrls() {
  * make it a 301 for the pages search engines index. Only exact addresses, so nothing else is caught.
  */
 function redirects() {
-  const lines = published.flatMap((each) => {
-    if (each.path === "/") return ["/index.html / 301"];
-    const bare = each.path.replace(/\/$/, "");
-    return [`${bare} ${each.path} 301`, `${bare}.html ${each.path} 301`, `${each.path}index.html ${each.path} 301`];
+  const lines = published.flatMap((each) => [each.path, each.privacy]).flatMap((page) => {
+    if (page === "/") return ["/index.html / 301"];
+    const bare = page.replace(/\/$/, "");
+    return [`${bare} ${page} 301`, `${bare}.html ${page} 301`, `${page}index.html ${page} 301`];
   });
   return `${lines.join("\n")}\n`;
 }
@@ -121,6 +140,7 @@ function redirects() {
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const files = {
   "content/listings.json": json(content()),
+  "content/privacy.json": json(policies()),
   "content/privacy-urls.json": json(privacyUrls()),
   "public/_redirects": redirects(),
 };
@@ -201,13 +221,25 @@ for (const locale of published) {
   }
 }
 
-const feature = path.join(store, "play-feature-1024x500.png");
-// The art behind the title, the page's largest paint on a phone: whole, and at the widths a phone needs (the page's srcset).
-make(feature, path.join(media, "hero.webp"), "cwebp", ["-quiet", "-q", "78", feature, "-o", path.join(media, "hero.webp")]);
-for (const width of [512, 768]) {
-  const hero = path.join(media, `hero-${width}.webp`);
-  make(feature, hero, "cwebp", ["-quiet", "-q", "78", "-resize", `${width}`, "0", feature, "-o", hero]);
+// The painted scene behind the Play's graphics, the page's largest paint: square beside the title on a computer, and the
+// press and the robot's face alone over it on a phone. AVIF weighs half of WebP at these sizes, which on the phone
+// brings that paint from 2.5 s to 1.6 s (2026-12-19); the WebP is for the browsers without it.
+const scene = path.join(store, "store-scene-source.png");
+const sizes = [
+  ...[768, 1000, 1254].map((width) => ({ crop: "1254x1254+0+0", name: "press", width })),
+  ...[512, 768, 1000].map((width) => ({ crop: "1254x878+0+228", name: "press-phone", width })),
+];
+for (const { crop, name, width } of sizes) {
+  const target = path.join(media, "hero", `${name}-${width}.avif`);
+  if (existsSync(target) && statSync(target).mtimeMs >= statSync(scene).mtimeMs) continue;
+  const cut = path.join(tmpdir(), `flatbots-${name}-${width}.png`);
+  execFileSync("magick", [scene, "-crop", crop, "+repage", "-resize", `${width}x`, cut]);
+  make(cut, target, "avifenc", ["-q", "52", "-s", "3", "-y", "420", cut, target]);
+  rmSync(cut);
 }
+const fallback = path.join(media, "hero", "press.webp");
+make(scene, fallback, "cwebp", ["-quiet", "-q", "78", "-resize", "1000", "0", scene, "-o", fallback]);
+const feature = path.join(store, "play-feature-1024x500.png");
 const logo = path.join(game, "public", "art", "brand", "flatbots-logo.webp");
 // The link preview: the feature graphic at the 1200 x 630 the networks crop to, with the logo on the left, its side darkened.
 const og = path.join(media, "og.jpg");
