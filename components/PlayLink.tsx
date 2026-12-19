@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { tagPlayLink } from "@/lib/play-link";
 
 /** Where a visitor came from, when it is one of the places worth telling apart: a site's address or an Android app's. */
 const KNOWN = /(?:^|\.)(reddit|google|itch|youtube|bing|duckduckgo)\./u;
@@ -19,7 +20,7 @@ export function PlayLink({ children, href }: { children: ReactNode; href: string
         const from = KNOWN.exec(document.referrer.split("/")[2] ?? "")?.[1];
         if (from) {
           const url = new URL(href);
-          url.searchParams.set("utm_campaign", from);
+          tagPlayLink(url, from);
           currentTarget.href = url.toString();
         }
       }}

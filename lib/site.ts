@@ -1,6 +1,7 @@
 import config from "@/site.config.json";
 import content from "@/content/listings.json";
 import policies from "@/content/privacy.json";
+import { tagPlayLink } from "@/lib/play-link";
 import { AUTONYMS } from "@/lib/ui";
 
 export type Locale = (typeof config.locales)[number];
@@ -52,8 +53,7 @@ export function playUrl(each: Locale): string {
   const url = new URL("https://play.google.com/store/apps/details");
   url.searchParams.set("id", config.playId);
   url.searchParams.set("hl", each.playHl);
-  url.searchParams.set("utm_source", "site");
-  url.searchParams.set("utm_campaign", each.slug);
+  tagPlayLink(url, each.slug);
   return url.toString();
 }
 

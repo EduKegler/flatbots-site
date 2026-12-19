@@ -18,7 +18,8 @@ files whose name carries a hash cached for a year.
   100 in the four categories, phone and computer, and it must stay there: `npm run pagespeed` after a change to a page.
   The frames and the robot in `public/media/scenes/` were cut by hand from recordings of the game; nothing remakes them.
 - **The links to Google Play** say `utm_source=site`, with the page's language as the campaign or, when the link knows
-  it, where the visitor came to the site from: Reddit, Google, itch.io (`components/PlayLink.tsx`). The game's
+  it, where the visitor came to the site from: Reddit, Google, itch.io (`components/PlayLink.tsx`). They say it twice,
+  the second time as the `referrer` the installed app reads (`lib/play-link.ts`). The game's
   `docs/quality/observability.md` lists every link to Play and its source.
 - **The privacy policy** (`/privacy/`, `/pt/privacy/` and so on, `components/Privacy.tsx`) is built from
   `docs/design/privacy-policy.md` in the game's repository: change it there, then `npm run sync`. The game opens these

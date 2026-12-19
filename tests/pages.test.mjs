@@ -116,6 +116,8 @@ test("every Google Play link names the site and the page's language as its sourc
       assert.equal(url.searchParams.get("id"), config.playId);
       assert.equal(url.searchParams.get("utm_source"), "site");
       assert.equal(url.searchParams.get("utm_campaign"), each.slug);
+      // What the installed app reads (the game's src/platform/install-source.ts).
+      assert.equal(url.searchParams.get("referrer"), `utm_source=site&utm_campaign=${each.slug}`);
     }
   }
 });

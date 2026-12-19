@@ -85,6 +85,8 @@ test("/: Google Play is told where a visitor of the site came from, when it is a
     await page.waitForURL("https://play.google.com/**");
     const { searchParams } = new URL(page.url());
     await page.close();
+    const toTheStore = `utm_source=${searchParams.get("utm_source")}&utm_campaign=${searchParams.get("utm_campaign")}`;
+    assert.equal(searchParams.get("referrer"), toTheStore, "the store and the app hear different places");
     return [searchParams.get("utm_source"), searchParams.get("utm_campaign")];
   };
   assert.deepEqual(await campaignFrom(), ["site", "en"]);
