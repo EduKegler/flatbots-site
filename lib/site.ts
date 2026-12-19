@@ -45,7 +45,8 @@ export function policy(slug: string): { date: string; paragraphs: string[]; titl
 
 /**
  * The game's Google Play page, in the page's language, with the site and the page's language as the source and
- * campaign the Play Console's acquisition reports show.
+ * campaign the Play Console's acquisition reports show. components/PlayLink.tsx puts where the visitor came from in the
+ * campaign's place when it knows it.
  */
 export function playUrl(each: Locale): string {
   const url = new URL("https://play.google.com/store/apps/details");

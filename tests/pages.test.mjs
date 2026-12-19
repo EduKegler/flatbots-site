@@ -120,6 +120,14 @@ test("every Google Play link names the site and the page's language as its sourc
   }
 });
 
+test("a tab open on the site or on the demo has the game's icon", () => {
+  // The demo's page names no icon, so the browser asks for /favicon.ico, which answered 404 until 2026-12-19.
+  assert.ok(existsSync(path.join(OUT, "favicon.ico")), "no /favicon.ico");
+  for (const url of published.flatMap((each) => [each.path, each.privacy])) {
+    assert.ok(tags(html(url), "link").some((tag) => attribute(tag, "rel") === "icon"), `${url} names no icon`);
+  }
+});
+
 test("a page loads nothing from another site and nothing of the game or the video until a tap", () => {
   for (const each of published) {
     const page = html(each.path);

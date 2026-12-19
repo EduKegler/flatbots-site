@@ -3,6 +3,7 @@ import { structuredData } from "@/lib/metadata";
 import { Footer } from "@/components/Footer";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { Logo } from "@/components/Logo";
+import { PlayLink } from "@/components/PlayLink";
 import { Trailer } from "@/components/Trailer";
 import { ui } from "@/lib/ui";
 
@@ -12,9 +13,9 @@ function Calls({ slug }: { slug: string }) {
   const words = ui(slug);
   return (
     <div className="calls">
-      <a className="badge" href={playUrl(here)}>
+      <PlayLink href={playUrl(here)}>
         <img alt={words.badge} height={250} src={`/media/badges/${here.badge}.png`} width={646} />
-      </a>
+      </PlayLink>
       <a className="demo" href="/play/">
         <svg aria-hidden="true" viewBox="0 0 20 20">
           <path d="M4 2Q4 0 6 1L18 9Q19 10 18 11L6 19Q4 20 4 18Z" />

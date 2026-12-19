@@ -75,6 +75,24 @@ test("/: the language menu shows every language on a 360 x 640 phone, closes on 
   await page.close();
 });
 
+test("/: Google Play is told where a visitor of the site came from, when it is a place the link knows", async () => {
+  /** @param {string} [referer] */
+  const campaignFrom = async (referer) => {
+    const { page } = await open("/");
+    await page.goto(`${site.origin}/`, { referer, waitUntil: "networkidle" });
+    await page.route("https://play.google.com/**", (route) => route.fulfill({ body: "Play" }));
+    await page.locator(".badge").first().tap();
+    await page.waitForURL("https://play.google.com/**");
+    const { searchParams } = new URL(page.url());
+    await page.close();
+    return [searchParams.get("utm_source"), searchParams.get("utm_campaign")];
+  };
+  assert.deepEqual(await campaignFrom(), ["site", "en"]);
+  assert.deepEqual(await campaignFrom("https://www.reddit.com/"), ["site", "reddit"]);
+  assert.deepEqual(await campaignFrom("https://www.google.com/"), ["site", "google"]);
+  assert.deepEqual(await campaignFrom("https://example.com/"), ["site", "en"]);
+});
+
 // PageSpeed's phone, a Moto G Power: the pictures it fetches on opening the page share a slow line with the art behind
 // the title, its largest paint. 2026-12-19: 298 KiB (the art at 768, the logo, the badge, the poster, the 6 screenshots at
 // 270, the belt's 2 robots and the 3 frames beside the texts), from 444 with larger screenshots, logo and poster.
