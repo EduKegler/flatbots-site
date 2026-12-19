@@ -9,7 +9,8 @@
 //     the painted scene as the hero, the feature graphic as the link preview, the logo, and the official Play badges
 //     (public/media/scenes/ is the site's own: frames of real runs and the robot of the belt, made by hand);
 //   - public/_redirects: a 301 from each published page's other addresses (/pt, /pt.html, /pt/index.html) to it;
-//   - public/play/: the web demo, built in the game's repository with `npm run web-demo` (not committed).
+//   - public/play/: the web demo (not committed), only when there is none: the one live is brought by the game's
+//     `npm run web-demo:publish`, every morning (deploy.mjs), and a build left in the game's .scratch may be older.
 // Only the public text and pictures are copied, never the store document's notes.
 //   node scripts/sync.mjs            write everything
 //   node scripts/sync.mjs --check    exit 1 when content/ no longer matches the game (used by npm run check)
@@ -257,11 +258,13 @@ for (const width of [320, 560, 1000]) avif(logo, path.join(media, "logo", `logo-
 const plainLogo = path.join(media, "logo", "logo.webp");
 make(logo, plainLogo, "cwebp", ["-quiet", "-q", "75", "-resize", "560", "0", logo, "-o", plainLogo]);
 
-const demo = path.join(game, ".scratch", "web-demo");
 const play = path.join(root, "public", "play");
-if (existsSync(path.join(demo, "index.html"))) {
-  copyDemo(demo, play);
-  console.log(`copied the web demo from ${path.relative(root, demo)} (built ${statSync(path.join(demo, "index.html")).mtime.toISOString().slice(0, 10)})`);
-} else {
-  console.warn(`No web demo at ${demo}: run npm run web-demo in the game's repository. /play/ will be missing.`);
+if (!existsSync(path.join(play, "index.html"))) {
+  const demo = path.join(game, ".scratch", "web-demo");
+  if (existsSync(path.join(demo, "index.html"))) {
+    copyDemo(demo, play);
+    console.log(`copied the web demo from ${path.relative(root, demo)}`);
+  } else {
+    console.warn(`No web demo at ${demo}: run npm run web-demo in the game's repository. /play/ will be missing.`);
+  }
 }

@@ -21,14 +21,17 @@ files whose name carries a hash cached for a year.
   `docs/design/privacy-policy.md` in the game's repository: change it there, then `npm run sync`. The game opens these
   addresses, so they must never move: `npm test` fails when one the game links is missing. Search engines may index them
   since 2026-12-19 (Eduardo); before, they were kept out.
-- **The web demo** at `/play/` is the game's `npm run web-demo` build, copied by `npm run sync` and not committed. The
-  earlier builds' files in `public/play/assets/` stay and are published with it, for the pages still open on them:
-  deleting `public/play/` loses them.
+- **The web demo** at `/play/` follows the game's main by itself since 2026-12-19: every morning the game's
+  `npm run web-demo:publish` builds it and runs `npm run deploy -- --demo <folder>` here, which needs this folder on a
+  clean main. It is not committed, and `npm run deploy` alone keeps the one it has. The earlier builds' files in
+  `public/play/assets/` stay and are published with it, for the pages still open on them: deleting `public/play/` loses
+  them.
 
 ## Commands
 
 - `npm run dev`: the site at http://localhost:3000 (`/play/` opens only by its `index.html`).
-- `npm run sync`: brings the store text, pictures and video, the privacy policy and the web demo, from `../flatbots` (or `FLATBOTS_GAME`).
+- `npm run sync`: brings the store text, pictures and video and the privacy policy from `../flatbots` (or
+  `FLATBOTS_GAME`), and the web demo where there is none yet.
 - `npm run check`: types, content up to date with the game, the build and the tests (in Chromium, as the game's).
 - `npm run deploy`: `sync` and `check`, then uploads `out/` to Cloudflare (`npx wrangler login` once, with
   studio@kegler.dev). A change to the privacy policy goes live this way too, not by pushing main.
