@@ -28,7 +28,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "Kann ich Flatbots offline spielen?",
       },
       {
-        answer: "Das ganze Spiel gibt es nur für Android. Auf dem iPhone oder am Computer kannst du die Demo kostenlos im Browser spielen.",
+        answer: "Das ganze Spiel gibt es für Android und auf itch.io für Windows-PCs. Auf dem iPhone oder Mac kannst du die Demo kostenlos im Browser spielen.",
         ask: "Kann ich Flatbots auf dem iPhone oder PC spielen?",
       },
       {
@@ -53,7 +53,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "Can I play Flatbots offline?",
       },
       {
-        answer: "The full game is only on Android. On an iPhone or a computer, you can play the demo in your browser for free.",
+        answer: "The full game is on Android and, for Windows PCs, on itch.io. On an iPhone or a Mac, you can play the demo in your browser for free.",
         ask: "Can I play Flatbots on iPhone or PC?",
       },
       {
@@ -78,7 +78,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "¿Puedo jugar a Flatbots sin internet?",
       },
       {
-        answer: "El juego completo solo está en Android. En un iPhone o en una computadora puedes jugar la demo gratis en el navegador.",
+        answer: "El juego completo está en Android y, para PC con Windows, en itch.io. En un iPhone o en una Mac puedes jugar la demo gratis en el navegador.",
         ask: "¿Puedo jugar a Flatbots en iPhone o PC?",
       },
       {
@@ -103,7 +103,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "Peut-on jouer à Flatbots hors ligne\u00a0?",
       },
       {
-        answer: "Le jeu complet existe seulement sur Android. Sur iPhone ou sur ordinateur, tu peux jouer gratuitement à la démo dans ton navigateur.",
+        answer: "Le jeu complet existe sur Android et, pour PC Windows, sur itch.io. Sur iPhone ou sur Mac, tu peux jouer gratuitement à la démo dans ton navigateur.",
         ask: "Peut-on jouer à Flatbots sur iPhone ou PC\u00a0?",
       },
       {
@@ -128,7 +128,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "Posso giocare a Flatbots offline?",
       },
       {
-        answer: "Il gioco completo è solo su Android. Su iPhone o al computer puoi giocare gratis alla demo nel browser.",
+        answer: "Il gioco completo è su Android e, per PC Windows, su itch.io. Su iPhone o Mac puoi giocare gratis alla demo nel browser.",
         ask: "Posso giocare a Flatbots su iPhone o PC?",
       },
       {
@@ -153,7 +153,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "オフラインで遊べますか？",
       },
       {
-        answer: "完全版はAndroid専用です。iPhoneやパソコンでは、ブラウザで体験版を無料で遊べます。",
+        answer: "完全版はAndroidのほか、Windowsパソコンでも遊べます（itch.ioで販売中）。iPhoneやMacでは、ブラウザで体験版を無料で遊べます。",
         ask: "iPhoneやPCでも遊べますか？",
       },
       {
@@ -178,7 +178,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "오프라인으로 플레이할 수 있나요?",
       },
       {
-        answer: "전체 게임은 Android에서만 할 수 있어요. iPhone이나 컴퓨터에서는 브라우저로 데모를 무료로 플레이할 수 있어요.",
+        answer: "전체 게임은 Android에서 할 수 있고, Windows PC용은 itch.io에 있어요. iPhone이나 Mac에서는 브라우저로 데모를 무료로 플레이할 수 있어요.",
         ask: "iPhone이나 PC에서도 할 수 있나요?",
       },
       {
@@ -203,7 +203,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "Czy we Flatbots można grać offline?",
       },
       {
-        answer: "Pełna wersja jest dostępna tylko na Androida. Na iPhonie i komputerze możesz za darmo zagrać w demo w przeglądarce.",
+        answer: "Pełna wersja jest dostępna na Androida oraz, na komputery z Windows, na itch.io. Na iPhonie i Macu możesz za darmo zagrać w demo w przeglądarce.",
         ask: "Czy we Flatbots można grać na iPhonie lub PC?",
       },
       {
@@ -228,7 +228,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "Dá para jogar Flatbots sem internet?",
       },
       {
-        answer: "O jogo completo é só para Android. No iPhone ou no computador, você pode jogar a demo de graça no navegador.",
+        answer: "O jogo completo está no Android e, para PC com Windows, no itch.io. No iPhone ou no Mac, você pode jogar a demo de graça no navegador.",
         ask: "Dá para jogar Flatbots no iPhone ou no PC?",
       },
       {
@@ -253,7 +253,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "Можно ли играть во Flatbots без интернета?",
       },
       {
-        answer: "Полная версия есть только на Android. На iPhone и компьютере можно бесплатно сыграть в демо в браузере.",
+        answer: "Полная версия есть на Android, а для ПК с Windows — на itch.io. На iPhone и Mac можно бесплатно сыграть в демо в браузере.",
         ask: "Можно ли играть во Flatbots на iPhone или ПК?",
       },
       {
@@ -278,7 +278,7 @@ const QUESTIONS: Record<string, Questions> = {
         ask: "Flatbots 可以离线玩吗？",
       },
       {
-        answer: "完整版仅支持 Android。在 iPhone 或电脑上，可以用浏览器免费试玩。",
+        answer: "完整版支持 Android，Windows 电脑版在 itch.io 上。在 iPhone 或 Mac 上，可以用浏览器免费试玩。",
         ask: "Flatbots 能在 iPhone 或电脑上玩吗？",
       },
       {

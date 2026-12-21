@@ -1,131 +1,131 @@
 {
   "English": {
-    "date": "Last updated: December 20, 2026",
+    "date": "Last updated: December 21, 2026",
     "paragraphs": [
       "Flatbots is made by Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brazil).",
       "**Usage data.** The game sends gameplay statistics to GameAnalytics so we can improve it and fix bugs: how you play (runs, progress and what you tap in the game, including the full game offer), purchases (made with in-game coins, and whether you bought the full game, without any payment details), how fast the game runs on your device, error messages, a random ID created on your device, and basic device information (model, operating system, connection type). On Android, the game also sends where the install came from, such as Google Play or our website. GameAnalytics also receives your IP address and uses it to tell which country you are in. Error reports, with where in the game's code they happened and what the game did just before, also go to Sentry, which also receives your IP address and uses it to tell which country you are in. You can turn this off at any time in Options, “Send usage data”.",
       "**Achievements.** On Android, achievements use Google Play Games. If you are signed in, Google receives your player profile and the achievements you unlock, and you can delete them in your Google Play Games profile. Google also receives technical data about how that service is working, even if you turn off “Send usage data”.",
-      "**Purchases** are handled by Google Play or the App Store. We never see your payment details.",
+      "**Purchases** are handled by Google Play, the App Store or itch.io. We never see your payment details.",
       "Apart from that country, we do not collect your name, email, location or contacts, we show no ads, and we do not sell or share data for advertising. Your saves are stored on your device and, on Android, if you are signed in to Google Play Games, a copy is also kept in your Google account, so you can continue on another device. Flatbots is not directed at children under 13.",
       "To ask about your data or have it deleted, write to studio@kegler.dev."
     ],
     "title": "Flatbots Privacy Policy"
   },
   "Português": {
-    "date": "Última atualização: 20 de dezembro de 2026",
+    "date": "Última atualização: 21 de dezembro de 2026",
     "paragraphs": [
       "O Flatbots é feito pela Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brasil).",
       "**Dados de uso.** O jogo envia estatísticas de jogo para a GameAnalytics, para podermos melhorá-lo e corrigir erros: como você joga (partidas, progresso e o que você toca no jogo, inclusive na oferta do jogo completo), compras (com as moedas do jogo, e se você comprou o jogo completo, sem nenhum dado de pagamento), a velocidade do jogo no seu aparelho, mensagens de erro, um ID aleatório criado no seu aparelho e dados básicos do aparelho (modelo, sistema, tipo de conexão). No Android, o jogo também envia de onde veio a instalação, como o Google Play ou o nosso site. A GameAnalytics também recebe seu endereço IP e o usa para saber em que país você está. Os relatórios de erro, com o ponto do código do jogo onde aconteceram e o que o jogo fez logo antes, vão também para o Sentry, que também recebe seu endereço IP e o usa para saber em que país você está. Você pode desligar isso quando quiser em Opções, “Enviar dados de uso”.",
       "**Conquistas.** No Android, as conquistas usam o Google Play Games. Se você estiver conectado, o Google recebe seu perfil de jogador e as conquistas que você desbloqueia, e você pode apagá-los no seu perfil do Google Play Games. O Google também recebe dados técnicos sobre o funcionamento desse serviço, mesmo com “Enviar dados de uso” desligado.",
-      "**Compras** são feitas pelo Google Play ou pela App Store. Nunca vemos seus dados de pagamento.",
+      "**Compras** são feitas pelo Google Play, pela App Store ou pelo itch.io. Nunca vemos seus dados de pagamento.",
       "Fora esse país, não coletamos nome, e-mail, localização nem contatos, não mostramos anúncios e não vendemos nem compartilhamos dados para publicidade. Seus jogos salvos são guardados no aparelho e, no Android, se você estiver conectado ao Google Play Games, uma cópia também fica na sua conta do Google, para você continuar em outro aparelho. O Flatbots não é dirigido a crianças com menos de 13 anos.",
       "Para perguntar sobre seus dados ou pedir que sejam apagados, escreva para studio@kegler.dev."
     ],
     "title": "Política de privacidade do Flatbots"
   },
   "Español": {
-    "date": "Última actualización: 20 de diciembre de 2026",
+    "date": "Última actualización: 21 de diciembre de 2026",
     "paragraphs": [
       "Flatbots está hecho por Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brasil).",
       "**Datos de uso.** El juego envía estadísticas de juego a GameAnalytics para que podamos mejorarlo y corregir errores: cómo juegas (ciclos, progreso y lo que tocas en el juego, incluida la oferta del juego completo), compras con las monedas del juego y si compraste el juego completo (sin datos de pago), la velocidad del juego en tu dispositivo, mensajes de error, un ID aleatorio creado en tu dispositivo y datos básicos del dispositivo (modelo, sistema operativo, tipo de conexión). En Android, el juego también envía de dónde vino la instalación, como Google Play o nuestro sitio web. GameAnalytics también recibe tu dirección IP y la usa para saber en qué país estás. Los informes de errores, con el punto del código del juego donde ocurrieron y lo que hizo el juego justo antes, también se envían a Sentry, que también recibe tu dirección IP y la usa para saber en qué país estás. Puedes dejar de enviar estos datos cuando quieras: en Opciones, desactiva «Enviar datos de uso».",
       "**Logros.** En Android, los logros usan Google Play Games. Si has iniciado sesión, Google recibe tu perfil de jugador y los logros que desbloqueas, y puedes borrarlos en tu perfil de Google Play Games. Google también recibe datos técnicos sobre el funcionamiento de ese servicio, aunque desactives «Enviar datos de uso».",
-      "**Las compras** se hacen a través de Google Play o del App Store. Nunca vemos tus datos de pago.",
+      "**Las compras** se hacen a través de Google Play, del App Store o de itch.io. Nunca vemos tus datos de pago.",
       "El país es el único dato de ubicación que usamos. No recopilamos tu nombre, correo electrónico ni contactos. No mostramos anuncios ni vendemos ni compartimos datos para publicidad. Tus partidas guardadas se almacenan en tu dispositivo y, en Android, si has iniciado sesión en Google Play Games, también se guarda una copia en tu cuenta de Google para que puedas continuar en otro dispositivo. Flatbots no está dirigido a menores de 13 años.",
       "Para preguntar por tus datos o pedir que se borren, escribe a studio@kegler.dev."
     ],
     "title": "Política de privacidad de Flatbots"
   },
   "Deutsch": {
-    "date": "Zuletzt aktualisiert: 20. Dezember 2026",
+    "date": "Zuletzt aktualisiert: 21. Dezember 2026",
     "paragraphs": [
       "Flatbots wird von Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brasilien) entwickelt.",
       "**Nutzungsdaten.** Das Spiel sendet Spielstatistiken an GameAnalytics, damit wir es verbessern und Fehler beheben können: wie du spielst (Runden, Fortschritt und was du im Spiel antippst, einschließlich des Angebots der Vollversion), Käufe mit der Spielwährung und ob du die Vollversion gekauft hast (ohne Zahlungsdaten), wie schnell das Spiel auf deinem Gerät läuft, Fehlermeldungen, eine zufällige ID, die auf deinem Gerät erstellt wird, und grundlegende Gerätedaten (Modell, Betriebssystem, Verbindungsart). Auf Android sendet das Spiel auch, woher die Installation kam, zum Beispiel von Google Play oder unserer Website. GameAnalytics erhält außerdem deine IP-Adresse und nutzt sie, um dein Land zu bestimmen. Fehlerberichte mit der Stelle im Code des Spiels, an der der Fehler auftrat, und dem, was das Spiel kurz davor getan hat, gehen außerdem an Sentry, das ebenfalls deine IP-Adresse erhält und sie nutzt, um dein Land zu bestimmen. Du kannst das jederzeit in den Optionen unter „Nutzungsdaten senden“ ausschalten.",
       "**Erfolge.** Auf Android laufen die Erfolge über Google Play Spiele. Wenn du angemeldet bist, erhält Google dein Spielerprofil und die Erfolge, die du freischaltest; du kannst beides in deinem Google-Play-Spiele-Profil löschen. Google erhält außerdem technische Daten darüber, wie dieser Dienst funktioniert, auch wenn du „Nutzungsdaten senden“ ausschaltest.",
-      "**Käufe** laufen über Google Play oder den App Store. Deine Zahlungsdaten sehen wir nie.",
+      "**Käufe** laufen über Google Play, den App Store oder itch.io. Deine Zahlungsdaten sehen wir nie.",
       "Außer deinem Land erfassen wir keine Standortdaten. Wir erfassen auch keinen Namen, keine E-Mail-Adresse und keine Kontakte. Wir zeigen keine Werbung und verkaufen oder teilen keine Daten zu Werbezwecken. Deine Spielstände werden auf deinem Gerät gespeichert. Auf Android wird, wenn du bei Google Play Games angemeldet bist, außerdem eine Kopie in deinem Google-Konto gespeichert, damit du auf einem anderen Gerät weiterspielen kannst. Flatbots richtet sich nicht an Kinder unter 13 Jahren.",
       "Wenn du Fragen zu deinen Daten hast oder sie löschen lassen möchtest, schreib an studio@kegler.dev."
     ],
     "title": "Datenschutzerklärung von Flatbots"
   },
   "Français": {
-    "date": "Dernière mise à jour : 20 décembre 2026",
+    "date": "Dernière mise à jour : 21 décembre 2026",
     "paragraphs": [
       "Flatbots est développé par Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brésil).",
       "**Données d’utilisation.** Le jeu envoie des statistiques de jeu à GameAnalytics pour que nous puissions l’améliorer et corriger les erreurs : ta façon de jouer (cycles, progression et ce que tu touches dans le jeu, y compris l’offre d’achat du jeu complet), tes achats avec la monnaie du jeu et le fait que tu aies acheté ou non le jeu complet (sans données de paiement), la vitesse du jeu sur ton appareil, les messages d’erreur, un identifiant aléatoire créé sur ton appareil et des données de base sur l’appareil (modèle, système d’exploitation, type de connexion). Sur Android, le jeu envoie aussi l’origine de l’installation, par exemple Google Play ou notre site web. GameAnalytics reçoit aussi ton adresse IP et s’en sert pour savoir dans quel pays tu te trouves. Les rapports d’erreur, avec l’endroit du code du jeu où l’erreur s’est produite et ce que le jeu faisait juste avant, sont aussi envoyés à Sentry, qui reçoit lui aussi ton adresse IP et s’en sert pour savoir dans quel pays tu te trouves. Tu peux arrêter d’envoyer ces données à tout moment : dans Options, désactive « Envoyer des statistiques ».",
       "**Succès.** Sur Android, les succès utilisent Google Play Jeux. Si tu es connecté, Google reçoit ton profil de joueur et les succès que tu débloques, et tu peux les supprimer dans ton profil Google Play Jeux. Google reçoit aussi des données techniques sur le fonctionnement de ce service, même si tu désactives « Envoyer des statistiques ».",
-      "**Les achats** passent par Google Play ou l’App Store. Nous ne voyons jamais tes données de paiement.",
+      "**Les achats** passent par Google Play, l’App Store ou itch.io. Nous ne voyons jamais tes données de paiement.",
       "La seule donnée de localisation que nous collectons est ton pays. Nous ne collectons ni ton nom, ni ton adresse électronique, ni tes contacts. Nous n’affichons pas de publicité et nous ne vendons ni ne partageons de données à des fins publicitaires. Tes parties sont enregistrées sur ton appareil et, sur Android, si tu es connecté à Google Play Jeux, une copie est aussi conservée dans ton compte Google pour que tu puisses continuer sur un autre appareil. Flatbots ne s’adresse pas aux enfants de moins de 13 ans.",
       "Pour poser une question sur tes données ou demander leur suppression, écris à studio@kegler.dev."
     ],
     "title": "Politique de confidentialité de Flatbots"
   },
   "Italiano": {
-    "date": "Ultimo aggiornamento: 20 dicembre 2026",
+    "date": "Ultimo aggiornamento: 21 dicembre 2026",
     "paragraphs": [
       "Flatbots è sviluppato da Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brasile).",
       "**Dati di utilizzo.** Il gioco invia statistiche di gioco a GameAnalytics, così possiamo migliorarlo e correggere gli errori: come giochi (cicli, progressi e cosa tocchi nel gioco, compresa l’offerta per acquistare il gioco completo), quali acquisti fai con la valuta del gioco e se hai comprato il gioco completo (senza dati di pagamento), la velocità del gioco sul tuo dispositivo, i messaggi di errore, un identificativo casuale creato sul tuo dispositivo e dati di base sul dispositivo (modello, sistema operativo, tipo di connessione). Su Android, il gioco invia anche la provenienza dell’installazione, per esempio Google Play o il nostro sito. GameAnalytics riceve anche il tuo indirizzo IP e lo usa per sapere in quale paese ti trovi. Le segnalazioni di errore, con il punto del codice del gioco in cui si è verificato l’errore e ciò che il gioco ha fatto subito prima, vengono inviate anche a Sentry, che riceve anch’esso il tuo indirizzo IP e lo usa per sapere in quale paese ti trovi. Puoi smettere di inviare questi dati in qualsiasi momento: in Opzioni, disattiva “Invia dati di utilizzo”.",
       "**Obiettivi.** Su Android, gli obiettivi usano Google Play Giochi. Se hai effettuato l’accesso, Google riceve il tuo profilo giocatore e gli obiettivi che sblocchi, e puoi eliminarli nel tuo profilo di Google Play Giochi. Google riceve anche dati tecnici sul funzionamento di questo servizio, anche se disattivi “Invia dati di utilizzo”.",
-      "**Gli acquisti** passano da Google Play o dall’App Store. Non vediamo mai i tuoi dati di pagamento.",
+      "**Gli acquisti** passano da Google Play, dall’App Store o da itch.io. Non vediamo mai i tuoi dati di pagamento.",
       "L’unico dato sulla posizione che raccogliamo è il tuo paese. Non raccogliamo il tuo nome, il tuo indirizzo email né i tuoi contatti. Non mostriamo pubblicità e non vendiamo né condividiamo dati a scopo pubblicitario. Le tue partite sono salvate sul tuo dispositivo e, su Android, se hai eseguito l’accesso a Google Play Giochi, una copia viene conservata anche nel tuo account Google, così puoi continuare su un altro dispositivo. Flatbots non è rivolto ai minori di 13 anni.",
       "Per domande sui tuoi dati o per chiederne la cancellazione, scrivi a studio@kegler.dev."
     ],
     "title": "Informativa sulla privacy di Flatbots"
   },
   "Polski": {
-    "date": "Ostatnia aktualizacja: 20 grudnia 2026",
+    "date": "Ostatnia aktualizacja: 21 grudnia 2026",
     "paragraphs": [
       "Twórcą Flatbots jest Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brazylia).",
       "**Dane o korzystaniu z gry.** Gra wysyła statystyki rozgrywki do GameAnalytics, żebyśmy mogli ją ulepszać i naprawiać błędy: jak grasz (rundy, postępy i to, co naciskasz w grze, w tym ofertę pełnej wersji), zakupy dokonane za walutę gry i informację, czy pełna wersja została kupiona (bez żadnych danych płatniczych), jak szybko gra działa na twoim urządzeniu, komunikaty o błędach, losowy identyfikator utworzony na twoim urządzeniu oraz podstawowe informacje o urządzeniu (model, system operacyjny, rodzaj połączenia). Na Androidzie gra wysyła też informację, skąd pochodzi instalacja, na przykład z Google Play lub z naszej strony. GameAnalytics otrzymuje też twój adres IP i na jego podstawie ustala, w jakim kraju jesteś. Raporty o błędach, z miejscem w kodzie gry, w którym wystąpił błąd, i tym, co gra robiła tuż wcześniej, trafiają też do Sentry, które również otrzymuje twój adres IP i na jego podstawie ustala, w jakim kraju jesteś. Możesz to wyłączyć w każdej chwili w Opcjach: „Wysyłaj statystyki”.",
       "**Osiągnięcia.** Na Androidzie osiągnięcia działają przez Gry Google Play. Jeśli korzystasz z konta w tej usłudze, Google otrzymuje twój profil gracza i zdobyte osiągnięcia; możesz je usunąć w swoim profilu w Grach Google Play. Google otrzymuje też dane techniczne o działaniu tej usługi, nawet gdy opcja „Wysyłaj statystyki” jest wyłączona.",
-      "**Zakupy** obsługuje Google Play lub App Store. Nigdy nie widzimy twoich danych płatniczych.",
+      "**Zakupy** obsługuje Google Play, App Store lub itch.io. Nigdy nie widzimy twoich danych płatniczych.",
       "Jedyna informacja o lokalizacji, jaką zbieramy, to twój kraj. Nie zbieramy twojego imienia i nazwiska, adresu e-mail ani kontaktów. Nie wyświetlamy reklam i nie sprzedajemy ani nie udostępniamy danych w celach reklamowych. Zapisane gry są przechowywane na twoim urządzeniu, a na Androidzie, jeśli jesteś zalogowany w Gry Google Play, ich kopia jest też przechowywana na twoim koncie Google, żebyś mógł grać dalej na innym urządzeniu. Flatbots nie jest przeznaczony dla dzieci poniżej 13 lat.",
       "Jeśli masz pytania o swoje dane albo chcesz poprosić o ich usunięcie, napisz na studio@kegler.dev."
     ],
     "title": "Polityka prywatności Flatbots"
   },
   "Русский": {
-    "date": "Последнее обновление: 20 декабря 2026 г.",
+    "date": "Последнее обновление: 21 декабря 2026 г.",
     "paragraphs": [
       "Flatbots создан компанией Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Бразилия).",
       "**Данные об использовании.** Чтобы мы могли улучшать игру и исправлять ошибки, Flatbots отправляет статистику игрового процесса в GameAnalytics: как вы играете (раунды, прогресс и то, на что вы нажимаете в игре, включая предложение полной версии), покупки за игровую валюту и факт покупки полной версии (без платёжных данных), насколько быстро игра работает на вашем устройстве, сообщения об ошибках, случайный идентификатор, созданный на вашем устройстве, и основные сведения об устройстве (модель, операционная система, тип подключения). На Android игра также отправляет сведения о том, откуда пришла установка, например из Google Play или с нашего сайта. GameAnalytics также получает ваш IP-адрес и определяет по нему, в какой стране вы находитесь. Отчёты об ошибках — с местом в коде игры, где произошла ошибка, и тем, что игра делала непосредственно перед ней, — также отправляются в Sentry, который тоже получает ваш IP-адрес и определяет по нему, в какой стране вы находитесь. Вы можете в любой момент отключить это в настройках: «Отправлять статистику».",
       "**Достижения.** На Android достижения работают через Google Play Игры. Если вы вошли в аккаунт, Google получает ваш профиль игрока и полученные достижения; вы можете удалить их в своём профиле Google Play Игр. Google также получает технические данные о работе этого сервиса, даже если параметр «Отправлять статистику» отключён.",
-      "**Покупки** обрабатывают Google Play или App Store. Мы никогда не видим ваших платёжных данных.",
+      "**Покупки** обрабатывают Google Play, App Store или itch.io. Мы никогда не видим ваших платёжных данных.",
       "Из данных о местоположении мы определяем только страну. Мы не собираем ваше имя, адрес электронной почты и контакты, не показываем рекламу и не продаём и не передаём данные в рекламных целях. Ваши сохранения хранятся на вашем устройстве, а на Android, если вы вошли в Google Play Игры, их копия хранится и в вашем аккаунте Google, чтобы вы могли продолжить на другом устройстве. Flatbots не предназначен для детей младше 13 лет.",
       "Чтобы задать вопрос о своих данных или попросить их удалить, напишите на studio@kegler.dev."
     ],
     "title": "Политика конфиденциальности Flatbots"
   },
   "한국어": {
-    "date": "최종 업데이트: 2026년 12월 20일",
+    "date": "최종 업데이트: 2026년 12월 21일",
     "paragraphs": [
       "Flatbots는 Eduardo da Silva Kegler Desenvolvimento de Software Ltda(브라질)가 만들었습니다.",
       "**사용 데이터.** 게임을 개선하고 오류를 고치기 위해 게임은 플레이 통계를 GameAnalytics로 보냅니다. 여기에는 플레이 방식(라운드, 진행 상황, 정식 버전 구매 안내를 포함해 게임에서 누른 항목), 구매(게임 내 화폐로 한 구매와 정식 버전 구매 여부, 결제 정보는 제외), 기기에서의 게임 실행 성능, 오류 메시지, 기기에서 만든 무작위 ID, 기본 기기 정보(모델, 운영체제, 연결 유형)가 포함됩니다. Android에서는 게임을 설치한 경로(예: Google Play, 공식 웹사이트)도 함께 보냅니다. GameAnalytics는 IP 주소도 받으며, 이를 이용해 이용자가 있는 국가를 파악합니다. 오류 보고서(게임 코드에서 오류가 발생한 위치와 그 직전에 게임이 한 동작 포함)는 Sentry로도 전송되며, Sentry도 IP 주소를 받아 이용자가 있는 국가를 파악하는 데 사용합니다. 설정에서 “사용 데이터 보내기”를 언제든지 끌 수 있습니다.",
       "**업적.** Android에서는 업적에 Google Play 게임을 사용합니다. 로그인한 경우 Google은 플레이어 프로필과 달성한 업적을 받으며, 이 데이터는 Google Play 게임 프로필에서 삭제할 수 있습니다. Google은 “사용 데이터 보내기”를 끈 경우에도 이 서비스의 작동에 관한 기술 데이터를 받습니다.",
-      "**구매**는 Google Play 또는 App Store에서 처리합니다. 저희는 결제 정보를 볼 수 없습니다.",
+      "**구매**는 Google Play, App Store 또는 itch.io에서 처리합니다. 저희는 결제 정보를 볼 수 없습니다.",
       "위치 정보는 접속 국가만 파악합니다. 이름, 이메일, 연락처는 수집하지 않습니다. 광고를 표시하지 않으며, 광고 목적으로 데이터를 판매하거나 공유하지 않습니다. 게임 진행 상황은 기기에 저장되며, Android에서 Google Play 게임즈에 로그인한 경우 다른 기기에서 이어서 할 수 있도록 Google 계정에도 사본이 보관됩니다. Flatbots는 13세 미만 어린이를 대상으로 하지 않습니다.",
       "데이터에 관해 문의하거나 삭제를 요청하려면 studio@kegler.dev로 연락해 주시기 바랍니다."
     ],
     "title": "Flatbots 개인정보 처리방침"
   },
   "日本語": {
-    "date": "最終更新日：2026年12月20日",
+    "date": "最終更新日：2026年12月21日",
     "paragraphs": [
       "Flatbotsは、Eduardo da Silva Kegler Desenvolvimento de Software Ltda（ブラジル）が開発しています。",
       "**利用データ。**ゲームの改善と不具合の修正のため、本ゲームはプレイ統計をGameAnalyticsに送信します。送信する内容は、プレイの状況（ラウンド、進行状況、完全版の案内を含むゲーム内でタップした項目）、購入（ゲーム内のコインによる購入と完全版の購入の有無。支払い情報は含みません）、端末でのゲームの動作速度、エラーメッセージ、端末で作成されたランダムなID、端末の基本情報（機種、OS、接続の種類）です。Androidでは、インストールの経路（Google Playや公式サイトなど）も送信します。GameAnalyticsはIPアドレスも受け取り、お客様がいる国の判別に使用します。エラーレポート（ゲームのコード内でエラーが起きた箇所と、その直前のゲームの動作を含みます）はSentryにも送信されます。SentryもIPアドレスを受け取り、お客様がいる国の判別に使用します。この送信は、設定の「利用データを送信」でいつでもオフにできます。",
       "**実績。**Androidでは、実績にGoogle Play ゲームを使用します。ログインしている場合、Googleはお客様のプレーヤープロフィールと解除した実績を受け取ります。これらはGoogle Play ゲームのプロフィールから削除できます。また、「利用データを送信」をオフにしていても、Googleはこのサービスの動作に関する技術データを受け取ります。",
-      "**お支払い**はGoogle PlayまたはApp Storeで処理されます。当社が決済情報を受け取ることはありません。",
+      "**お支払い**はGoogle Play、App Storeまたはitch.ioで処理されます。当社が決済情報を受け取ることはありません。",
       "接続元の国はIPアドレスから判別されます。その他の位置情報、氏名、メールアドレス、連絡先は収集しません。広告は表示せず、広告目的でデータを販売または共有することはありません。セーブデータは端末に保存されます。Androidでは、Google Play Gamesにログインしている場合、別の端末で続きを遊べるよう、Googleアカウントにもコピーが保存されます。Flatbotsは13歳未満のお子様を対象としていません。",
       "ご自身のデータに関するお問い合わせや削除のご依頼は、studio@kegler.devまでご連絡ください。"
     ],
     "title": "Flatbotsのプライバシーポリシー"
   },
   "简体中文": {
-    "date": "最后更新：2026年12月20日",
+    "date": "最后更新：2026年12月21日",
     "paragraphs": [
       "Flatbots由Eduardo da Silva Kegler Desenvolvimento de Software Ltda（巴西）开发。",
       "**使用数据。**为了改进游戏和修复错误，游戏会将游戏统计数据发送给GameAnalytics，包括：您的游玩情况（回合、进度，以及您在游戏中点按的内容，包括完整版购买页面）、购买情况（游戏内货币消费、是否购买了完整版，不含任何支付信息）、游戏在您设备上的运行性能、错误信息、在您设备上生成的随机ID，以及设备基本信息（型号、操作系统、网络连接类型）。在Android上，游戏还会发送安装来源（例如Google Play或我们的网站）。GameAnalytics还会收到您的IP地址，并用它判断您所在的国家。错误报告（包括错误发生在游戏代码中的位置，以及游戏在此之前刚做了什么）也会发送给Sentry；Sentry同样会收到您的IP地址，并用它判断您所在的国家。您可以随时在“设置”中关闭“发送使用数据”。",
       "**成就。**在Android上，成就功能使用Google Play 游戏。如果您已登录，Google会收到您的玩家资料和您解锁的成就；您可以在Google Play 游戏的个人资料中删除这些数据。即使您关闭了“发送使用数据”，Google仍会收到有关该服务运行情况的技术数据。",
-      "**购买**由Google Play或App Store处理。我们不会看到您的支付信息。",
+      "**购买**由Google Play、App Store或itch.io处理。我们不会看到您的支付信息。",
       "地理位置仅限您所在的国家。我们不收集您的姓名、电子邮箱地址或通讯录信息，不展示广告，也不会出于广告目的出售或共享数据。您的存档保存在您的设备上；在 Android 上，如果您已登录 Google Play 游戏，存档的副本也会保存在您的 Google 账号中，方便您在其他设备上继续游戏。Flatbots并非面向13岁以下的儿童。",
       "如需查询或申请删除您的数据，请发送邮件至 studio@kegler.dev。"
     ],
