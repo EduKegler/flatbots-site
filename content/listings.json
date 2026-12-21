@@ -174,11 +174,11 @@
     },
     "es": {
       "name": "Flatbots: Aplasta robots",
-      "short": "Aplasta robots con una prensa gigante y desata reacciones en cadena.",
+      "short": "Aplasta robots con una prensa gigante. Juego incremental de reacción en cadena.",
       "blocks": [
         {
           "paragraphs": [
-            "Un dedo. Una prensa gigante. Un suelo de fábrica repleto de robots."
+            "Flatbots es un juego incremental activo: aplasta robots con una prensa gigante y gasta sus piezas en mejoras."
           ],
           "items": []
         },
@@ -260,11 +260,11 @@
     },
     "de": {
       "name": "Flatbots: Roboterpresse",
-      "short": "Zerquetsch Roboter mit der Riesenpresse und löse Kettenreaktionen aus.",
+      "short": "Zerquetsch Roboter mit der Riesenpresse. Incremental-Game mit Kettenreaktionen.",
       "blocks": [
         {
           "paragraphs": [
-            "Ein Finger. Eine Riesenpresse. Ein Fabrikboden voller Roboter."
+            "Flatbots ist ein aktives Incremental-Game: Zerquetsch Roboter mit einer Riesenpresse und gib ihre Teile für Upgrades aus."
           ],
           "items": []
         },
@@ -346,11 +346,11 @@
     },
     "fr": {
       "name": "Flatbots : Écrase-robots",
-      "short": "Écrase des robots avec une presse géante et déclenche des réactions en chaîne.",
+      "short": "Écrase des robots sous une presse géante. Jeu incrémental, réactions en chaîne.",
       "blocks": [
         {
           "paragraphs": [
-            "Un doigt. Une presse géante. Une usine pleine de robots."
+            "Flatbots est un jeu incrémental actif : écrase des robots avec une presse géante et utilise leurs pièces pour améliorer ta machine."
           ],
           "items": []
         },
@@ -432,11 +432,11 @@
     },
     "it": {
       "name": "Flatbots: Schiaccia robot",
-      "short": "Schiaccia robot con una pressa gigante e scatena reazioni a catena.",
+      "short": "Schiaccia robot con la pressa gigante. Gioco incrementale con reazioni a catena.",
       "blocks": [
         {
           "paragraphs": [
-            "Un dito. Una pressa gigante. Una fabbrica piena di robot."
+            "Flatbots è un gioco incrementale attivo: schiaccia robot con una pressa gigante e usa i loro pezzi per potenziare la tua macchina."
           ],
           "items": []
         },
@@ -518,11 +518,11 @@
     },
     "pl": {
       "name": "Flatbots: Miażdż roboty",
-      "short": "Miażdż roboty gigantyczną prasą i wywołuj reakcje łańcuchowe.",
+      "short": "Miażdż roboty gigantyczną prasą i wywołuj reakcje łańcuchowe. Gra inkrementalna.",
       "blocks": [
         {
           "paragraphs": [
-            "Jeden palec. Gigantyczna prasa. Hala fabryczna pełna robotów."
+            "Flatbots to aktywna gra inkrementalna: miażdż roboty gigantyczną prasą i wydawaj ich części na ulepszenia."
           ],
           "items": []
         },
@@ -604,11 +604,11 @@
     },
     "ru": {
       "name": "Flatbots: Дави роботов",
-      "short": "Дави роботов гигантским прессом, запускай цепные реакции и ставь модули.",
+      "short": "Дави роботов гигантским прессом, запускай цепные реакции. Инкрементальная игра.",
       "blocks": [
         {
           "paragraphs": [
-            "Один палец. Гигантский пресс. Цех, полный роботов."
+            "Flatbots — активная инкрементальная игра: дави роботов гигантским прессом и трать их детали на улучшения."
           ],
           "items": []
         },
