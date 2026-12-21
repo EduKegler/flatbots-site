@@ -5,6 +5,7 @@ import { LanguageMenu } from "@/components/LanguageMenu";
 import { Logo } from "@/components/Logo";
 import { PlayLink } from "@/components/PlayLink";
 import { Trailer } from "@/components/Trailer";
+import { questions } from "@/lib/questions";
 import { ui } from "@/lib/ui";
 
 /** The official Google Play badge, in the page's language, and the demo beside it, or under it on a phone. */
@@ -54,13 +55,15 @@ function parts(slug: string) {
 
 /**
  * A language's page: the store's name and short description on a steel plate beside the painted scene, with the Play
- * badge and the demo first, then the trailer and the captioned screenshots, the store's full description and the badge
- * again. Nothing of the game itself loads here: the demo is its own page. The design is of 2026-12-19.
+ * badge and the demo first, then the trailer and the captioned screenshots, the store's full description, the questions
+ * people ask and the badge again. Nothing of the game itself loads here: the demo is its own page. The design is of
+ * 2026-12-19.
  */
 export function Landing({ slug }: { slug: string }) {
   const here = locale(slug);
   const words = ui(slug);
   const { name, shots, short, video } = listing(slug);
+  const asked = questions(slug);
   const { claim, features, how, offer, trial } = parts(slug);
   const subtitle = name.replace(/^Flatbots\s*[:：]\s*/u, "");
   return (
@@ -161,6 +164,15 @@ export function Landing({ slug }: { slug: string }) {
               </section>
             ))}
           </div>
+          <section className="questions">
+            <h2>{asked.title}</h2>
+            {asked.list.map(({ ask, answer }) => (
+              <div key={ask}>
+                <h3>{ask}</h3>
+                <p>{answer}</p>
+              </div>
+            ))}
+          </section>
           <div className="offer">
             <p>{offer}</p>
             <Calls slug={slug} />

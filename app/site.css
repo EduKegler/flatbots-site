@@ -605,6 +605,37 @@ video {
   margin-top: 6px;
 }
 
+.questions {
+  padding: clamp(36px, 4vw, 68px) max(4.5%, (100% - 1310px) / 2);
+  border-top: 1px solid #303849;
+}
+
+.questions h2 {
+  margin-bottom: 20px;
+  font-size: clamp(24px, 2.1vw, 36px);
+  letter-spacing: -0.015em;
+}
+
+.questions div {
+  display: grid;
+  grid-template-columns: 5fr 8fr;
+  gap: 8px 5%;
+  padding: 20px 0;
+  border-top: 1px solid #303849;
+}
+
+.questions h3 {
+  color: var(--gold);
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.questions p {
+  font-size: clamp(16px, 1.14vw, 19px);
+  line-height: 1.6;
+}
+
 .offer {
   padding: 42px 20px 28px;
   background:
@@ -864,6 +895,14 @@ footer a {
   .belt {
     width: min(90%, 440px);
     margin: auto;
+  }
+
+  .questions {
+    padding-inline: max(6%, (100% - 620px) / 2);
+  }
+
+  .questions div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

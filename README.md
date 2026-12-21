@@ -10,9 +10,11 @@ files whose name carries a hash cached for a year.
   Play listing's, copied from the game's repository by `npm run sync` into `content/` and `public/media/`; the
   numbers in them are checked against the game's data by the game's `tests/store-listing.test.ts`. Search engines may
   index these pages (Eduardo, 2026-12-14).
+- **The questions and answers** on each home page are the site's own text, in `lib/questions.ts`. They say the price, how
+  long the game takes and that it is only on Android: change them there when one of these changes.
 - **A language gets a page** only once the game on Google Play speaks it: add its slug to `published` in
-  `site.config.json`, its words to `lib/ui.ts`, then `npm run sync`. Until then its page would send players to a game
-  in English.
+  `site.config.json`, its words to `lib/ui.ts` and `lib/questions.ts`, then `npm run sync`. Until then its page would
+  send players to a game in English.
 - **The look** is of 2026-12-19 (Eduardo, of the earlier one: "eu achei ruim"): a steel plate with the painted scene of
   the store's art beside it, the gallery on one row, and real frames beside the texts (`app/site.css`). PageSpeed gave it
   100 in the four categories, phone and computer, and it must stay there: `npm run pagespeed` after a change to a page.
