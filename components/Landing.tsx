@@ -54,7 +54,7 @@ function parts(slug: string) {
 }
 
 /**
- * A language's page: the store's name and short description on a steel plate beside the painted scene, with the Play
+ * A language's page: the store's name and short description on a steel plate beside the game's main art, with the Play
  * badge and the demo first, then the trailer and the captioned screenshots, the store's full description, the questions
  * people ask and the badge again. Nothing of the game itself loads here: the demo is its own page. The design is of
  * 2026-12-19.

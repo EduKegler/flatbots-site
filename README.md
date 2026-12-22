@@ -15,8 +15,8 @@ files whose name carries a hash cached for a year.
 - **A language gets a page** only once the game on Google Play speaks it: add its slug to `published` in
   `site.config.json`, its words to `lib/ui.ts` and `lib/questions.ts`, then `npm run sync`. Until then its page would
   send players to a game in English.
-- **The look** is of 2026-12-19 (Eduardo, of the earlier one: "eu achei ruim"): a steel plate with the painted scene of
-  the store's art beside it, the gallery on one row, and real frames beside the texts (`app/site.css`). PageSpeed gave it
+- **The look** is of 2026-12-19 (Eduardo, of the earlier one: "eu achei ruim"): a steel plate with the game's main art
+  beside it (since 2026-12-21, from the game's `docs/design/art/store/key-art.jpg`), the gallery on one row, and real frames beside the texts (`app/site.css`). PageSpeed gave it
   100 in the four categories, phone and computer, and it must stay there: `npm run pagespeed` after a change to a page.
   The frames and the robot in `public/media/scenes/` were cut by hand from recordings of the game; nothing remakes them.
 - **The links to Google Play** say `utm_source=site`, with the page's language as the campaign or, when the link knows

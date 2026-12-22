@@ -73,7 +73,7 @@ video {
   height: auto;
 }
 
-/* The title on a steel plate and the painted scene beside it, cut on a slant; on a phone the scene goes on top. */
+/* The title on a steel plate and the game's main art beside it, cut on a slant; on a phone the art goes on top. */
 .hero {
   position: relative;
   display: grid;
@@ -96,7 +96,7 @@ video {
   height: 100%;
   clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
   object-fit: cover;
-  object-position: 50% 57%;
+  object-position: 30% 30%;
 }
 
 /* The slant's edge: a steel bar and the hazard tape on it. */
@@ -794,12 +794,12 @@ footer a {
     position: relative;
     inset: auto;
     display: block;
-    height: clamp(220px, 68vw, 410px);
+    height: clamp(220px, 68vw, 585px);
   }
 
   .hero__art img {
     clip-path: none;
-    object-position: 50% 61%;
+    object-position: 50% 50%;
   }
 
   .hero__art::before {

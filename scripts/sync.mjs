@@ -6,7 +6,7 @@
 //   - content/privacy.json: the privacy policy, from docs/design/privacy-policy.md;
 //   - content/privacy-urls.json: every privacy policy address the game opens, which the site must keep serving;
 //   - public/media/: the captioned screenshots as 540 x 960 webp and smaller, the Play's trailer made small, its poster,
-//     the painted scene as the hero, the feature graphic as the link preview, the logo, and the official Play badges
+//     the main art as the hero and the link preview, the logo, and the official Play badges
 //     (public/media/scenes/ is the site's own: frames of real runs and the robot of the belt, made by hand);
 //   - public/_redirects: a 301 from each published page's other addresses (/pt, /pt.html, /pt/index.html) to it;
 //   - public/play/: the web demo (not committed), only when there is none: the one live is brought by the game's
@@ -231,23 +231,24 @@ for (const locale of published) {
   }
 }
 
-// The painted scene behind the Play's graphics, the page's largest paint: square beside the title on a computer, and the
-// press and the robot's face alone over it on a phone. AVIF weighs half of WebP at these sizes, which on the phone
-// brings that paint from 2.5 s to 1.6 s (2026-12-19); the WebP is for the browsers without it.
-const scene = path.join(store, "store-scene-source.png");
-for (const width of [768, 1000, 1254]) avif(scene, path.join(media, "hero", `press-${width}.avif`), width, "1254x1254+0+0");
-for (const width of [512, 768, 1000]) avif(scene, path.join(media, "hero", `press-phone-${width}.avif`), width, "1254x878+0+228");
+// The game's main art, the robots running from the press (docs/design/art/art-bible.md, "Arte principal"), the page's
+// largest paint: its green and orange robots, beside the title on a computer and over it on a phone, where the crop is
+// closer so that the menu of languages stays clear of their heads and the logo of their feet. AVIF weighs half of WebP
+// at these sizes, which on the phone brings that paint from 2.5 s to 1.6 s (2026-12-19); the WebP is for the browsers
+// without it.
+const scene = path.join(store, "key-art.jpg");
+const BESIDE = "2560x1984+1280+0";
+for (const width of [768, 1000, 1254]) avif(scene, path.join(media, "hero", `press-${width}.avif`), width, BESIDE);
+for (const width of [512, 768, 1000]) avif(scene, path.join(media, "hero", `press-phone-${width}.avif`), width, "2714x1846+1126+0");
 const fallback = path.join(media, "hero", "press.webp");
-make(scene, fallback, "cwebp", ["-quiet", "-q", "78", "-resize", "1000", "0", scene, "-o", fallback]);
-const feature = path.join(store, "play-feature-1024x500.png");
+make(scene, fallback, "cwebp", ["-quiet", "-q", "78", "-crop", "1280", "0", "2560", "1984", "-resize", "1000", "0", scene, "-o", fallback]);
 const logo = path.join(game, "public", "art", "brand", "flatbots-logo.webp");
-// The link preview: the feature graphic at the 1200 x 630 the networks crop to, with the logo on the left, its side darkened.
+// The link preview, at the 1200 x 630 the networks crop to: the same art, with the logo on the floor under the robots.
 const og = path.join(media, "og.jpg");
-if (existsSync(og) && statSync(og).mtimeMs < Math.max(statSync(feature).mtimeMs, statSync(logo).mtimeMs)) rmSync(og);
-make(feature, og, "magick", [
-  ...[feature, "-resize", "1200x630^", "-gravity", "center", "-extent", "1200x630"],
-  ...["(", "-size", "630x1200", "gradient:#000000b0-#00000000", "-rotate", "-90", ")", "-gravity", "west", "-composite"],
-  ...["(", logo, "-resize", "520x", ")", "-gravity", "northwest", "-geometry", "+44+40", "-composite"],
+if (existsSync(og) && statSync(og).mtimeMs < Math.max(statSync(scene).mtimeMs, statSync(logo).mtimeMs)) rmSync(og);
+make(scene, og, "magick", [
+  ...[scene, "-crop", "3840x2016+0+330", "+repage", "-resize", "1200x630"],
+  ...["(", logo, "-resize", "470x", ")", "-gravity", "south", "-geometry", "+0+20", "-composite"],
   ...["-quality", "84", og],
 ]);
 const icon = path.join(store, "play-icon-512.png");
