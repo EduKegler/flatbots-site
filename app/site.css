@@ -701,6 +701,74 @@ video {
   font-size: 15px;
 }
 
+/* The page about games like Nodebuster: the policy's column, with a table that fits a 360 px phone. */
+.guide {
+  padding: clamp(28px, 5vw, 56px) max(4.5%, (100% - 720px) / 2) 20px;
+}
+
+.guide h1 {
+  color: var(--gold);
+  font-size: clamp(28px, 6vw, 44px);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.guide p {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.guide h2 {
+  font-size: clamp(22px, 4vw, 28px);
+  letter-spacing: -0.015em;
+}
+
+.guide section {
+  margin-top: 32px;
+  padding-top: 30px;
+  border-top: 1px solid #303849;
+}
+
+.guide table {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: collapse;
+  background: #151c28;
+  font-size: clamp(14px, 2.2vw, 16px);
+  line-height: 1.4;
+}
+
+.guide th,
+.guide td {
+  padding: 11px clamp(7px, 2vw, 16px);
+  border: 1px solid #303849;
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide thead {
+  background: #2a3445;
+  color: var(--gold);
+}
+
+.guide td {
+  color: var(--muted);
+}
+
+.guide picture img {
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 3px #060b14,
+    0 2px 0 3px #344053,
+    0 8px 14px #0004;
+}
+
+.guide .calls {
+  margin-top: 14px;
+}
+
 footer {
   padding: 30px 20px;
   color: #b7c0d0;

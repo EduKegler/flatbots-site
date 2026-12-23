@@ -151,11 +151,70 @@ test("a page loads nothing from another site and nothing of the game or the vide
 test("the sitemap lists the published pages and robots.txt lets crawlers read everything", () => {
   const sitemap = readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  const pages = [...published.map((each) => each.path), ...published.map((each) => each.privacy)];
+  const pages = [...published.map((each) => each.path), ...published.map((each) => each.privacy), ...config.englishOnly];
   assert.deepEqual(locations, pages.map((each) => `${config.origin}${each}`));
   const robots = readFileSync(path.join(OUT, "robots.txt"), "utf8");
   assert.doesNotMatch(robots, /Disallow:\s*\S/);
   assert.match(robots, new RegExp(`Sitemap: ${config.origin}/sitemap.xml`));
+});
+
+const NODEBUSTER = "/games-like-nodebuster-android/";
+
+/** The page's own part, one line per heading, paragraph or table row, as the approved text is written. */
+function written(page) {
+  const main = /<main\b[^>]*>([\s\S]*)<\/main>/.exec(page)?.[1] ?? "";
+  return main
+    .replace(/<div class="calls">[\s\S]*?<\/div>/g, "")
+    .replace(/<h([12])[^>]*>/g, (_, level) => `\n${"#".repeat(Number(level))} `)
+    .replace(/<\/t[hd]><t[hd][^>]*>/g, " | ")
+    .replace(/<tr>/g, "\n| ")
+    .replace(/<\/tr>/g, " |")
+    .replace(/<p>/g, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replaceAll("&#x27;", "'")
+    .split("\n")
+    .filter((line) => line.trim());
+}
+
+test("the page about games like Nodebuster says what Eduardo approved, word for word", () => {
+  const approved = readFileSync(path.join(import.meta.dirname, "nodebuster.md"), "utf8")
+    .split("\n")
+    .filter((line) => line && !line.startsWith("|---"));
+  assert.deepEqual(written(html(NODEBUSTER)), approved);
+});
+
+test("the page about games like Nodebuster has its own head and is in English only", () => {
+  const page = html(NODEBUSTER);
+  assert.equal(/<title>([^<]*)</.exec(page)?.[1], "Games like Nodebuster on Android | Flatbots");
+  assert.doesNotMatch(robotsMeta(page), /noindex/);
+  const canonical = tags(page, "link").find((tag) => attribute(tag, "rel") === "canonical");
+  assert.equal(canonical && attribute(canonical, "href"), `${config.origin}${NODEBUSTER}`);
+  assert.deepEqual(alternates(page), {});
+});
+
+test("the page about games like Nodebuster has a campaign of its own on Google Play, and tags no other game's link", () => {
+  const links = tags(html(NODEBUSTER), "a").map((tag) => attribute(tag, "href")?.replaceAll("&amp;", "&") ?? "");
+  const store = links.filter((href) => href.startsWith("https://play.google.com/")).map((href) => new URL(href).searchParams);
+  const ours = store.filter((query) => query.get("id") === config.playId);
+  assert.equal(ours.length, 1);
+  assert.equal(ours[0].get("utm_source"), "site");
+  assert.equal(ours[0].get("utm_campaign"), "nodebuster");
+  assert.equal(ours[0].get("referrer"), "utm_source=site&utm_campaign=nodebuster");
+  const others = store.filter((query) => !ours.includes(query));
+  assert.deepEqual(others.map((query) => query.toString()), [
+    "id=com.EagleEyeGames.KeeponMining",
+    "id=com.funtaptic.spacerockbreaker",
+    "id=com.thiswaygames.treeincremental",
+    "id=com.Atopia.studio.Grow",
+    "id=com.tornupgaming.orebuster",
+  ]);
+  assert.ok(links.includes("/play/"), "no link to the demo");
+});
+
+test("only the English home leads to the page about games like Nodebuster", () => {
+  const pages = published.flatMap((each) => [each.path, each.privacy]);
+  const leading = pages.filter((url) => tags(html(url), "a").some((tag) => attribute(tag, "href") === NODEBUSTER));
+  assert.deepEqual(leading, ["/"]);
 });
 
 test("the web demo is in the build and stays out of search", () => {
@@ -165,7 +224,7 @@ test("the web demo is in the build and stays out of search", () => {
 
 test("each published page answers its other addresses with a permanent redirect", () => {
   const rules = readFileSync(path.join(OUT, "_redirects"), "utf8").trim().split("\n");
-  for (const url of published.flatMap((each) => [each.path, each.privacy])) {
+  for (const url of [...published.flatMap((each) => [each.path, each.privacy]), ...config.englishOnly]) {
     const bare = url.replace(/\/$/, "");
     const variants = url === "/" ? ["/index.html"] : [bare, `${bare}.html`, `${url}index.html`];
     for (const variant of variants) assert.ok(rules.includes(`${variant} ${url} 301`), `${variant} is not sent to ${url}`);

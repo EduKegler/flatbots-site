@@ -12,6 +12,10 @@ files whose name carries a hash cached for a year.
   index these pages (Eduardo, 2026-12-14).
 - **The questions and answers** on each home page are the site's own text, in `lib/questions.ts`. They say the price, how
   long the game takes and that it is only on Android: change them there when one of these changes.
+- **Games like Nodebuster** (`/games-like-nodebuster-android/`, `englishOnly` in `site.config.json`) is in English only,
+  and only the English home's footer leads to it. Eduardo approved its text word for word (2026-12-23), so a change goes
+  in the page and in `tests/nodebuster.md`. The other games' prices, ads and purchases are Google Play's of the day the
+  text names. Its badge always says the campaign `nodebuster`, even to who came from Google.
 - **A language gets a page** only once the game on Google Play speaks it: add its slug to `published` in
   `site.config.json`, its words to `lib/ui.ts` and `lib/questions.ts`, then `npm run sync`. Until then its page would
   send players to a game in English.

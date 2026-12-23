@@ -1,31 +1,12 @@
-import { listing, locale, playUrl } from "@/lib/site";
+import { listing, locale } from "@/lib/site";
 import { structuredData } from "@/lib/metadata";
+import { Calls } from "@/components/Calls";
 import { Footer } from "@/components/Footer";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { Logo } from "@/components/Logo";
-import { PlayLink } from "@/components/PlayLink";
 import { Trailer } from "@/components/Trailer";
 import { questions } from "@/lib/questions";
 import { ui } from "@/lib/ui";
-
-/** The official Google Play badge, in the page's language, and the demo beside it, or under it on a phone. */
-function Calls({ slug }: { slug: string }) {
-  const here = locale(slug);
-  const words = ui(slug);
-  return (
-    <div className="calls">
-      <PlayLink href={playUrl(here)}>
-        <img alt={words.badge} height={250} src={`/media/badges/${here.badge}.png`} width={646} />
-      </PlayLink>
-      <a className="demo" href="/play/">
-        <svg aria-hidden="true" viewBox="0 0 20 20">
-          <path d="M4 2Q4 0 6 1L18 9Q19 10 18 11L6 19Q4 20 4 18Z" />
-        </svg>
-        <span>{words.playDemo}</span>
-      </a>
-    </div>
-  );
-}
 
 /** One of the art's sizes, as a srcset. */
 const art = (name: string, widths: number[]) => widths.map((width) => `/media/hero/${name}-${width}.avif ${width}w`).join(", ");
@@ -179,7 +160,7 @@ export function Landing({ slug }: { slug: string }) {
           </div>
         </article>
       </main>
-      <Footer slug={slug} />
+      <Footer guide={here.path === "/"} slug={slug} />
     </>
   );
 }

@@ -200,3 +200,23 @@ test("/: the keyboard reaches the gallery after the demo link, and the arrow key
   await page.waitForFunction(() => (document.querySelector(".shots")?.scrollLeft ?? 0) > 0);
   await page.close();
 });
+
+test("/games-like-nodebuster-android/: the page and its table fit a 360 px phone, and it fetches only the site's own files", async () => {
+  const { page, requests } = await open("/games-like-nodebuster-android/");
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360);
+  const cells = await page.locator("th, td").evaluateAll((all) => all.map((cell) => [cell.textContent, cell.scrollWidth - cell.clientWidth, cell.getBoundingClientRect().right]));
+  assert.equal(cells.length, 28);
+  for (const [text, over, right] of cells) assert.ok(over <= 0 && right <= 360, `"${text}" goes ${over} px out of its cell, which ends at ${right}`);
+  assert.deepEqual(requests.filter((url) => !url.startsWith(site.origin)), []);
+  await page.close();
+});
+
+test("/games-like-nodebuster-android/: who comes from Google still counts for this page on Google Play", async () => {
+  const { page } = await open("/games-like-nodebuster-android/");
+  await page.goto(`${site.origin}/games-like-nodebuster-android/`, { referer: "https://www.google.com/", waitUntil: "networkidle" });
+  await page.route("https://play.google.com/**", (route) => route.fulfill({ body: "Play" }));
+  await page.locator(".badge").tap();
+  await page.waitForURL("https://play.google.com/**");
+  assert.equal(new URL(page.url()).searchParams.get("referrer"), "utm_source=site&utm_campaign=nodebuster");
+  await page.close();
+});

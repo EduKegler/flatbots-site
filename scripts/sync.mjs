@@ -130,7 +130,7 @@ function privacyUrls() {
  * make it a 301 for the pages search engines index. Only exact addresses, so nothing else is caught.
  */
 function redirects() {
-  const lines = published.flatMap((each) => [each.path, each.privacy]).flatMap((page) => {
+  const lines = [...published.flatMap((each) => [each.path, each.privacy]), ...config.englishOnly].flatMap((page) => {
     if (page === "/") return ["/index.html / 301"];
     const bare = page.replace(/\/$/, "");
     return [`${bare} ${page} 301`, `${bare}.html ${page} 301`, `${page}index.html ${page} 301`];

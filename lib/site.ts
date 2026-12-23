@@ -25,6 +25,9 @@ export const ORIGIN = config.origin;
 /** The languages with a page on the site: those the game on Google Play speaks, in site.config.json's order. */
 export const PUBLISHED: Locale[] = config.locales.filter((each) => config.published.includes(each.slug));
 
+/** The pages that exist in English only, with no hreflang: the address is also the page's folder in app/(en)/. */
+export const ENGLISH_ONLY: string[] = config.englishOnly;
+
 export function locale(slug: string): Locale {
   const found = PUBLISHED.find((each) => each.slug === slug);
   if (!found) throw new Error(`No published language ${slug}`);
@@ -47,13 +50,13 @@ export function policy(slug: string): { date: string; paragraphs: string[]; titl
 /**
  * The game's Google Play page, in the page's language, with the site and the page's language as the source and
  * campaign the Play Console's acquisition reports show. components/PlayLink.tsx puts where the visitor came from in the
- * campaign's place when it knows it.
+ * campaign's place when it knows it. A page with a campaign of its own names it instead of the language.
  */
-export function playUrl(each: Locale): string {
+export function playUrl(each: Locale, campaign = each.slug): string {
   const url = new URL("https://play.google.com/store/apps/details");
   url.searchParams.set("id", config.playId);
   url.searchParams.set("hl", each.playHl);
-  tagPlayLink(url, each.slug);
+  tagPlayLink(url, campaign);
   return url.toString();
 }
 
