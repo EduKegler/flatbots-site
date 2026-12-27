@@ -153,6 +153,16 @@ test("the sitemap lists the published pages and robots.txt lets crawlers read ev
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const pages = [...published.map((each) => each.path), ...published.map((each) => each.privacy), ...config.englishOnly];
   assert.deepEqual(locations, pages.map((each) => `${config.origin}${each}`));
+  const today = new Date().toISOString().slice(0, 10);
+  for (const [, url] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const dates = [...url.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((match) => match[1]);
+    assert.equal(dates.length, 1, url);
+    const [date] = dates;
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/, url);
+    // A day that does not exist, such as February 30, comes back as another.
+    assert.equal(new Date(date).toISOString().slice(0, 10), date, url);
+    assert.ok(date <= today, `${date} is in the future: ${url}`);
+  }
   const robots = readFileSync(path.join(OUT, "robots.txt"), "utf8");
   assert.doesNotMatch(robots, /Disallow:\s*\S/);
   assert.match(robots, new RegExp(`Sitemap: ${config.origin}/sitemap.xml`));
