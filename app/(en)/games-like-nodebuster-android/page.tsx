@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { Calls } from "@/components/Calls";
 import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Logo";
+import { guideData } from "@/lib/metadata";
 import { ORIGIN } from "@/lib/site";
 
 const PATH = "/games-like-nodebuster-android/";
+const HEADING = "Games like Nodebuster on Android";
+const IMAGE = "/media/og.jpg";
+/** The day the text says the Google Play pages were checked. */
+const CHECKED = "2026-12-23";
 const TITLE = "Games like Nodebuster on Android | Flatbots";
 const DESCRIPTION =
   "Nodebuster isn't on Android. Here are six games on Google Play built around upgrades, with US prices and which ones have ads.";
@@ -16,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(ORIGIN),
   openGraph: {
     description: DESCRIPTION,
-    images: [{ alt: "Flatbots", height: 630, url: "/media/og.jpg", width: 1200 }],
+    images: [{ alt: "Flatbots", height: 630, url: IMAGE, width: 1200 }],
     locale: "en_US",
     siteName: "Flatbots",
     title: TITLE,
@@ -24,7 +29,7 @@ export const metadata: Metadata = {
     url: PATH,
   },
   title: TITLE,
-  twitter: { card: "summary_large_image", description: DESCRIPTION, images: ["/media/og.jpg"], title: TITLE },
+  twitter: { card: "summary_large_image", description: DESCRIPTION, images: [IMAGE], title: TITLE },
 };
 
 const COLUMNS = ["Game", "Price in the US", "Ads", "Other purchases"];
@@ -69,11 +74,18 @@ const OTHERS = [
 /**
  * For who looks for Nodebuster on a phone: six games on Google Play, Flatbots first. Eduardo approved the text word for
  * word (2026-12-23, "pode publicar sim"), and tests/nodebuster.md holds it for the test. The prices, the ads and the
- * purchases are what Google Play said that day: when one changes, change it in both, and the date in the text.
+ * purchases are what Google Play said that day: when one changes, change it in both, and the date in the text
+ * and in CHECKED.
  */
 export default function NodebusterPage() {
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: guideData({ description: DESCRIPTION, heading: HEADING, image: IMAGE, modified: CHECKED, path: PATH }),
+        }}
+        type="application/ld+json"
+      />
       <header className="bar">
         <a href="/">
           <Logo sizes="150px" />
@@ -81,7 +93,7 @@ export default function NodebusterPage() {
       </header>
       <div className="rail" />
       <main className="guide">
-        <h1>Games like Nodebuster on Android</h1>
+        <h1>{HEADING}</h1>
         <p>
           Nodebuster isn't on Android. It's a Windows game sold on{" "}
           <a href="https://store.steampowered.com/app/3107330/Nodebuster/">Steam</a>, and the app called Nodebuster on the

@@ -1,5 +1,5 @@
 import { listing, locale } from "@/lib/site";
-import { structuredData } from "@/lib/metadata";
+import { structuredData, videoData } from "@/lib/metadata";
 import { Calls } from "@/components/Calls";
 import { Footer } from "@/components/Footer";
 import { LanguageMenu } from "@/components/LanguageMenu";
@@ -47,9 +47,11 @@ export function Landing({ slug }: { slug: string }) {
   const asked = questions(slug);
   const { claim, features, how, offer, trial } = parts(slug);
   const subtitle = name.replace(/^Flatbots\s*[:：]\s*/u, "");
+  const trailer = videoData(slug);
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: structuredData(slug) }} type="application/ld+json" />
+      {trailer && <script dangerouslySetInnerHTML={{ __html: trailer }} type="application/ld+json" />}
       <header className="hero">
         <LanguageMenu slug={slug} />
         {/* The page's largest paint, so it is an image the browser finds in the page and fetches first. */}

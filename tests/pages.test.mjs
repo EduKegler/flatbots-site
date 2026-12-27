@@ -95,6 +95,66 @@ test("the home page names the site, so Google can show Flatbots over its results
   }
 });
 
+/** Every JSON-LD script of a page, parsed, so one that is not valid JSON fails here. */
+const linkedData = (page) => [...page.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((match) => JSON.parse(match[1]));
+const things = (page) => linkedData(page).flatMap((data) => data["@graph"] ?? [data]);
+const meta = (page, key, value) => {
+  const tag = tags(page, "meta").find((each) => attribute(each, key) === value);
+  return tag && attribute(tag, "content")?.replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
+};
+/** An address of the site, in the build. */
+const assertBuilt = (address) => {
+  assert.ok(address.startsWith(`${config.origin}/`), `${address} is not an absolute address of the site`);
+  assert.ok(existsSync(path.join(OUT, new URL(address).pathname)), `${address} is not in the build`);
+};
+
+test("each home page describes its trailer, in its own words and with files the build has", () => {
+  for (const each of published) {
+    const page = html(each.path);
+    const videos = things(page).filter((thing) => thing["@type"] === "VideoObject");
+    assert.equal(videos.length, 1, `${each.path} has no video data: does lib/metadata.ts date its trailer?`);
+    const [video] = videos;
+    const game = things(page).find((thing) => thing["@type"] === "MobileApplication");
+    assert.equal(video.name, game.alternateName, each.path);
+    assert.equal(video.description, game.description, each.path);
+    assert.equal(video.inLanguage, game.inLanguage, each.path);
+    const [tag] = tags(page, "video");
+    assert.equal(video.contentUrl, `${config.origin}${attribute(tag, "src")}`, each.path);
+    assert.equal(video.thumbnailUrl, `${config.origin}${attribute(tag, "poster")}`, each.path);
+    assertBuilt(video.contentUrl);
+    assertBuilt(video.thumbnailUrl);
+    assert.match(video.duration, /^PT[1-9]\d*S$/, each.path);
+    assert.match(video.uploadDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}-03:00$/, each.path);
+    assert.ok(new Date(video.uploadDate) < new Date(), `${each.path}'s trailer is dated in the future`);
+  }
+});
+
+test("the page about games like Nodebuster is marked as an article under the home, saying only what it shows", () => {
+  const url = "/games-like-nodebuster-android/";
+  const page = html(url);
+  const heading = /<h1\b[^>]*>([^<]*)<\/h1>/.exec(page)?.[1];
+  const [crumbs, article] = things(page);
+  assert.deepEqual([crumbs["@type"], article["@type"]], ["BreadcrumbList", "Article"]);
+  assert.deepEqual(crumbs.itemListElement, [
+    { "@type": "ListItem", position: 1, name: "Flatbots", item: `${config.origin}/` },
+    { "@type": "ListItem", position: 2, name: heading, item: `${config.origin}${url}` },
+  ]);
+  assert.equal(article.headline, heading);
+  assert.equal(article.description, meta(page, "name", "description"));
+  assert.equal(article.image, meta(page, "property", "og:image"));
+  assertBuilt(article.image);
+  assert.equal(article.inLanguage, "en");
+  assert.equal(article.mainEntityOfPage, `${config.origin}${url}`);
+  const company = things(html("/")).find((thing) => thing["@type"] === "MobileApplication").author;
+  assert.deepEqual(article.author, company);
+  assert.deepEqual(article.publisher, company);
+  const text = page.replace(/<script\b[\s\S]*?<\/script>/g, "").replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ");
+  assert.ok(text.includes(company.name), "the page never names its author");
+  const checked = new Date(article.dateModified).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+  assert.ok(text.includes(`checked on ${checked}`), `the text does not say it was checked on ${checked}`);
+  assert.equal(article.datePublished, undefined);
+});
+
 test("each page says Flatbots and Android in words a reader sees, not only in its title and the logo's alt", () => {
   for (const each of published) {
     const body = html(each.path).split(/<body\b/)[1] ?? "";
