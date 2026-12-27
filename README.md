@@ -4,7 +4,8 @@ The game's site at https://flatbots.kegler.dev/: a page per language that sells 
 Play, the web demo at `/play/`, and the privacy policy. Next.js, exported as static files (`out/`) and served by a
 Cloudflare Worker with no script (`wrangler.jsonc`, the `flatbots-site` Worker of the Cloudflare account of
 studio@kegler.dev). No page needs a server: every one is rendered when the site is built. `public/_headers` keeps the
-files whose name carries a hash cached for a year.
+files whose name carries a hash cached for a year, and `/media/` for a week: a replaced image takes up to about a week
+to reach returning visitors, unless it gets a new name.
 
 - **Pages per language** (`/`, `/pt/`, `/ja/` and eight more) come from `components/Landing.tsx`. Their text, screenshots and video are the
   Play listing's, copied from the game's repository by `npm run sync` into `content/` and `public/media/`; the

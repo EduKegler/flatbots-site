@@ -269,6 +269,10 @@ test("Cloudflare keeps the files whose name carries a hash in the browser for go
   }
 });
 
+test("a browser keeps the pictures and the video for a week", () => {
+  assert.match(readFileSync(path.join(OUT, "_headers"), "utf8"), /^\/media\/\*\n\s+Cache-Control: public, max-age=604800, stale-while-revalidate=86400$/m);
+});
+
 test("every page is sent HTTPS only, unframeable, and with its own type", () => {
   const rules = /^\/\*\n((?:\s+.+\n?)+)/m.exec(readFileSync(path.join(OUT, "_headers"), "utf8"))?.[1] ?? "";
   for (const header of ["Strict-Transport-Security: max-age=", "X-Frame-Options: DENY", "Cross-Origin-Opener-Policy: same-origin", "X-Content-Type-Options: nosniff"]) {
