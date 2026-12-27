@@ -359,6 +359,13 @@ test("every page is sent HTTPS only, unframeable, and with its own type", () => 
   }
 });
 
+test("llms.txt is in the build, with the US price of the English home", () => {
+  const price = /costs (\$\d+\.\d\d) in the US/;
+  const said = price.exec(readFileSync(path.join(OUT, "llms.txt"), "utf8"))?.[1];
+  assert.ok(said, "llms.txt names no US price");
+  assert.equal(said, price.exec(html("/"))?.[1]);
+});
+
 // GitHub Pages served the site until 2026-12-14 and is the way back while Cloudflare settles in.
 test("GitHub Pages keeps the custom domain and serves _next/ as it is", () => {
   assert.equal(readFileSync(path.join(OUT, "CNAME"), "utf8").trim(), new URL(config.origin).host);

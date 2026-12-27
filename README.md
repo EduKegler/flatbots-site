@@ -15,6 +15,7 @@ to reach returning visitors, unless it gets a new name.
   which holds by hand the day each language's trailer first went live.
 - **The questions and answers** on each home page are the site's own text, in `lib/questions.ts`. They say the price, how
   long the game takes and that it is only on Android: change them there when one of these changes.
+  `public/llms.txt` says some of this too: edit it when the price, length, platforms or languages change.
 - **Games like Nodebuster** (`/games-like-nodebuster-android/`, `englishOnly` in `site.config.json`) is in English only,
   and only the English home leads to it, from its footer and from an answer in its questions. Eduardo approved its text word for word (2026-12-23), so a change goes
   in the page and in `tests/nodebuster.md`. The other games' prices, ads and purchases are Google Play's of the day the

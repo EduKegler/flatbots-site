@@ -7,6 +7,9 @@
 # asks again. No other rule may set Cache-Control on them: Cloudflare would join the two values.
 /media/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+# The text about the game for language models: Cloudflare sends a .txt with no charset.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
 # Every page: HTTPS only (browsers already know it for all of .dev, the header says it for the rest), no other site may
 # frame the pages, a link opened from them cannot reach back, and a file is read as the type it is sent as.
 /*
