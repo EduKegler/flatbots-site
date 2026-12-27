@@ -149,10 +149,18 @@ export function Landing({ slug }: { slug: string }) {
           </div>
           <section className="questions">
             <h2>{asked.title}</h2>
-            {asked.list.map(({ ask, answer }) => (
+            {asked.list.map(({ ask, answer, link }) => (
               <div key={ask}>
                 <h3>{ask}</h3>
-                <p>{answer}</p>
+                {link ? (
+                  <p>
+                    {answer} {link.before}
+                    <a href={link.href}>{link.text}</a>
+                    {link.after}
+                  </p>
+                ) : (
+                  <p>{answer}</p>
+                )}
               </div>
             ))}
           </section>

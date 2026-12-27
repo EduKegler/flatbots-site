@@ -73,7 +73,7 @@ const OTHERS = [
 
 /**
  * For who looks for Nodebuster on a phone: six games on Google Play, Flatbots first. Eduardo approved the text word for
- * word (2026-12-23, "pode publicar sim"), and tests/nodebuster.md holds it for the test. The prices, the ads and the
+ * word (2026-12-23, "pode publicar sim"), and the sentence that links the home (2026-12-27), and tests/nodebuster.md holds it for the test. The prices, the ads and the
  * purchases are what Google Play said that day: when one changes, change it in both, and the date in the text
  * and in CHECKED.
  */
@@ -148,7 +148,7 @@ export default function NodebusterPage() {
           </p>
           <p>
             The game ends after 2 to 3 hours. You can play the first two maps in your browser. If you install the Android
-            game from there, your progress carries over.
+            game from there, your progress carries over. Visit <a href="/">the Flatbots home page</a> for the trailer and FAQ.
           </p>
           <Calls campaign="nodebuster" slug="en" />
         </section>

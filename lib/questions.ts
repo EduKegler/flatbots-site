@@ -1,7 +1,15 @@
 /** What people ask about the game before installing it, answered on every home page. */
 export interface Questions {
   title: string;
-  list: { ask: string; answer: string }[];
+  list: { ask: string; answer: string; link?: Link }[];
+}
+
+/** A last sentence with a link in it, after an answer: the text before the link, the link's own, its address, the rest. */
+export interface Link {
+  before: string;
+  text: string;
+  href: string;
+  after: string;
 }
 
 /**
@@ -43,6 +51,7 @@ const QUESTIONS: Record<string, Questions> = {
       {
         answer: "No. Flatbots is an active incremental game: you move the press and crush the robots yourself. You don’t earn anything while the game is closed.",
         ask: "Is Flatbots an idle game?",
+        link: { before: "If you like Nodebuster, see ", text: "six Android games like it", href: "/games-like-nodebuster-android/", after: ", Flatbots included." },
       },
       {
         answer: "It’s free to start. The full game costs $2.99 in the US, and you only pay once. There are no ads and nothing else to buy.",

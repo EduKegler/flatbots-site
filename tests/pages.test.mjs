@@ -287,6 +287,25 @@ test("only the English home leads to the page about games like Nodebuster", () =
   assert.deepEqual(leading, ["/"]);
 });
 
+test("the English home and the page about games like Nodebuster link each other in their text", () => {
+  /** The anchors of a part of a page, as written, and its words with no tags. */
+  const read = (part) => ({
+    anchors: [...part.matchAll(/<a\b[^>]*>[^<]*<\/a>/g)].map((match) => match[0]),
+    words: part.replace(/<[^>]+>/g, ""),
+  });
+  const answers = (urlPath) => /<section class="questions">([\s\S]*?)<\/section>/.exec(html(urlPath))?.[1] ?? "";
+  const home = read(answers("/"));
+  assert.deepEqual(home.anchors, [`<a href="${NODEBUSTER}">six Android games like it</a>`]);
+  assert.ok(home.words.includes("while the game is closed. If you like Nodebuster, see six Android games like it, Flatbots included."), "the sentence changed");
+  for (const each of published.filter((other) => other.path !== "/")) {
+    assert.deepEqual(read(answers(each.path)).anchors, [], each.path);
+  }
+  const flatbots = /<section>([\s\S]*?)<div class="calls">/.exec(html(NODEBUSTER))?.[1] ?? "";
+  const guide = read(flatbots);
+  assert.deepEqual(guide.anchors, ['<a href="/">the Flatbots home page</a>']);
+  assert.ok(guide.words.includes("your progress carries over. Visit the Flatbots home page for the trailer and FAQ."), "the sentence changed");
+});
+
 test("the web demo is in the build and stays out of search", () => {
   assert.ok(existsSync(path.join(OUT, "play", "index.html")), "no /play/: run npm run web-demo in the game, then npm run sync");
   assert.match(robotsMeta(html("/play/")), /noindex/, "/play/ may be indexed");
