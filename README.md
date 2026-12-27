@@ -8,7 +8,8 @@ files whose name carries a hash cached for a year.
 
 - **Pages per language** (`/`, `/pt/`, `/ja/` and eight more) come from `components/Landing.tsx`. Their text, screenshots and video are the
   Play listing's, copied from the game's repository by `npm run sync` into `content/` and `public/media/`; the
-  numbers in them are checked against the game's data by the game's `tests/store-listing.test.ts`. Search engines may
+  numbers in them are checked against the game's data by the game's `tests/store-listing.test.ts`. Their title and meta
+  description are the site's own, in `lib/ui.ts`. Search engines may
   index these pages (Eduardo, 2026-12-14).
 - **The questions and answers** on each home page are the site's own text, in `lib/questions.ts`. They say the price, how
   long the game takes and that it is only on Android: change them there when one of these changes.

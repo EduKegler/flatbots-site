@@ -16,15 +16,15 @@ function alternates(slug: string, page: "path" | "privacy") {
 /** The head of a language's page: title, description, canonical, every published language and the link preview. */
 export function landingMetadata(slug: string): Metadata {
   const here = locale(slug);
-  const { name, short } = listing(slug);
-  const title = `${name} | ${ui(slug).titleSuffix}`;
+  const { name } = listing(slug);
+  const { description, title } = ui(slug);
   return {
     alternates: alternates(slug, "path"),
-    description: short,
+    description,
     metadataBase: new URL(ORIGIN),
     openGraph: {
       alternateLocale: PUBLISHED.filter((each) => each !== here).map((each) => each.ogLocale),
-      description: short,
+      description,
       images: [{ alt: name, height: 630, url: "/media/og.jpg", width: 1200 }],
       locale: here.ogLocale,
       siteName: "Flatbots",
@@ -33,7 +33,7 @@ export function landingMetadata(slug: string): Metadata {
       url: here.path,
     },
     title,
-    twitter: { card: "summary_large_image", description: short, images: ["/media/og.jpg"], title },
+    twitter: { card: "summary_large_image", description, images: ["/media/og.jpg"], title },
   };
 }
 
