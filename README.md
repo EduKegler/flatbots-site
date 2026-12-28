@@ -35,6 +35,8 @@ to reach returning visitors, unless it gets a new name.
   `docs/design/privacy-policy.md` in the game's repository: change it there, then `npm run sync`. The game opens these
   addresses, so they must never move: `npm test` fails when one the game links is missing. Search engines may index them
   since 2026-12-19 (Eduardo); before, they were kept out.
+- **The support page** (`/support/`, `/pt/support/` and so on, `components/Support.tsx`) is the address the App Store shows, so it
+  must never move. Its text is the site's own, in `content/support.json`. No page of the site leads to it.
 - **The web demo** at `/play/` follows the game's main by itself since 2026-12-19: every morning the game's
   `npm run web-demo:publish` builds it and runs `npm run deploy -- --demo <folder>` here, which needs this folder on a
   clean main. It is not committed, and `npm run deploy` alone keeps the one it has. The earlier builds' files in

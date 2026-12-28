@@ -53,9 +53,21 @@ test("the language a reader chose stays from a page to its privacy policy and ba
   assert.equal(addresses.size, 1, [...addresses].join(", "));
 });
 
-test("each published language has a page and a policy search engines may index, in its language", () => {
+test("the support page the App Store leads to says where to write, in each language", () => {
   for (const each of published) {
-    for (const url of [each.path, each.privacy]) {
+    const page = html(each.support);
+    const text = page.split("<footer")[0];
+    assert.match(text, /<a href="mailto:studio@kegler\.dev"/, `${each.support} never says where to write`);
+    assert.doesNotMatch(text, /\*\*/, `${each.support} shows its bold marks`);
+    for (const other of published.filter((one) => one !== each)) {
+      assert.ok(text.includes(`href="${other.support}"`), `${each.support} does not offer ${other.slug}`);
+    }
+  }
+});
+
+test("each published language has a page, a policy and a support page search engines may index, in its language", () => {
+  for (const each of published) {
+    for (const url of [each.path, each.privacy, each.support]) {
       const page = html(url);
       assert.doesNotMatch(robotsMeta(page), /noindex/, `${url} is kept out of search`);
       assert.equal(/<html[^>]*\slang="([^"]+)"/.exec(page)?.[1], each.htmlLang, `${url}'s html lang`);
@@ -68,7 +80,7 @@ test("each published language has a page and a policy search engines may index, 
 });
 
 test("the languages name each other both ways, with English as the default", () => {
-  for (const [kind, english] of [["path", "/"], ["privacy", "/privacy/"]]) {
+  for (const [kind, english] of [["path", "/"], ["privacy", "/privacy/"], ["support", "/support/"]]) {
     const expected = {
       ...Object.fromEntries(published.map((each) => [each.hreflang, `${config.origin}${each[kind]}`])),
       "x-default": `${config.origin}${english}`,
@@ -185,7 +197,7 @@ test("every Google Play link names the site and the page's language as its sourc
 test("a tab open on the site or on the demo has the game's icon", () => {
   // The demo's page names no icon, so the browser asks for /favicon.ico, which answered 404 until 2026-12-19.
   assert.ok(existsSync(path.join(OUT, "favicon.ico")), "no /favicon.ico");
-  for (const url of published.flatMap((each) => [each.path, each.privacy])) {
+  for (const url of published.flatMap((each) => [each.path, each.privacy, each.support])) {
     assert.ok(tags(html(url), "link").some((tag) => attribute(tag, "rel") === "icon"), `${url} names no icon`);
   }
 });
@@ -211,7 +223,7 @@ test("a page loads nothing from another site and nothing of the game or the vide
 test("the sitemap lists the published pages and robots.txt lets crawlers read everything", () => {
   const sitemap = readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  const pages = [...published.map((each) => each.path), ...published.map((each) => each.privacy), ...config.englishOnly];
+  const pages = [...published.map((each) => each.path), ...published.map((each) => each.privacy), ...published.map((each) => each.support), ...config.englishOnly];
   assert.deepEqual(locations, pages.map((each) => `${config.origin}${each}`));
   const today = new Date().toISOString().slice(0, 10);
   for (const [, url] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
@@ -282,7 +294,7 @@ test("the page about games like Nodebuster has a campaign of its own on Google P
 });
 
 test("only the English home leads to the page about games like Nodebuster", () => {
-  const pages = published.flatMap((each) => [each.path, each.privacy]);
+  const pages = published.flatMap((each) => [each.path, each.privacy, each.support]);
   const leading = pages.filter((url) => tags(html(url), "a").some((tag) => attribute(tag, "href") === NODEBUSTER));
   assert.deepEqual(leading, ["/"]);
 });
@@ -313,7 +325,7 @@ test("the web demo is in the build and stays out of search", () => {
 
 test("each published page answers its other addresses with a permanent redirect", () => {
   const rules = readFileSync(path.join(OUT, "_redirects"), "utf8").trim().split("\n");
-  for (const url of [...published.flatMap((each) => [each.path, each.privacy]), ...config.englishOnly]) {
+  for (const url of [...published.flatMap((each) => [each.path, each.privacy, each.support]), ...config.englishOnly]) {
     const bare = url.replace(/\/$/, "");
     const variants = url === "/" ? ["/index.html"] : [bare, `${bare}.html`, `${url}index.html`];
     for (const variant of variants) assert.ok(rules.includes(`${variant} ${url} 301`), `${variant} is not sent to ${url}`);

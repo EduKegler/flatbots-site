@@ -3,10 +3,10 @@ import { locale, PUBLISHED } from "@/lib/site";
 import { AUTONYMS, ui } from "@/lib/ui";
 
 /**
- * The page's language, and the same page in the others: the home's or, with `page="privacy"`, the policy's. Eleven
+ * The page's language, and the same page in the others: the home's or, with `page`, the policy's or the support page's. Eleven
  * names do not fit a phone's width, so they open under the page's own.
  */
-export function LanguageMenu({ page = "path", slug }: { page?: "path" | "privacy"; slug: string }) {
+export function LanguageMenu({ page = "path", slug }: { page?: "path" | "privacy" | "support"; slug: string }) {
   const here = locale(slug);
   const words = ui(slug);
   return (

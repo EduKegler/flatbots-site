@@ -1,6 +1,7 @@
 import config from "@/site.config.json";
 import content from "@/content/listings.json";
 import policies from "@/content/privacy.json";
+import supports from "@/content/support.json";
 import { tagPlayLink } from "@/lib/play-link";
 import { AUTONYMS } from "@/lib/ui";
 
@@ -44,6 +45,13 @@ export function listing(slug: string): Listing {
 export function policy(slug: string): { date: string; paragraphs: string[]; title: string } {
   const found = Object.entries(policies).find(([language]) => language === AUTONYMS[slug])?.[1];
   if (!found) throw new Error(`The privacy policy has no ${AUTONYMS[slug]}: run npm run sync`);
+  return found;
+}
+
+/** The support page in a language, the site's own text in content/support.json: a bold opening is written as **bold**. */
+export function support(slug: string): { description: string; paragraphs: string[]; title: string } {
+  const found = Object.entries(supports).find(([language]) => language === slug)?.[1];
+  if (!found) throw new Error(`content/support.json has no ${slug}`);
   return found;
 }
 

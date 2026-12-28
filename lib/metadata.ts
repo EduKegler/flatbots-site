@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import { listing, locale, ORIGIN, PLAY_PAGE, policy, PUBLISHED } from "@/lib/site";
+import { listing, locale, ORIGIN, PLAY_PAGE, policy, PUBLISHED, support } from "@/lib/site";
 import { COMPANY, ui } from "@/lib/ui";
 
 /** A page's own address and the same page in every published language, English for the rest. */
-function alternates(slug: string, page: "path" | "privacy") {
+function alternates(slug: string, page: "path" | "privacy" | "support") {
   return {
     canonical: locale(slug)[page],
     languages: {
@@ -47,6 +47,12 @@ export function privacyMetadata(slug: string): Metadata {
     metadataBase: new URL(ORIGIN),
     title: policy(slug).title,
   };
+}
+
+/** The head of a language's support page, the one the App Store leads to. */
+export function supportMetadata(slug: string): Metadata {
+  const { description, title } = support(slug);
+  return { alternates: alternates(slug, "support"), description, metadataBase: new URL(ORIGIN), title };
 }
 
 /**

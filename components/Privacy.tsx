@@ -1,26 +1,8 @@
 import { Footer } from "@/components/Footer";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { Logo } from "@/components/Logo";
+import { Paragraph } from "@/components/Paragraph";
 import { locale, policy } from "@/lib/site";
-import { EMAIL } from "@/lib/ui";
-
-/** A paragraph's bold opening words, and the address as a link. */
-function Paragraph({ text }: { text: string }) {
-  const [, lead, rest] = /^(?:\*\*(.+?)\*\*)?(.*)$/su.exec(text) ?? [];
-  const [before, after] = rest.split(EMAIL);
-  return (
-    <p>
-      {lead && <strong>{lead}</strong>}
-      {before}
-      {after !== undefined && (
-        <>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          {after}
-        </>
-      )}
-    </p>
-  );
-}
 
 /** The privacy policy, which the game opens in the player's language; the logo leads to the home in the same one. */
 export function Privacy({ slug }: { slug: string }) {

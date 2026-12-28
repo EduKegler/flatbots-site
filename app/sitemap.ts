@@ -30,6 +30,17 @@ const CHANGED: Record<string, string> = {
   "/ko/privacy/": "2026-12-28",
   "/ja/privacy/": "2026-12-28",
   "/zh-hans/privacy/": "2026-12-28",
+  "/support/": "2026-12-28",
+  "/pt/support/": "2026-12-28",
+  "/es/support/": "2026-12-28",
+  "/de/support/": "2026-12-28",
+  "/fr/support/": "2026-12-28",
+  "/it/support/": "2026-12-28",
+  "/pl/support/": "2026-12-28",
+  "/ru/support/": "2026-12-28",
+  "/ko/support/": "2026-12-28",
+  "/ja/support/": "2026-12-28",
+  "/zh-hans/support/": "2026-12-28",
   "/games-like-nodebuster-android/": "2026-12-27",
 };
 
@@ -40,9 +51,9 @@ function entry(page: string) {
   return { lastModified, url: `${ORIGIN}${page}` };
 }
 
-/** The published languages' pages and their privacy policies, each naming the same page in the others, and the pages in English only. */
+/** The published languages' pages, their privacy policies and support pages, each naming the same page in the others, and the pages in English only. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const translated = (["path", "privacy"] as const).flatMap((page) => {
+  const translated = (["path", "privacy", "support"] as const).flatMap((page) => {
     const languages = {
       ...Object.fromEntries(PUBLISHED.map((each) => [each.hreflang, `${ORIGIN}${each[page]}`])),
       "x-default": `${ORIGIN}${locale("en")[page]}`,
