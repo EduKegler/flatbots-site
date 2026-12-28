@@ -5,7 +5,7 @@
 It's free to start. The full game costs $2.99 in the US as a one-time purchase. There are no ads or extra purchases. A playthrough takes about 2 to 3 hours. The Android version works offline after installation. There's also a Windows version on itch.io.
 
 - [Home](https://flatbots.kegler.dev/): gameplay, the trailer and common questions. Links to ten other languages are at the top.
-- [Google Play](https://play.google.com/store/apps/details?id=com.ekegler.flatbots)
+- [Google Play](https://play.google.com/store/apps/details?id=com.ekegler.flatbots&utm_source=site&utm_campaign=llms&referrer=utm_source%3Dsite%26utm_campaign%3Dllms)
 - [Browser demo](https://flatbots.kegler.dev/play/): play through the first two milestones for free
 - [Games like Nodebuster on Android](https://flatbots.kegler.dev/games-like-nodebuster-android/): six games compared by price, ads and purchases. Flatbots is one of them.
 - [Privacy policy](https://flatbots.kegler.dev/privacy/)
