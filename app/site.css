@@ -782,6 +782,13 @@ footer a {
   padding: 10px 0;
 }
 
+.kegler {
+  display: block;
+  width: 47px;
+  height: 38px;
+  margin: 14px auto 10px;
+}
+
 /* Past 2000 px the title stays by the scene instead of drifting to the window's edge. */
 @media (min-width: 2000px) {
   .hero__body {

@@ -1,3 +1,4 @@
+import { Kegler } from "@/components/Kegler";
 import { ENGLISH_ONLY, locale } from "@/lib/site";
 import { COMPANY, EMAIL, ui } from "@/lib/ui";
 
@@ -17,6 +18,7 @@ export function Footer({ guide = false, slug }: { guide?: boolean; slug: string 
           <a href={ENGLISH_ONLY[0]}>Games like Nodebuster on Android</a>
         </p>
       )}
+      <Kegler />
       <p>
         © 2026 {COMPANY}. {words.trademark}
       </p>
