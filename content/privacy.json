@@ -4,7 +4,7 @@
     "paragraphs": [
       "Flatbots is made by Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brazil).",
       "**Usage data.** The game sends usage data and error reports so we can improve the game and fix problems. This includes how you play, in-game purchases (without payment details), how the game runs on your device, errors and what happened just before them. It also sends a random ID and basic device information, such as the model, system version and connection type. On Android, it also sends where the game was installed from.",
-      "This data goes to companies that handle statistics and error reports for us. They also receive your IP address and use it to tell which country you're in.",
+      "This data goes to companies that handle statistics and error reports for us. They also receive your IP address and use it to tell which country you're in. The data is sent over an encrypted connection and kept for up to 12 months.",
       "You can turn off “Send usage data” at any time in Options.",
       "**Achievements.** On Android, achievements use Google Play Games. If you are signed in, Google receives your player profile and the achievements you unlock, and you can delete them in your Google Play Games profile. Google also receives technical data about how that service is working, even if you turn off “Send usage data”. On iPhone and iPad, achievements and the leaderboard use Apple's Game Center. If you are signed in, Apple receives your player profile, the achievements you unlock and how long it took you to finish milestones 1 through 8.",
       "**Purchases** are handled by Google Play, the App Store or itch.io. We never see your payment details.",
@@ -18,7 +18,7 @@
     "paragraphs": [
       "O Flatbots é feito pela Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brasil).",
       "**Dados de uso.** O jogo envia dados de uso e relatórios de erro para podermos melhorar o jogo e corrigir problemas. Isso inclui como você joga, as compras no jogo (sem dados de pagamento), como o jogo roda no seu aparelho, os erros e o que aconteceu logo antes deles. Também envia um ID aleatório e dados básicos do aparelho, como modelo, versão do sistema e tipo de conexão. No Android, envia ainda a origem da instalação.",
-      "Esses dados vão para empresas que cuidam das estatísticas e dos relatórios de erro para nós. Elas também recebem seu endereço IP e o usam para saber em que país você está.",
+      "Esses dados vão para empresas que cuidam das estatísticas e dos relatórios de erro para nós. Elas também recebem seu endereço IP e o usam para saber em que país você está. Os dados são enviados por conexão criptografada e guardados por até 12 meses.",
       "Você pode desligar “Enviar dados de uso” quando quiser em Opções.",
       "**Conquistas.** No Android, as conquistas usam o Google Play Games. Se você estiver conectado, o Google recebe seu perfil de jogador e as conquistas que você desbloqueia, e você pode apagá-los no seu perfil do Google Play Games. O Google também recebe dados técnicos sobre o funcionamento desse serviço, mesmo com “Enviar dados de uso” desligado. No iPhone e no iPad, as conquistas e o ranking usam o Game Center da Apple. Se você estiver conectado, a Apple recebe seu perfil de jogador, as conquistas que você desbloqueia e o tempo que você levou para fechar os marcos de 1 a 8.",
       "**Compras** são feitas pelo Google Play, pela App Store ou pelo itch.io. Nunca vemos seus dados de pagamento.",
@@ -32,7 +32,7 @@
     "paragraphs": [
       "Flatbots está hecho por Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brasil).",
       "**Datos de uso.** El juego envía datos de uso e informes de errores para que podamos mejorarlo y corregir problemas. Esto incluye cómo juegas, las compras en el juego (sin datos de pago), cómo funciona el juego en tu dispositivo, los errores y lo que ocurrió justo antes de ellos. También envía un ID aleatorio e información básica del dispositivo, como el modelo, la versión del sistema y el tipo de conexión. En Android, también envía desde dónde se instaló el juego.",
-      "Estos datos van a empresas que se encargan de las estadísticas y los informes de errores por nosotros. Estas empresas también reciben tu dirección IP y la usan para saber en qué país estás.",
+      "Estos datos van a empresas que se encargan de las estadísticas y los informes de errores por nosotros. Estas empresas también reciben tu dirección IP y la usan para saber en qué país estás. Los datos se envían a través de una conexión cifrada y se conservan hasta 12 meses.",
       "Puedes desactivar «Enviar datos de uso» cuando quieras en Opciones.",
       "**Logros.** En Android, los logros usan Google Play Games. Si has iniciado sesión, Google recibe tu perfil de jugador y los logros que desbloqueas, y puedes borrarlos en tu perfil de Google Play Games. Google también recibe datos técnicos sobre el funcionamiento de ese servicio, aunque desactives «Enviar datos de uso». En el iPhone y el iPad, los logros y la clasificación usan Game Center de Apple. Si has iniciado sesión, Apple recibe tu perfil de jugador, los logros que desbloqueas y el tiempo que tardaste en completar los hitos del 1 al 8.",
       "**Las compras** se hacen a través de Google Play, del App Store o de itch.io. Nunca vemos tus datos de pago.",
@@ -46,7 +46,7 @@
     "paragraphs": [
       "Flatbots wird von Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brasilien) entwickelt.",
       "**Nutzungsdaten.** Das Spiel sendet Nutzungsdaten und Fehlerberichte, damit wir es verbessern und Probleme beheben können. Dazu gehört, wie du spielst, welche Käufe du im Spiel tätigst (ohne Zahlungsdaten), wie das Spiel auf deinem Gerät läuft, welche Fehler auftreten und was kurz davor passiert ist. Außerdem sendet es eine zufällige ID und grundlegende Gerätedaten wie Modell, Systemversion und Verbindungsart. Auf Android sendet es auch, von wo das Spiel installiert wurde.",
-      "Diese Daten gehen an Unternehmen, die sich für uns um Statistiken und Fehlerberichte kümmern. Diese Unternehmen erhalten auch deine IP-Adresse und nutzen sie, um zu bestimmen, in welchem Land du bist.",
+      "Diese Daten gehen an Unternehmen, die sich für uns um Statistiken und Fehlerberichte kümmern. Diese Unternehmen erhalten auch deine IP-Adresse und nutzen sie, um zu bestimmen, in welchem Land du bist. Die Daten werden über eine verschlüsselte Verbindung gesendet und bis zu 12 Monate gespeichert.",
       "Du kannst „Nutzungsdaten senden“ jederzeit in den Optionen ausschalten.",
       "**Erfolge.** Auf Android laufen die Erfolge über Google Play Spiele. Wenn du angemeldet bist, erhält Google dein Spielerprofil und die Erfolge, die du freischaltest; du kannst beides in deinem Google-Play-Spiele-Profil löschen. Google erhält außerdem technische Daten darüber, wie dieser Dienst funktioniert, auch wenn du „Nutzungsdaten senden“ ausschaltest. Auf iPhone und iPad laufen die Erfolge und die Bestenliste über Game Center von Apple. Wenn du angemeldet bist, erhält Apple dein Spielerprofil, die Erfolge, die du freischaltest, und die Zeit, die du für die Etappen 1 bis 8 gebraucht hast.",
       "**Käufe** laufen über Google Play, den App Store oder itch.io. Deine Zahlungsdaten sehen wir nie.",
@@ -60,7 +60,7 @@
     "paragraphs": [
       "Flatbots est développé par Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brésil).",
       "**Données d’utilisation.** Le jeu envoie des données d’utilisation et des rapports d’erreur pour que nous puissions l’améliorer et corriger les problèmes. Cela comprend ta façon de jouer, les achats dans le jeu (sans données de paiement), le fonctionnement du jeu sur ton appareil, les erreurs et ce qui s’est passé juste avant. Il envoie aussi un identifiant aléatoire et des informations de base sur l’appareil, comme le modèle, la version du système et le type de connexion. Sur Android, il envoie aussi l’origine de l’installation.",
-      "Ces données sont transmises à des entreprises qui s’occupent des statistiques et des rapports d’erreur pour nous. Ces entreprises reçoivent aussi ton adresse IP et s’en servent pour savoir dans quel pays tu te trouves.",
+      "Ces données sont transmises à des entreprises qui s’occupent des statistiques et des rapports d’erreur pour nous. Ces entreprises reçoivent aussi ton adresse IP et s’en servent pour savoir dans quel pays tu te trouves. Les données sont envoyées via une connexion chiffrée et conservées jusqu’à 12 mois.",
       "Tu peux désactiver « Envoyer des statistiques » à tout moment dans Options.",
       "**Succès.** Sur Android, les succès utilisent Google Play Jeux. Si tu es connecté, Google reçoit ton profil de joueur et les succès que tu débloques, et tu peux les supprimer dans ton profil Google Play Jeux. Google reçoit aussi des données techniques sur le fonctionnement de ce service, même si tu désactives « Envoyer des statistiques ». Sur iPhone et iPad, les succès et le classement utilisent Game Center d’Apple. Si tu es connecté, Apple reçoit ton profil de joueur, les succès que tu débloques et le temps que tu as mis pour franchir les paliers 1 à 8.",
       "**Les achats** passent par Google Play, l’App Store ou itch.io. Nous ne voyons jamais tes données de paiement.",
@@ -74,7 +74,7 @@
     "paragraphs": [
       "Flatbots è sviluppato da Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brasile).",
       "**Dati di utilizzo.** Il gioco invia dati di utilizzo e segnalazioni di errore, così possiamo migliorarlo e risolvere i problemi. Questi dati comprendono il modo in cui giochi, gli acquisti nel gioco (senza dati di pagamento), il funzionamento del gioco sul tuo dispositivo, gli errori e ciò che è successo subito prima. Il gioco invia anche un ID casuale e informazioni di base sul dispositivo, come il modello, la versione del sistema e il tipo di connessione. Su Android, invia anche la provenienza dell’installazione.",
-      "Questi dati vanno ad aziende che si occupano per noi delle statistiche e delle segnalazioni di errore. Queste aziende ricevono anche il tuo indirizzo IP e lo usano per sapere in quale paese ti trovi.",
+      "Questi dati vanno ad aziende che si occupano per noi delle statistiche e delle segnalazioni di errore. Queste aziende ricevono anche il tuo indirizzo IP e lo usano per sapere in quale paese ti trovi. I dati vengono inviati tramite una connessione cifrata e conservati per un massimo di 12 mesi.",
       "Puoi disattivare “Invia dati di utilizzo” in qualsiasi momento in Opzioni.",
       "**Obiettivi.** Su Android, gli obiettivi usano Google Play Giochi. Se hai effettuato l’accesso, Google riceve il tuo profilo giocatore e gli obiettivi che sblocchi, e puoi eliminarli nel tuo profilo di Google Play Giochi. Google riceve anche dati tecnici sul funzionamento di questo servizio, anche se disattivi “Invia dati di utilizzo”. Su iPhone e iPad, gli obiettivi e la classifica usano Game Center di Apple. Se hai effettuato l’accesso, Apple riceve il tuo profilo giocatore, gli obiettivi che sblocchi e il tempo che hai impiegato per completare le tappe da 1 a 8.",
       "**Gli acquisti** passano da Google Play, dall’App Store o da itch.io. Non vediamo mai i tuoi dati di pagamento.",
@@ -88,7 +88,7 @@
     "paragraphs": [
       "Twórcą Flatbots jest Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Brazylia).",
       "**Dane o korzystaniu z gry.** Gra wysyła dane o korzystaniu z niej i raporty o błędach, żebyśmy mogli ją ulepszać i rozwiązywać problemy. Obejmuje to sposób, w jaki grasz, zakupy w grze (bez danych płatniczych), działanie gry na twoim urządzeniu, błędy i to, co wydarzyło się tuż przed nimi. Gra wysyła też losowy identyfikator i podstawowe informacje o urządzeniu, takie jak model, wersja systemu i rodzaj połączenia. Na Androidzie wysyła również informację o tym, skąd została zainstalowana.",
-      "Te dane trafiają do firm, które zajmują się dla nas statystykami i raportami o błędach. Firmy te otrzymują też twój adres IP i na jego podstawie ustalają, w jakim kraju jesteś.",
+      "Te dane trafiają do firm, które zajmują się dla nas statystykami i raportami o błędach. Firmy te otrzymują też twój adres IP i na jego podstawie ustalają, w jakim kraju jesteś. Dane są wysyłane przez szyfrowane połączenie i przechowywane do 12 miesięcy.",
       "Opcję „Wysyłaj statystyki” możesz wyłączyć w każdej chwili w Opcjach.",
       "**Osiągnięcia.** Na Androidzie osiągnięcia działają przez Gry Google Play. Jeśli korzystasz z konta w tej usłudze, Google otrzymuje twój profil gracza i zdobyte osiągnięcia; możesz je usunąć w swoim profilu w Grach Google Play. Google otrzymuje też dane techniczne o działaniu tej usługi, nawet gdy opcja „Wysyłaj statystyki” jest wyłączona. Na iPhonie i iPadzie osiągnięcia i ranking działają przez Game Center firmy Apple. Jeśli korzystasz z konta w tej usłudze, Apple otrzymuje twój profil gracza, zdobyte osiągnięcia i czas, w jakim udało ci się zaliczyć etapy od 1 do 8.",
       "**Zakupy** obsługuje Google Play, App Store lub itch.io. Nigdy nie widzimy twoich danych płatniczych.",
@@ -102,7 +102,7 @@
     "paragraphs": [
       "Flatbots создан компанией Eduardo da Silva Kegler Desenvolvimento de Software Ltda (Бразилия).",
       "**Данные об использовании.** Игра отправляет данные об использовании и отчёты об ошибках, чтобы мы могли улучшать её и устранять проблемы. Сюда входит то, как вы играете, покупки в игре (без платёжных данных), то, как игра работает на вашем устройстве, ошибки и то, что произошло непосредственно перед ними. Игра также отправляет случайный идентификатор и основные сведения об устройстве, например модель, версию системы и тип подключения. На Android она также отправляет сведения о том, откуда была установлена.",
-      "Эти данные поступают компаниям, которые занимаются для нас статистикой и отчётами об ошибках. Эти компании также получают ваш IP-адрес и определяют по нему, в какой стране вы находитесь.",
+      "Эти данные поступают компаниям, которые занимаются для нас статистикой и отчётами об ошибках. Эти компании также получают ваш IP-адрес и определяют по нему, в какой стране вы находитесь. Данные отправляются по зашифрованному соединению и хранятся до 12 месяцев.",
       "Вы можете в любой момент отключить параметр «Отправлять статистику» в настройках.",
       "**Достижения.** На Android достижения работают через Google Play Игры. Если вы вошли в аккаунт, Google получает ваш профиль игрока и полученные достижения; вы можете удалить их в своём профиле Google Play Игр. Google также получает технические данные о работе этого сервиса, даже если параметр «Отправлять статистику» отключён. На iPhone и iPad достижения и таблица лидеров работают через Game Center от Apple. Если вы вошли в аккаунт, Apple получает ваш профиль игрока, полученные достижения и время, за которое вы прошли этапы с 1 по 8.",
       "**Покупки** обрабатывают Google Play, App Store или itch.io. Мы никогда не видим ваших платёжных данных.",
@@ -116,7 +116,7 @@
     "paragraphs": [
       "Flatbots는 Eduardo da Silva Kegler Desenvolvimento de Software Ltda(브라질)가 만들었습니다.",
       "**사용 데이터.** 게임을 개선하고 문제를 해결할 수 있도록 게임은 사용 데이터와 오류 보고서를 보냅니다. 여기에는 플레이 방식, 게임 내 구매(결제 정보는 제외), 기기에서 게임이 실행되는 상태, 오류와 오류 직전에 일어난 일이 포함됩니다. 또한 무작위 ID와 함께 모델, 시스템 버전, 연결 유형 등 기본 기기 정보도 보냅니다. Android에서는 게임을 설치한 경로도 보냅니다.",
-      "이 데이터는 저희를 대신해 통계와 오류 보고서를 처리하는 업체로 전송됩니다. 이 업체들은 IP 주소도 받으며, 이를 이용해 이용자가 있는 국가를 파악합니다.",
+      "이 데이터는 저희를 대신해 통계와 오류 보고서를 처리하는 업체로 전송됩니다. 이 업체들은 IP 주소도 받으며, 이를 이용해 이용자가 있는 국가를 파악합니다. 데이터는 암호화된 연결을 통해 전송되며 최대 12개월간 보관됩니다.",
       "설정에서 언제든지 “사용 데이터 보내기”를 끌 수 있습니다.",
       "**업적.** Android에서는 업적에 Google Play 게임을 사용합니다. 로그인한 경우 Google은 플레이어 프로필과 달성한 업적을 받으며, 이 데이터는 Google Play 게임 프로필에서 삭제할 수 있습니다. Google은 “사용 데이터 보내기”를 끈 경우에도 이 서비스의 작동에 관한 기술 데이터를 받습니다. iPhone과 iPad에서는 업적과 순위표에 Apple의 Game Center를 사용합니다. 로그인한 경우 Apple은 플레이어 프로필, 달성한 업적, 1단계부터 8단계까지 완료하는 데 걸린 시간을 받습니다.",
       "**구매**는 Google Play, App Store 또는 itch.io에서 처리합니다. 저희는 결제 정보를 볼 수 없습니다.",
@@ -130,7 +130,7 @@
     "paragraphs": [
       "Flatbotsは、Eduardo da Silva Kegler Desenvolvimento de Software Ltda（ブラジル）が開発しています。",
       "**利用データ。**ゲームの改善と問題の修正のため、本ゲームは利用データとエラーレポートを送信します。これには、プレイの状況、ゲーム内での購入（支払い情報は含みません）、端末でのゲームの動作状況、エラーとその直前に起きたことが含まれます。また、ランダムなIDと、機種、システムのバージョン、接続の種類などの端末の基本情報も送信します。Androidでは、ゲームのインストール元も送信します。",
-      "これらのデータは、当社に代わって統計とエラーレポートを取り扱う会社に送信されます。これらの会社はお客様のIPアドレスも受け取り、お客様がいる国の判別に使用します。",
+      "これらのデータは、当社に代わって統計とエラーレポートを取り扱う会社に送信されます。これらの会社はお客様のIPアドレスも受け取り、お客様がいる国の判別に使用します。データは暗号化された接続を通じて送信され、最長12か月間保存されます。",
       "「利用データを送信」は、設定でいつでもオフにできます。",
       "**実績。**Androidでは、実績にGoogle Play ゲームを使用します。ログインしている場合、Googleはお客様のプレーヤープロフィールと解除した実績を受け取ります。これらはGoogle Play ゲームのプロフィールから削除できます。また、「利用データを送信」をオフにしていても、Googleはこのサービスの動作に関する技術データを受け取ります。iPhoneとiPadでは、実績とランキングにAppleのGame Centerを使用します。サインインしている場合、Appleはお客様のプレーヤープロフィール、解除した実績、ステージ1から8までのクリアにかかった時間を受け取ります。",
       "**お支払い**はGoogle Play、App Storeまたはitch.ioで処理されます。当社が決済情報を受け取ることはありません。",
@@ -144,7 +144,7 @@
     "paragraphs": [
       "Flatbots由Eduardo da Silva Kegler Desenvolvimento de Software Ltda（巴西）开发。",
       "**使用数据。**为了便于我们改进游戏和修复问题，游戏会发送使用数据和错误报告，包括您的游玩情况、游戏内购买（不含支付信息）、游戏在您设备上的运行情况、错误，以及错误发生前刚刚发生的情况。游戏还会发送一个随机ID和设备基本信息，例如型号、系统版本和网络连接类型。在Android上，游戏还会发送安装来源。",
-      "这些数据会发送给为我们处理统计数据和错误报告的公司。这些公司还会收到您的IP地址，并用它判断您所在的国家。",
+      "这些数据会发送给为我们处理统计数据和错误报告的公司。这些公司还会收到您的IP地址，并用它判断您所在的国家。数据通过加密连接发送，最多保留12个月。",
       "您可以随时在“设置”中关闭“发送使用数据”。",
       "**成就。**在Android上，成就功能使用Google Play 游戏。如果您已登录，Google会收到您的玩家资料和您解锁的成就；您可以在Google Play 游戏的个人资料中删除这些数据。即使您关闭了“发送使用数据”，Google仍会收到有关该服务运行情况的技术数据。在iPhone和iPad上，成就和排行榜使用Apple的Game Center。如果您已登录，Apple会收到您的玩家资料、您解锁的成就，以及您完成第1关至第8关所用的时间。",
       "**购买**由Google Play、App Store或itch.io处理。我们不会看到您的支付信息。",
