@@ -13,7 +13,7 @@ These six games are on Google Play. Like Nodebuster, they're built around upgrad
 | Grow! | Free | No | Yes |
 | Ore Buster | Free | Yes | Yes |
 
-## Flatbots: Robot Crusher
+## Flatbots: Incremental Crusher
 
 You drag a giant press across a factory floor and it slams down on its own. Crushed robots drop parts you can spend on 116 upgrades, like more reach, more damage or more robots. Some robots shock, burn or freeze the ones around them, so one hit can set off a chain.
 

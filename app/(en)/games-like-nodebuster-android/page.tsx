@@ -126,7 +126,7 @@ export default function NodebusterPage() {
           </tbody>
         </table>
         <section>
-          <h2>Flatbots: Robot Crusher</h2>
+          <h2>Flatbots: Incremental Crusher</h2>
           <picture>
             <source
               sizes="(max-width: 860px) 91vw, 720px"

@@ -41,7 +41,7 @@ const CHANGED: Record<string, string> = {
   "/ko/support/": "2026-12-29",
   "/ja/support/": "2026-12-29",
   "/zh-hans/support/": "2026-12-29",
-  "/games-like-nodebuster-android/": "2026-12-27",
+  "/games-like-nodebuster-android/": "2026-12-30",
 };
 
 /** A page's sitemap entry. A page with no date stops the build. */

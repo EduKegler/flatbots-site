@@ -1,6 +1,6 @@
 # Flatbots
 
-> Flatbots: Robot Crusher is an active incremental game for Android. You crush robots with a giant press and spend their parts on upgrades.
+> Flatbots: Incremental Crusher is an active incremental game for Android. You crush robots with a giant press and spend their parts on upgrades.
 
 It's free to start. The full game costs $2.99 in the US as a one-time purchase. There are no ads or extra purchases. A playthrough takes about 2 to 3 hours. The Android version works offline after installation. There's also a Windows version on itch.io.
 
