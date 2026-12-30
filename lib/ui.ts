@@ -243,5 +243,5 @@ export const AUTONYMS: Record<string, string> = {
 };
 
 export const COMPANY = "Eduardo da Silva Kegler Desenvolvimento de Software Ltda";
-/** The address on every page, the privacy policy's too (Eduardo, 2026-12-19). */
-export const EMAIL = "studio@kegler.dev";
+/** The address on every page, the privacy policy's too (Eduardo, 2026-12-30). studio@kegler.dev is for the company's own accounts. */
+export const EMAIL = "support@kegler.dev";

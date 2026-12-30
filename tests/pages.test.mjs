@@ -57,7 +57,7 @@ test("the support page the App Store leads to says where to write, in each langu
   for (const each of published) {
     const page = html(each.support);
     const text = page.split("<footer")[0];
-    assert.match(text, /<a href="mailto:studio@kegler\.dev"/, `${each.support} never says where to write`);
+    assert.match(text, /<a href="mailto:support@kegler\.dev"/, `${each.support} never says where to write`);
     assert.doesNotMatch(text, /\*\*/, `${each.support} shows its bold marks`);
     for (const other of published.filter((one) => one !== each)) {
       assert.ok(text.includes(`href="${other.support}"`), `${each.support} does not offer ${other.slug}`);
