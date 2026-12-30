@@ -1,7 +1,7 @@
 {
   "listings": {
     "en": {
-      "name": "Flatbots: Robot Crusher",
+      "name": "Flatbots: Incremental Crusher",
       "short": "Crush robots with a giant press, set off chain reactions. Incremental game.",
       "blocks": [
         {
@@ -51,19 +51,19 @@
       ],
       "shots": [
         {
-          "alt": "Crush hundreds of robots",
-          "src": "/media/en-US/01-crush.webp",
-          "srcSet": "/media/en-US/01-crush-270.webp 270w, /media/en-US/01-crush-432.webp 432w, /media/en-US/01-crush.webp 540w"
+          "alt": "Drag the press to crush robots",
+          "src": "/media/en-US/01-press.webp",
+          "srcSet": "/media/en-US/01-press-270.webp 270w, /media/en-US/01-press-432.webp 432w, /media/en-US/01-press.webp 540w"
+        },
+        {
+          "alt": "Turn parts into upgrades",
+          "src": "/media/en-US/02-parts.webp",
+          "srcSet": "/media/en-US/02-parts-270.webp 270w, /media/en-US/02-parts-432.webp 432w, /media/en-US/02-parts.webp 540w"
         },
         {
           "alt": "Stronger every run",
-          "src": "/media/en-US/02-progress.webp",
-          "srcSet": "/media/en-US/02-progress-270.webp 270w, /media/en-US/02-progress-432.webp 432w, /media/en-US/02-progress.webp 540w"
-        },
-        {
-          "alt": "Set off chain reactions",
-          "src": "/media/en-US/03-chain.webp",
-          "srcSet": "/media/en-US/03-chain-270.webp 270w, /media/en-US/03-chain-432.webp 432w, /media/en-US/03-chain.webp 540w"
+          "src": "/media/en-US/03-stronger.webp",
+          "srcSet": "/media/en-US/03-stronger-270.webp 270w, /media/en-US/03-stronger-432.webp 432w, /media/en-US/03-stronger.webp 540w"
         },
         {
           "alt": "116 modules to install",
@@ -71,9 +71,9 @@
           "srcSet": "/media/en-US/04-modules-270.webp 270w, /media/en-US/04-modules-432.webp 432w, /media/en-US/04-modules.webp 540w"
         },
         {
-          "alt": "Combine your powers",
-          "src": "/media/en-US/05-combos.webp",
-          "srcSet": "/media/en-US/05-combos-270.webp 270w, /media/en-US/05-combos-432.webp 432w, /media/en-US/05-combos.webp 540w"
+          "alt": "Set off chain reactions",
+          "src": "/media/en-US/05-chain.webp",
+          "srcSet": "/media/en-US/05-chain-270.webp 270w, /media/en-US/05-chain-432.webp 432w, /media/en-US/05-chain.webp 540w"
         },
         {
           "alt": "Explore 8 maps",
@@ -137,19 +137,19 @@
       ],
       "shots": [
         {
-          "alt": "Esmague centenas de robôs",
-          "src": "/media/pt-BR/01-crush.webp",
-          "srcSet": "/media/pt-BR/01-crush-270.webp 270w, /media/pt-BR/01-crush-432.webp 432w, /media/pt-BR/01-crush.webp 540w"
+          "alt": "Arraste a prensa e esmague robôs",
+          "src": "/media/pt-BR/01-press.webp",
+          "srcSet": "/media/pt-BR/01-press-270.webp 270w, /media/pt-BR/01-press-432.webp 432w, /media/pt-BR/01-press.webp 540w"
+        },
+        {
+          "alt": "Transforme peças em melhorias",
+          "src": "/media/pt-BR/02-parts.webp",
+          "srcSet": "/media/pt-BR/02-parts-270.webp 270w, /media/pt-BR/02-parts-432.webp 432w, /media/pt-BR/02-parts.webp 540w"
         },
         {
           "alt": "Mais forte a cada ciclo",
-          "src": "/media/pt-BR/02-progress.webp",
-          "srcSet": "/media/pt-BR/02-progress-270.webp 270w, /media/pt-BR/02-progress-432.webp 432w, /media/pt-BR/02-progress.webp 540w"
-        },
-        {
-          "alt": "Dispare reações em cadeia",
-          "src": "/media/pt-BR/03-chain.webp",
-          "srcSet": "/media/pt-BR/03-chain-270.webp 270w, /media/pt-BR/03-chain-432.webp 432w, /media/pt-BR/03-chain.webp 540w"
+          "src": "/media/pt-BR/03-stronger.webp",
+          "srcSet": "/media/pt-BR/03-stronger-270.webp 270w, /media/pt-BR/03-stronger-432.webp 432w, /media/pt-BR/03-stronger.webp 540w"
         },
         {
           "alt": "116 módulos para instalar",
@@ -157,9 +157,9 @@
           "srcSet": "/media/pt-BR/04-modules-270.webp 270w, /media/pt-BR/04-modules-432.webp 432w, /media/pt-BR/04-modules.webp 540w"
         },
         {
-          "alt": "Combine seus poderes",
-          "src": "/media/pt-BR/05-combos.webp",
-          "srcSet": "/media/pt-BR/05-combos-270.webp 270w, /media/pt-BR/05-combos-432.webp 432w, /media/pt-BR/05-combos.webp 540w"
+          "alt": "Dispare reações em cadeia",
+          "src": "/media/pt-BR/05-chain.webp",
+          "srcSet": "/media/pt-BR/05-chain-270.webp 270w, /media/pt-BR/05-chain-432.webp 432w, /media/pt-BR/05-chain.webp 540w"
         },
         {
           "alt": "Explore 8 mapas",
@@ -223,19 +223,19 @@
       ],
       "shots": [
         {
-          "alt": "Aplasta cientos de robots",
-          "src": "/media/es-419/01-crush.webp",
-          "srcSet": "/media/es-419/01-crush-270.webp 270w, /media/es-419/01-crush-432.webp 432w, /media/es-419/01-crush.webp 540w"
+          "alt": "Arrastra la prensa y aplasta robots",
+          "src": "/media/es-419/01-press.webp",
+          "srcSet": "/media/es-419/01-press-270.webp 270w, /media/es-419/01-press-432.webp 432w, /media/es-419/01-press.webp 540w"
+        },
+        {
+          "alt": "Convierte piezas en mejoras",
+          "src": "/media/es-419/02-parts.webp",
+          "srcSet": "/media/es-419/02-parts-270.webp 270w, /media/es-419/02-parts-432.webp 432w, /media/es-419/02-parts.webp 540w"
         },
         {
           "alt": "Más fuerte en cada ciclo",
-          "src": "/media/es-419/02-progress.webp",
-          "srcSet": "/media/es-419/02-progress-270.webp 270w, /media/es-419/02-progress-432.webp 432w, /media/es-419/02-progress.webp 540w"
-        },
-        {
-          "alt": "Desata reacciones en cadena",
-          "src": "/media/es-419/03-chain.webp",
-          "srcSet": "/media/es-419/03-chain-270.webp 270w, /media/es-419/03-chain-432.webp 432w, /media/es-419/03-chain.webp 540w"
+          "src": "/media/es-419/03-stronger.webp",
+          "srcSet": "/media/es-419/03-stronger-270.webp 270w, /media/es-419/03-stronger-432.webp 432w, /media/es-419/03-stronger.webp 540w"
         },
         {
           "alt": "116 módulos para instalar",
@@ -243,9 +243,9 @@
           "srcSet": "/media/es-419/04-modules-270.webp 270w, /media/es-419/04-modules-432.webp 432w, /media/es-419/04-modules.webp 540w"
         },
         {
-          "alt": "Combina tus poderes",
-          "src": "/media/es-419/05-combos.webp",
-          "srcSet": "/media/es-419/05-combos-270.webp 270w, /media/es-419/05-combos-432.webp 432w, /media/es-419/05-combos.webp 540w"
+          "alt": "Desata reacciones en cadena",
+          "src": "/media/es-419/05-chain.webp",
+          "srcSet": "/media/es-419/05-chain-270.webp 270w, /media/es-419/05-chain-432.webp 432w, /media/es-419/05-chain.webp 540w"
         },
         {
           "alt": "Explora 8 mapas",
@@ -309,19 +309,19 @@
       ],
       "shots": [
         {
-          "alt": "Zerquetsche Hunderte Roboter",
-          "src": "/media/de-DE/01-crush.webp",
-          "srcSet": "/media/de-DE/01-crush-270.webp 270w, /media/de-DE/01-crush-432.webp 432w, /media/de-DE/01-crush.webp 540w"
+          "alt": "Zieh die Presse, zerquetsch Roboter",
+          "src": "/media/de-DE/01-press.webp",
+          "srcSet": "/media/de-DE/01-press-270.webp 270w, /media/de-DE/01-press-432.webp 432w, /media/de-DE/01-press.webp 540w"
+        },
+        {
+          "alt": "Mach aus Teilen Upgrades",
+          "src": "/media/de-DE/02-parts.webp",
+          "srcSet": "/media/de-DE/02-parts-270.webp 270w, /media/de-DE/02-parts-432.webp 432w, /media/de-DE/02-parts.webp 540w"
         },
         {
           "alt": "Stärker mit jeder Runde",
-          "src": "/media/de-DE/02-progress.webp",
-          "srcSet": "/media/de-DE/02-progress-270.webp 270w, /media/de-DE/02-progress-432.webp 432w, /media/de-DE/02-progress.webp 540w"
-        },
-        {
-          "alt": "Kettenreaktionen auslösen",
-          "src": "/media/de-DE/03-chain.webp",
-          "srcSet": "/media/de-DE/03-chain-270.webp 270w, /media/de-DE/03-chain-432.webp 432w, /media/de-DE/03-chain.webp 540w"
+          "src": "/media/de-DE/03-stronger.webp",
+          "srcSet": "/media/de-DE/03-stronger-270.webp 270w, /media/de-DE/03-stronger-432.webp 432w, /media/de-DE/03-stronger.webp 540w"
         },
         {
           "alt": "116 Module zum Einbauen",
@@ -329,9 +329,9 @@
           "srcSet": "/media/de-DE/04-modules-270.webp 270w, /media/de-DE/04-modules-432.webp 432w, /media/de-DE/04-modules.webp 540w"
         },
         {
-          "alt": "Kombiniere deine Kräfte",
-          "src": "/media/de-DE/05-combos.webp",
-          "srcSet": "/media/de-DE/05-combos-270.webp 270w, /media/de-DE/05-combos-432.webp 432w, /media/de-DE/05-combos.webp 540w"
+          "alt": "Kettenreaktionen auslösen",
+          "src": "/media/de-DE/05-chain.webp",
+          "srcSet": "/media/de-DE/05-chain-270.webp 270w, /media/de-DE/05-chain-432.webp 432w, /media/de-DE/05-chain.webp 540w"
         },
         {
           "alt": "Entdecke 8 Karten",
@@ -395,19 +395,19 @@
       ],
       "shots": [
         {
-          "alt": "Écrase des robots par centaines",
-          "src": "/media/fr-FR/01-crush.webp",
-          "srcSet": "/media/fr-FR/01-crush-270.webp 270w, /media/fr-FR/01-crush-432.webp 432w, /media/fr-FR/01-crush.webp 540w"
+          "alt": "Fais glisser la presse et écrase les robots",
+          "src": "/media/fr-FR/01-press.webp",
+          "srcSet": "/media/fr-FR/01-press-270.webp 270w, /media/fr-FR/01-press-432.webp 432w, /media/fr-FR/01-press.webp 540w"
+        },
+        {
+          "alt": "Transforme les pièces en améliorations",
+          "src": "/media/fr-FR/02-parts.webp",
+          "srcSet": "/media/fr-FR/02-parts-270.webp 270w, /media/fr-FR/02-parts-432.webp 432w, /media/fr-FR/02-parts.webp 540w"
         },
         {
           "alt": "Plus fort à chaque cycle",
-          "src": "/media/fr-FR/02-progress.webp",
-          "srcSet": "/media/fr-FR/02-progress-270.webp 270w, /media/fr-FR/02-progress-432.webp 432w, /media/fr-FR/02-progress.webp 540w"
-        },
-        {
-          "alt": "Déclenche des réactions en chaîne",
-          "src": "/media/fr-FR/03-chain.webp",
-          "srcSet": "/media/fr-FR/03-chain-270.webp 270w, /media/fr-FR/03-chain-432.webp 432w, /media/fr-FR/03-chain.webp 540w"
+          "src": "/media/fr-FR/03-stronger.webp",
+          "srcSet": "/media/fr-FR/03-stronger-270.webp 270w, /media/fr-FR/03-stronger-432.webp 432w, /media/fr-FR/03-stronger.webp 540w"
         },
         {
           "alt": "116 modules à installer",
@@ -415,9 +415,9 @@
           "srcSet": "/media/fr-FR/04-modules-270.webp 270w, /media/fr-FR/04-modules-432.webp 432w, /media/fr-FR/04-modules.webp 540w"
         },
         {
-          "alt": "Combine tes pouvoirs",
-          "src": "/media/fr-FR/05-combos.webp",
-          "srcSet": "/media/fr-FR/05-combos-270.webp 270w, /media/fr-FR/05-combos-432.webp 432w, /media/fr-FR/05-combos.webp 540w"
+          "alt": "Déclenche des réactions en chaîne",
+          "src": "/media/fr-FR/05-chain.webp",
+          "srcSet": "/media/fr-FR/05-chain-270.webp 270w, /media/fr-FR/05-chain-432.webp 432w, /media/fr-FR/05-chain.webp 540w"
         },
         {
           "alt": "Explore 8 cartes",
@@ -481,19 +481,19 @@
       ],
       "shots": [
         {
-          "alt": "Schiaccia centinaia di robot",
-          "src": "/media/it-IT/01-crush.webp",
-          "srcSet": "/media/it-IT/01-crush-270.webp 270w, /media/it-IT/01-crush-432.webp 432w, /media/it-IT/01-crush.webp 540w"
+          "alt": "Trascina la pressa e schiaccia i robot",
+          "src": "/media/it-IT/01-press.webp",
+          "srcSet": "/media/it-IT/01-press-270.webp 270w, /media/it-IT/01-press-432.webp 432w, /media/it-IT/01-press.webp 540w"
+        },
+        {
+          "alt": "Trasforma i pezzi in potenziamenti",
+          "src": "/media/it-IT/02-parts.webp",
+          "srcSet": "/media/it-IT/02-parts-270.webp 270w, /media/it-IT/02-parts-432.webp 432w, /media/it-IT/02-parts.webp 540w"
         },
         {
           "alt": "Più forte a ogni ciclo",
-          "src": "/media/it-IT/02-progress.webp",
-          "srcSet": "/media/it-IT/02-progress-270.webp 270w, /media/it-IT/02-progress-432.webp 432w, /media/it-IT/02-progress.webp 540w"
-        },
-        {
-          "alt": "Scatena reazioni a catena",
-          "src": "/media/it-IT/03-chain.webp",
-          "srcSet": "/media/it-IT/03-chain-270.webp 270w, /media/it-IT/03-chain-432.webp 432w, /media/it-IT/03-chain.webp 540w"
+          "src": "/media/it-IT/03-stronger.webp",
+          "srcSet": "/media/it-IT/03-stronger-270.webp 270w, /media/it-IT/03-stronger-432.webp 432w, /media/it-IT/03-stronger.webp 540w"
         },
         {
           "alt": "116 moduli da installare",
@@ -501,9 +501,9 @@
           "srcSet": "/media/it-IT/04-modules-270.webp 270w, /media/it-IT/04-modules-432.webp 432w, /media/it-IT/04-modules.webp 540w"
         },
         {
-          "alt": "Combina i tuoi poteri",
-          "src": "/media/it-IT/05-combos.webp",
-          "srcSet": "/media/it-IT/05-combos-270.webp 270w, /media/it-IT/05-combos-432.webp 432w, /media/it-IT/05-combos.webp 540w"
+          "alt": "Scatena reazioni a catena",
+          "src": "/media/it-IT/05-chain.webp",
+          "srcSet": "/media/it-IT/05-chain-270.webp 270w, /media/it-IT/05-chain-432.webp 432w, /media/it-IT/05-chain.webp 540w"
         },
         {
           "alt": "Esplora 8 mappe",
@@ -567,19 +567,19 @@
       ],
       "shots": [
         {
-          "alt": "Zmiażdż setki robotów",
-          "src": "/media/pl-PL/01-crush.webp",
-          "srcSet": "/media/pl-PL/01-crush-270.webp 270w, /media/pl-PL/01-crush-432.webp 432w, /media/pl-PL/01-crush.webp 540w"
+          "alt": "Przesuwaj prasę i miażdż roboty",
+          "src": "/media/pl-PL/01-press.webp",
+          "srcSet": "/media/pl-PL/01-press-270.webp 270w, /media/pl-PL/01-press-432.webp 432w, /media/pl-PL/01-press.webp 540w"
+        },
+        {
+          "alt": "Zamieniaj części na ulepszenia",
+          "src": "/media/pl-PL/02-parts.webp",
+          "srcSet": "/media/pl-PL/02-parts-270.webp 270w, /media/pl-PL/02-parts-432.webp 432w, /media/pl-PL/02-parts.webp 540w"
         },
         {
           "alt": "Więcej mocy z każdą rundą",
-          "src": "/media/pl-PL/02-progress.webp",
-          "srcSet": "/media/pl-PL/02-progress-270.webp 270w, /media/pl-PL/02-progress-432.webp 432w, /media/pl-PL/02-progress.webp 540w"
-        },
-        {
-          "alt": "Wywołuj reakcje łańcuchowe",
-          "src": "/media/pl-PL/03-chain.webp",
-          "srcSet": "/media/pl-PL/03-chain-270.webp 270w, /media/pl-PL/03-chain-432.webp 432w, /media/pl-PL/03-chain.webp 540w"
+          "src": "/media/pl-PL/03-stronger.webp",
+          "srcSet": "/media/pl-PL/03-stronger-270.webp 270w, /media/pl-PL/03-stronger-432.webp 432w, /media/pl-PL/03-stronger.webp 540w"
         },
         {
           "alt": "116 modułów do instalacji",
@@ -587,9 +587,9 @@
           "srcSet": "/media/pl-PL/04-modules-270.webp 270w, /media/pl-PL/04-modules-432.webp 432w, /media/pl-PL/04-modules.webp 540w"
         },
         {
-          "alt": "Łącz swoje moce",
-          "src": "/media/pl-PL/05-combos.webp",
-          "srcSet": "/media/pl-PL/05-combos-270.webp 270w, /media/pl-PL/05-combos-432.webp 432w, /media/pl-PL/05-combos.webp 540w"
+          "alt": "Wywołuj reakcje łańcuchowe",
+          "src": "/media/pl-PL/05-chain.webp",
+          "srcSet": "/media/pl-PL/05-chain-270.webp 270w, /media/pl-PL/05-chain-432.webp 432w, /media/pl-PL/05-chain.webp 540w"
         },
         {
           "alt": "Odkryj 8 map",
@@ -653,19 +653,19 @@
       ],
       "shots": [
         {
-          "alt": "Дави сотни роботов",
-          "src": "/media/ru-RU/01-crush.webp",
-          "srcSet": "/media/ru-RU/01-crush-270.webp 270w, /media/ru-RU/01-crush-432.webp 432w, /media/ru-RU/01-crush.webp 540w"
+          "alt": "Води прессом и дави роботов",
+          "src": "/media/ru-RU/01-press.webp",
+          "srcSet": "/media/ru-RU/01-press-270.webp 270w, /media/ru-RU/01-press-432.webp 432w, /media/ru-RU/01-press.webp 540w"
+        },
+        {
+          "alt": "Превращай детали в улучшения",
+          "src": "/media/ru-RU/02-parts.webp",
+          "srcSet": "/media/ru-RU/02-parts-270.webp 270w, /media/ru-RU/02-parts-432.webp 432w, /media/ru-RU/02-parts.webp 540w"
         },
         {
           "alt": "С каждым раундом всё сильнее",
-          "src": "/media/ru-RU/02-progress.webp",
-          "srcSet": "/media/ru-RU/02-progress-270.webp 270w, /media/ru-RU/02-progress-432.webp 432w, /media/ru-RU/02-progress.webp 540w"
-        },
-        {
-          "alt": "Запускай цепные реакции",
-          "src": "/media/ru-RU/03-chain.webp",
-          "srcSet": "/media/ru-RU/03-chain-270.webp 270w, /media/ru-RU/03-chain-432.webp 432w, /media/ru-RU/03-chain.webp 540w"
+          "src": "/media/ru-RU/03-stronger.webp",
+          "srcSet": "/media/ru-RU/03-stronger-270.webp 270w, /media/ru-RU/03-stronger-432.webp 432w, /media/ru-RU/03-stronger.webp 540w"
         },
         {
           "alt": "116 модулей для установки",
@@ -673,9 +673,9 @@
           "srcSet": "/media/ru-RU/04-modules-270.webp 270w, /media/ru-RU/04-modules-432.webp 432w, /media/ru-RU/04-modules.webp 540w"
         },
         {
-          "alt": "Сочетай способности",
-          "src": "/media/ru-RU/05-combos.webp",
-          "srcSet": "/media/ru-RU/05-combos-270.webp 270w, /media/ru-RU/05-combos-432.webp 432w, /media/ru-RU/05-combos.webp 540w"
+          "alt": "Запускай цепные реакции",
+          "src": "/media/ru-RU/05-chain.webp",
+          "srcSet": "/media/ru-RU/05-chain-270.webp 270w, /media/ru-RU/05-chain-432.webp 432w, /media/ru-RU/05-chain.webp 540w"
         },
         {
           "alt": "Исследуй 8 карт",
@@ -689,7 +689,7 @@
       }
     },
     "ko": {
-      "name": "Flatbots: 로봇 부수기",
+      "name": "Flatbots: 로봇을 부수는 증분형 게임",
       "short": "거대한 프레스로 로봇을 부수고 연쇄 반응을 일으키세요. 부품을 모아 프레스를 강화하세요.",
       "blocks": [
         {
@@ -739,19 +739,19 @@
       ],
       "shots": [
         {
-          "alt": "로봇 수백 대를 부수세요",
-          "src": "/media/ko-KR/01-crush.webp",
-          "srcSet": "/media/ko-KR/01-crush-270.webp 270w, /media/ko-KR/01-crush-432.webp 432w, /media/ko-KR/01-crush.webp 540w"
+          "alt": "프레스를 끌어서 로봇을 부수세요",
+          "src": "/media/ko-KR/01-press.webp",
+          "srcSet": "/media/ko-KR/01-press-270.webp 270w, /media/ko-KR/01-press-432.webp 432w, /media/ko-KR/01-press.webp 540w"
+        },
+        {
+          "alt": "부품으로 업그레이드하세요",
+          "src": "/media/ko-KR/02-parts.webp",
+          "srcSet": "/media/ko-KR/02-parts-270.webp 270w, /media/ko-KR/02-parts-432.webp 432w, /media/ko-KR/02-parts.webp 540w"
         },
         {
           "alt": "라운드마다 더 강하게",
-          "src": "/media/ko-KR/02-progress.webp",
-          "srcSet": "/media/ko-KR/02-progress-270.webp 270w, /media/ko-KR/02-progress-432.webp 432w, /media/ko-KR/02-progress.webp 540w"
-        },
-        {
-          "alt": "연쇄 반응을 일으키세요",
-          "src": "/media/ko-KR/03-chain.webp",
-          "srcSet": "/media/ko-KR/03-chain-270.webp 270w, /media/ko-KR/03-chain-432.webp 432w, /media/ko-KR/03-chain.webp 540w"
+          "src": "/media/ko-KR/03-stronger.webp",
+          "srcSet": "/media/ko-KR/03-stronger-270.webp 270w, /media/ko-KR/03-stronger-432.webp 432w, /media/ko-KR/03-stronger.webp 540w"
         },
         {
           "alt": "모듈 116개를 설치하세요",
@@ -759,9 +759,9 @@
           "srcSet": "/media/ko-KR/04-modules-270.webp 270w, /media/ko-KR/04-modules-432.webp 432w, /media/ko-KR/04-modules.webp 540w"
         },
         {
-          "alt": "능력을 조합하세요",
-          "src": "/media/ko-KR/05-combos.webp",
-          "srcSet": "/media/ko-KR/05-combos-270.webp 270w, /media/ko-KR/05-combos-432.webp 432w, /media/ko-KR/05-combos.webp 540w"
+          "alt": "연쇄 반응을 일으키세요",
+          "src": "/media/ko-KR/05-chain.webp",
+          "srcSet": "/media/ko-KR/05-chain-270.webp 270w, /media/ko-KR/05-chain-432.webp 432w, /media/ko-KR/05-chain.webp 540w"
         },
         {
           "alt": "8개의 맵을 탐험하세요",
@@ -775,7 +775,7 @@
       }
     },
     "ja": {
-      "name": "Flatbots：ロボットつぶし",
+      "name": "Flatbots: ロボットをつぶすインクリメンタルゲーム",
       "short": "巨大プレスでロボットをつぶして、連鎖反応を起こそう。パーツを集めてプレスを強化しよう。",
       "blocks": [
         {
@@ -825,19 +825,19 @@
       ],
       "shots": [
         {
-          "alt": "数百体のロボットを つぶそう",
-          "src": "/media/ja-JP/01-crush.webp",
-          "srcSet": "/media/ja-JP/01-crush-270.webp 270w, /media/ja-JP/01-crush-432.webp 432w, /media/ja-JP/01-crush.webp 540w"
+          "alt": "プレスを動かして ロボットをつぶそう",
+          "src": "/media/ja-JP/01-press.webp",
+          "srcSet": "/media/ja-JP/01-press-270.webp 270w, /media/ja-JP/01-press-432.webp 432w, /media/ja-JP/01-press.webp 540w"
+        },
+        {
+          "alt": "パーツを使って 強化しよう",
+          "src": "/media/ja-JP/02-parts.webp",
+          "srcSet": "/media/ja-JP/02-parts-270.webp 270w, /media/ja-JP/02-parts-432.webp 432w, /media/ja-JP/02-parts.webp 540w"
         },
         {
           "alt": "プレイするたびに 強くなる",
-          "src": "/media/ja-JP/02-progress.webp",
-          "srcSet": "/media/ja-JP/02-progress-270.webp 270w, /media/ja-JP/02-progress-432.webp 432w, /media/ja-JP/02-progress.webp 540w"
-        },
-        {
-          "alt": "連鎖反応を 起こそう",
-          "src": "/media/ja-JP/03-chain.webp",
-          "srcSet": "/media/ja-JP/03-chain-270.webp 270w, /media/ja-JP/03-chain-432.webp 432w, /media/ja-JP/03-chain.webp 540w"
+          "src": "/media/ja-JP/03-stronger.webp",
+          "srcSet": "/media/ja-JP/03-stronger-270.webp 270w, /media/ja-JP/03-stronger-432.webp 432w, /media/ja-JP/03-stronger.webp 540w"
         },
         {
           "alt": "116個のモジュールを 取り付けよう",
@@ -845,9 +845,9 @@
           "srcSet": "/media/ja-JP/04-modules-270.webp 270w, /media/ja-JP/04-modules-432.webp 432w, /media/ja-JP/04-modules.webp 540w"
         },
         {
-          "alt": "能力を 組み合わせよう",
-          "src": "/media/ja-JP/05-combos.webp",
-          "srcSet": "/media/ja-JP/05-combos-270.webp 270w, /media/ja-JP/05-combos-432.webp 432w, /media/ja-JP/05-combos.webp 540w"
+          "alt": "連鎖反応を 起こそう",
+          "src": "/media/ja-JP/05-chain.webp",
+          "srcSet": "/media/ja-JP/05-chain-270.webp 270w, /media/ja-JP/05-chain-432.webp 432w, /media/ja-JP/05-chain.webp 540w"
         },
         {
           "alt": "8つのマップを 探索しよう",
@@ -861,7 +861,7 @@
       }
     },
     "zh-hans": {
-      "name": "Flatbots：压扁机器人",
+      "name": "Flatbots: 压扁机器人的增量游戏",
       "short": "用巨大的冲压机压扁机器人，引发连锁反应。收集零件升级冲压机，轻松解压。",
       "blocks": [
         {
@@ -911,19 +911,19 @@
       ],
       "shots": [
         {
-          "alt": "压扁 数百个机器人",
-          "src": "/media/zh-CN/01-crush.webp",
-          "srcSet": "/media/zh-CN/01-crush-270.webp 270w, /media/zh-CN/01-crush-432.webp 432w, /media/zh-CN/01-crush.webp 540w"
+          "alt": "拖动冲压机 压扁机器人",
+          "src": "/media/zh-CN/01-press.webp",
+          "srcSet": "/media/zh-CN/01-press-270.webp 270w, /media/zh-CN/01-press-432.webp 432w, /media/zh-CN/01-press.webp 540w"
+        },
+        {
+          "alt": "用零件 升级模块",
+          "src": "/media/zh-CN/02-parts.webp",
+          "srcSet": "/media/zh-CN/02-parts-270.webp 270w, /media/zh-CN/02-parts-432.webp 432w, /media/zh-CN/02-parts.webp 540w"
         },
         {
           "alt": "每轮都能 变得更强",
-          "src": "/media/zh-CN/02-progress.webp",
-          "srcSet": "/media/zh-CN/02-progress-270.webp 270w, /media/zh-CN/02-progress-432.webp 432w, /media/zh-CN/02-progress.webp 540w"
-        },
-        {
-          "alt": "引发 连锁反应",
-          "src": "/media/zh-CN/03-chain.webp",
-          "srcSet": "/media/zh-CN/03-chain-270.webp 270w, /media/zh-CN/03-chain-432.webp 432w, /media/zh-CN/03-chain.webp 540w"
+          "src": "/media/zh-CN/03-stronger.webp",
+          "srcSet": "/media/zh-CN/03-stronger-270.webp 270w, /media/zh-CN/03-stronger-432.webp 432w, /media/zh-CN/03-stronger.webp 540w"
         },
         {
           "alt": "116个模块 等你安装",
@@ -931,9 +931,9 @@
           "srcSet": "/media/zh-CN/04-modules-270.webp 270w, /media/zh-CN/04-modules-432.webp 432w, /media/zh-CN/04-modules.webp 540w"
         },
         {
-          "alt": "组合 多种能力",
-          "src": "/media/zh-CN/05-combos.webp",
-          "srcSet": "/media/zh-CN/05-combos-270.webp 270w, /media/zh-CN/05-combos-432.webp 432w, /media/zh-CN/05-combos.webp 540w"
+          "alt": "引发 连锁反应",
+          "src": "/media/zh-CN/05-chain.webp",
+          "srcSet": "/media/zh-CN/05-chain-270.webp 270w, /media/zh-CN/05-chain-432.webp 432w, /media/zh-CN/05-chain.webp 540w"
         },
         {
           "alt": "探索 8张地图",
